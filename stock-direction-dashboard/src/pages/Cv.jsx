@@ -259,7 +259,6 @@ export default function Cv() {
             <StatGrid columns={3}>
               <Stat label="Accuracy" value={pct(evalData.accuracy)} />
               <Stat label="AUC (one-vs-rest)" value={pct(evalData.auc_ovr)} />
-              <Stat label="Dataset" value={evalData.dataset} mono={false} />
             </StatGrid>
             <div className="mt-6 grid gap-6 lg:grid-cols-2">
               <Panel title="Confusion matrix" eyebrow="Predicted vs actual">
