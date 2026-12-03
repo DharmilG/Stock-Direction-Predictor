@@ -1,0 +1,14 @@
+2026-10-28 19:42:13,893 | INFO | Wrote 175628 scored rows across train, calibration, test.
+2026-10-28 19:42:27,309 | INFO | Report: train 0.6247 | calibration 0.4564 | test 0.4693 (argmax) | mode=collapsed_prior | INCONSISTENT vs evaluate
+2026-10-28 19:44:57,487 | INFO | Wrote 175628 scored rows across train, calibration, test.
+2026-10-28 19:45:06,336 | INFO | Report: train 0.6247 | calibration 0.4564 | test 0.4693 (argmax) | mode=collapsed_prior | consistent vs evaluate
+2026-10-28 19:46:59,862 | INFO | Wrote 175628 scored rows across train, calibration, test.
+2026-10-28 19:47:06,592 | INFO | Report: train 0.6247 | calibration 0.4564 | test 0.4693 (argmax) | mode=collapsed_prior | not compared vs evaluate
+2026-10-28 19:48:29,645 | INFO | Wrote 175628 scored rows across train, calibration, test.
+2026-10-28 19:48:38,185 | INFO | Report: train 0.6247 | calibration 0.4564 | test 0.4693 (argmax) | mode=collapsed_prior | not compared vs evaluate
+2026-10-28 19:52:29,433 | INFO | Wrote 175628 scored rows across train, calibration, test.
+2026-10-28 19:52:38,263 | INFO | Report: train 0.6247 | calibration 0.4564 | test 0.4693 (argmax) | mode=collapsed_prior | INCONSISTENT vs evaluate
+2026-10-28 19:59:01,019 | INFO | Wrote 175628 scored rows across train, calibration, test.
+2026-10-28 19:59:11,268 | INFO | Report: train 0.6247 | calibration 0.4564 | test 0.4693 (argmax) | mode=collapsed_prior | INCONSISTENT vs evaluate
+2026-10-28 20:14:55,653 | INFO | Wrote 175628 scored rows across train, calibration, test.
+2026-10-28 20:15:02,411 | INFO | Report: train 0.6247 | calibration 0.4564 | test 0.4693 (argmax) | mode=collapsed_prior | INCONSISTENT vs evaluate

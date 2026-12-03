@@ -1,0 +1,185 @@
+{
+  "status": "complete",
+  "started_at": "2026-10-28T13:05:00.770258+00:00",
+  "finished_at": "2026-10-28T13:26:08.236516+00:00",
+  "current_step": null,
+  "step_index": 10,
+  "step_total": 10,
+  "retrain": false,
+  "options": {
+    "skip_heal": false,
+    "skip_news": true,
+    "skip_gdelt": true,
+    "skip_announcements": false,
+    "skip_ann_score": true,
+    "retrain": false
+  },
+  "steps": [
+    {
+      "name": "heal",
+      "label": "Repair internal price holes",
+      "status": "complete",
+      "optional": false,
+      "started_at": "2026-10-28T13:05:00.772709+00:00",
+      "summary": {
+        "status": "complete",
+        "holes": 0,
+        "repaired": 0,
+        "unrepaired": 0
+      },
+      "duration_seconds": 0.58,
+      "finished_at": "2026-10-28T13:05:01.374834+00:00"
+    },
+    {
+      "name": "fetch",
+      "label": "Incremental OHLCV + macro",
+      "status": "complete",
+      "optional": false,
+      "started_at": "2026-10-28T13:05:01.385938+00:00",
+      "summary": null,
+      "duration_seconds": 147.7,
+      "finished_at": "2026-10-28T13:07:29.106266+00:00"
+    },
+    {
+      "name": "bhavcopy",
+      "label": "Bhavcopy / delivery",
+      "status": "complete",
+      "optional": true,
+      "started_at": "2026-10-28T13:07:29.114619+00:00",
+      "summary": {
+        "days_scanned": 0,
+        "days_hit": 0
+      },
+      "duration_seconds": 1.11,
+      "finished_at": "2026-10-28T13:07:30.246563+00:00"
+    },
+    {
+      "name": "calendar",
+      "label": "Trading calendar",
+      "status": "complete",
+      "optional": true,
+      "started_at": "2026-10-28T13:07:30.255200+00:00",
+      "summary": {
+        "rows": 3956
+      },
+      "duration_seconds": 0.05,
+      "finished_at": "2026-10-28T13:07:30.319929+00:00"
+    },
+    {
+      "name": "announcements",
+      "label": "NSE announcements",
+      "status": "complete",
+      "optional": true,
+      "started_at": "2026-10-28T13:07:30.331042+00:00",
+      "summary": {
+        "RELIANCE.NS": 3327,
+        "BHARTIARTL.NS": 2584,
+        "HDFCBANK.NS": 2346,
+        "ICICIBANK.NS": 5092,
+        "SBIN.NS": 2743,
+        "TCS.NS": 3356,
+        "BAJFINANCE.NS": 1315,
+        "LT.NS": 2602,
+        "HINDUNILVR.NS": 1720,
+        "TITAN.NS": 1475,
+        "SUNPHARMA.NS": 1806,
+        "INFY.NS": 2912,
+        "KOTAKBANK.NS": 2295,
+        "ADANIENT.NS": 1534,
+        "ADANIPORTS.NS": 1475,
+        "MARUTI.NS": 2014,
+        "AXISBANK.NS": 3099,
+        "M&M.NS": 0,
+        "HCLTECH.NS": 2696,
+        "ITC.NS": 1712,
+        "ULTRACEMCO.NS": 2000,
+        "NTPC.NS": 1957,
+        "BAJAJ-AUTO.NS": 1195,
+        "ETERNAL.NS": 451,
+        "JSWSTEEL.NS": 2064,
+        "BAJAJFINSV.NS": 859,
+        "BEL.NS": 1041,
+        "ONGC.NS": 1449,
+        "COALINDIA.NS": 1417,
+        "POWERGRID.NS": 1459,
+        "SHRIRAMFIN.NS": 3938,
+        "ASIANPAINT.NS": 1730,
+        "TATASTEEL.NS": 3019,
+        "GRASIM.NS": 1939,
+        "HINDALCO.NS": 1754,
+        "EICHERMOT.NS": 1941,
+        "INDIGO.NS": 795,
+        "SBILIFE.NS": 807,
+        "WIPRO.NS": 3192,
+        "JIOFIN.NS": 285,
+        "TECHM.NS": 1698,
+        "TRENT.NS": 1227,
+        "APOLLOHOSP.NS": 1187,
+        "HDFCLIFE.NS": 782,
+        "TMPV.NS": 2791,
+        "CIPLA.NS": 1776,
+        "MAXHEALTH.NS": 755,
+        "TATACONSUM.NS": 1651,
+        "DRREDDY.NS": 2006,
+        "NESTLEIND.NS": 391
+      },
+      "duration_seconds": 211.18,
+      "finished_at": "2026-10-28T13:11:01.520822+00:00"
+    },
+    {
+      "name": "features",
+      "label": "Feature panel",
+      "status": "complete",
+      "optional": false,
+      "started_at": "2026-10-28T13:11:01.523833+00:00",
+      "summary": null,
+      "duration_seconds": 789.07,
+      "finished_at": "2026-10-28T13:24:10.603451+00:00"
+    },
+    {
+      "name": "cross-sectional",
+      "label": "Cross-sectional context",
+      "status": "complete",
+      "optional": false,
+      "started_at": "2026-10-28T13:24:10.606970+00:00",
+      "summary": null,
+      "duration_seconds": 10.16,
+      "finished_at": "2026-10-28T13:24:20.777714+00:00"
+    },
+    {
+      "name": "labels",
+      "label": "Labels / processed datasets",
+      "status": "complete",
+      "optional": false,
+      "started_at": "2026-10-28T13:24:20.795662+00:00",
+      "summary": null,
+      "duration_seconds": 102.03,
+      "finished_at": "2026-10-28T13:26:02.842802+00:00"
+    },
+    {
+      "name": "monitor",
+      "label": "Drift monitoring",
+      "status": "complete",
+      "optional": false,
+      "started_at": "2026-10-28T13:26:02.845317+00:00",
+      "summary": null,
+      "duration_seconds": 3.93,
+      "finished_at": "2026-10-28T13:26:06.792059+00:00"
+    },
+    {
+      "name": "predict",
+      "label": "Latest predictions",
+      "status": "complete",
+      "optional": false,
+      "started_at": "2026-10-28T13:26:06.807140+00:00",
+      "summary": {
+        "rows": 50
+      },
+      "duration_seconds": 1.4,
+      "finished_at": "2026-10-28T13:26:08.223922+00:00"
+    }
+  ],
+  "failures": [],
+  "updated_at": "2026-10-28T13:26:08.246881+00:00",
+  "duration_seconds": 1267.47
+}

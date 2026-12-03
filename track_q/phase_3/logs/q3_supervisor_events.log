@@ -1,0 +1,30 @@
+﻿2026-11-19T07:35:42.7004838+05:30 | === Phase 3 supervisor start ===
+2026-11-19T07:35:42.7130117+05:30 | Repo: E:\books\Adaniports\stock_direction_platform
+2026-11-19T07:35:42.7221158+05:30 | Admin: False | scheduled: False | clock cap: 1400 MHz | sample: 60
+2026-11-19T07:35:43.0149119+05:30 | Stopping stale supervisor PowerShell PID 17320.
+2026-11-19T07:37:39.3933806+05:30 | === Phase 3 supervisor start ===
+2026-11-19T07:37:39.4056818+05:30 | Repo: E:\books\Adaniports\stock_direction_platform
+2026-11-19T07:37:39.4158005+05:30 | Admin: False | scheduled: False | clock cap: 1400 MHz | sample: 60
+2026-11-19T07:37:40.3209739+05:30 | Power settings applied.
+2026-11-19T07:37:40.3243854+05:30 | Not elevated - skipping clock cap.
+2026-11-19T07:37:40.4103254+05:30 | Started Python child PID 38812. Args: -m stockml.evaluation.q3_thinking_cap --sample-size 60
+2026-11-19T07:37:45.6634929+05:30 | Python exited code= after 5s.
+2026-11-19T07:37:45.9980102+05:30 | Restarting in 60s (ledger resumes automatically).
+2026-11-19T07:38:46.1940484+05:30 | Started Python child PID 26460. Args: -m stockml.evaluation.q3_thinking_cap --sample-size 60
+2026-11-19T07:38:51.3569014+05:30 | Python exited code= after 5s.
+2026-11-19T07:38:51.5000813+05:30 | Restarting in 120s (ledger resumes automatically).
+2026-11-19T07:46:19.3991793+05:30 | === Phase 3 supervisor start ===
+2026-11-19T07:46:19.4130247+05:30 | Repo: E:\books\Adaniports\stock_direction_platform
+2026-11-19T07:46:19.4257200+05:30 | Admin: False | scheduled: False | clock cap: 1400 MHz | sample: 60
+2026-11-19T07:46:20.3970345+05:30 | Power settings applied.
+2026-11-19T07:46:20.4000318+05:30 | Not elevated - skipping clock cap.
+2026-11-19T07:46:20.5113657+05:30 | Started Python child PID 40880. Args: -m stockml.evaluation.q3_thinking_cap --sample-size 60
+2026-11-19T07:49:20.3571843+05:30 | Python exited code= after 180s.
+2026-11-19T07:49:20.7685532+05:30 | Restarting in 60s (ledger resumes automatically).
+2026-11-19T07:50:20.9607913+05:30 | Started Python child PID 39616. Args: -m stockml.evaluation.q3_thinking_cap --sample-size 60
+2026-11-19T08:05:56.6785457+05:30 | === Phase 3 supervisor start ===
+2026-11-19T08:05:56.6901428+05:30 | Repo: E:\books\Adaniports\stock_direction_platform
+2026-11-19T08:05:56.7002198+05:30 | Admin: False | scheduled: False | clock cap: 1400 MHz | sample: 60
+2026-11-19T08:05:57.6862158+05:30 | Power settings applied.
+2026-11-19T08:05:57.6898216+05:30 | Not elevated - skipping clock cap.
+2026-11-19T08:05:57.7783003+05:30 | Started Python child PID 6192. Args: -m stockml.evaluation.q3_thinking_cap --sample-size 60

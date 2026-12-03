@@ -6,252 +6,252 @@
   },
   "RELIANCE.NS": {
     "path": "data\\raw\\RELIANCE.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "BHARTIARTL.NS": {
     "path": "data\\raw\\BHARTIARTL.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "HDFCBANK.NS": {
     "path": "data\\raw\\HDFCBANK.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ICICIBANK.NS": {
     "path": "data\\raw\\ICICIBANK.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "SBIN.NS": {
     "path": "data\\raw\\SBIN.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "TCS.NS": {
     "path": "data\\raw\\TCS.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "BAJFINANCE.NS": {
     "path": "data\\raw\\BAJFINANCE.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "LT.NS": {
     "path": "data\\raw\\LT.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "HINDUNILVR.NS": {
     "path": "data\\raw\\HINDUNILVR.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "TITAN.NS": {
     "path": "data\\raw\\TITAN.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "SUNPHARMA.NS": {
     "path": "data\\raw\\SUNPHARMA.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "INFY.NS": {
     "path": "data\\raw\\INFY.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "KOTAKBANK.NS": {
     "path": "data\\raw\\KOTAKBANK.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ADANIENT.NS": {
     "path": "data\\raw\\ADANIENT.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ADANIPORTS.NS": {
     "path": "data\\raw\\ADANIPORTS.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "MARUTI.NS": {
     "path": "data\\raw\\MARUTI.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "AXISBANK.NS": {
     "path": "data\\raw\\AXISBANK.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "M&M.NS": {
     "path": "data\\raw\\M&M.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "HCLTECH.NS": {
     "path": "data\\raw\\HCLTECH.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ITC.NS": {
     "path": "data\\raw\\ITC.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ULTRACEMCO.NS": {
     "path": "data\\raw\\ULTRACEMCO.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "NTPC.NS": {
     "path": "data\\raw\\NTPC.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "BAJAJ-AUTO.NS": {
     "path": "data\\raw\\BAJAJ-AUTO.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ETERNAL.NS": {
     "path": "data\\raw\\ETERNAL.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 1275
+    "last_date": "2026-10-28",
+    "rows": 1305
   },
   "JSWSTEEL.NS": {
     "path": "data\\raw\\JSWSTEEL.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "BAJAJFINSV.NS": {
     "path": "data\\raw\\BAJAJFINSV.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "BEL.NS": {
     "path": "data\\raw\\BEL.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ONGC.NS": {
     "path": "data\\raw\\ONGC.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "COALINDIA.NS": {
     "path": "data\\raw\\COALINDIA.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3915
+    "last_date": "2026-10-28",
+    "rows": 3944
   },
   "POWERGRID.NS": {
     "path": "data\\raw\\POWERGRID.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "SHRIRAMFIN.NS": {
     "path": "data\\raw\\SHRIRAMFIN.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "ASIANPAINT.NS": {
     "path": "data\\raw\\ASIANPAINT.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "TATASTEEL.NS": {
     "path": "data\\raw\\TATASTEEL.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "GRASIM.NS": {
     "path": "data\\raw\\GRASIM.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "HINDALCO.NS": {
     "path": "data\\raw\\HINDALCO.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "EICHERMOT.NS": {
     "path": "data\\raw\\EICHERMOT.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "INDIGO.NS": {
     "path": "data\\raw\\INDIGO.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 2679
+    "last_date": "2026-10-28",
+    "rows": 2709
   },
   "SBILIFE.NS": {
     "path": "data\\raw\\SBILIFE.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 2215
+    "last_date": "2026-10-28",
+    "rows": 2244
   },
   "WIPRO.NS": {
     "path": "data\\raw\\WIPRO.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "JIOFIN.NS": {
     "path": "data\\raw\\JIOFIN.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 760
+    "last_date": "2026-10-28",
+    "rows": 790
   },
   "TECHM.NS": {
     "path": "data\\raw\\TECHM.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "TRENT.NS": {
     "path": "data\\raw\\TRENT.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "APOLLOHOSP.NS": {
     "path": "data\\raw\\APOLLOHOSP.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "HDFCLIFE.NS": {
     "path": "data\\raw\\HDFCLIFE.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 2183
+    "last_date": "2026-10-28",
+    "rows": 2212
   },
   "TMPV.NS": {
     "path": "data\\raw\\TMPV.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "CIPLA.NS": {
     "path": "data\\raw\\CIPLA.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3950
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "MAXHEALTH.NS": {
     "path": "data\\raw\\MAXHEALTH.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 1504
+    "last_date": "2026-10-28",
+    "rows": 1534
   },
   "TATACONSUM.NS": {
     "path": "data\\raw\\TATACONSUM.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "DRREDDY.NS": {
     "path": "data\\raw\\DRREDDY.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   },
   "NESTLEIND.NS": {
     "path": "data\\raw\\NESTLEIND.NS.parquet",
-    "last_date": "2026-09-15",
-    "rows": 3951
+    "last_date": "2026-10-28",
+    "rows": 3980
   }
 }

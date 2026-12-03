@@ -1,0 +1,36 @@
+﻿{
+    "updated_at":  "2026-11-19T08:45:35.2387379+05:30",
+    "supervisor_pid":  2160,
+    "scheduled":  false,
+    "admin":  false,
+    "state":  "stopped",
+    "message":  "supervisor exiting",
+    "child_pid":  null,
+    "child_alive":  false,
+    "last_exit_code":  null,
+    "restart_in_seconds":  0,
+    "temperature_c":  74,
+    "clock_mhz":  1717,
+    "clock_cap_mhz":  1400,
+    "applied_clock_mhz":  null,
+    "sample_size":  60,
+    "mutex_name":  "Global\\StockML_Q3_Supervisor",
+    "runner":  {
+                   "updated_at":  "2026-11-19T03:13:56.136375+00:00",
+                   "phase":  "phase3",
+                   "n_target":  60,
+                   "budgets":  [
+                                   256,
+                                   512,
+                                   1024
+                               ],
+                   "attempted":  27,
+                   "ledger_rows":  38,
+                   "harness_fail_rate":  0.0,
+                   "status":  "running",
+                   "current_case":  "SBIN.NS|2021-06-04|5df137ea",
+                   "current_budget":  512,
+                   "last_case_id":  "SBIN.NS|2021-06-04|5df137ea",
+                   "last_budget":  512
+               }
+}

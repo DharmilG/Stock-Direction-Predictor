@@ -1,9 +1,9 @@
 {
   "status": "complete",
   "summary": {
-    "scored": 26325,
-    "skipped": 66635,
-    "symbols": 49
+    "scored": 34582,
+    "skipped": 58378,
+    "symbols": 23
   },
-  "updated_at": "2026-09-19T14:38:08.554785+00:00"
+  "updated_at": "2026-10-02T13:19:25.247267+00:00"
 }

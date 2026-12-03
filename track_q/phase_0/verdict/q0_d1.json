@@ -12,16 +12,16 @@
   "judged_total": 1431,
   "pool_total": 1500,
   "complete": true,
-  "thermal_rests": 21,
+  "thermal_rests": 0,
   "thermal": {
     "hard_trips": 0,
-    "rests": 21,
+    "rests": 0,
     "cooldowns": 0,
-    "proactive_breaks": 21,
+    "proactive_breaks": 0,
     "alarms": 0,
-    "prepares": 1,
+    "prepares": 0,
     "aborts": 0,
-    "max_temp_c": 85.0,
-    "rest_minutes": 315.0
+    "max_temp_c": null,
+    "rest_minutes": 0.0
   }
 }

@@ -102,3 +102,7 @@
 2026-09-18 18:55:30,684 | INFO | bhavcopy progress 2026-06-17 hits=120/120
 2026-09-18 19:00:00,089 | INFO | bhavcopy progress 2026-09-09 hits=180/180
 2026-09-18 19:00:39,485 | INFO | Bhavcopy fetch complete: 187/187 days hit.
+2026-10-28 18:06:01,899 | INFO | Bhavcopy fetch complete: 28/28 days hit.
+2026-10-28 18:06:01,941 | INFO | ========== REFRESH 4/13 calendar ==========
+2026-10-28 18:37:30,245 | INFO | Bhavcopy fetch complete: 0/0 days hit.
+2026-10-28 18:37:30,272 | INFO | ========== REFRESH 4/10 calendar ==========

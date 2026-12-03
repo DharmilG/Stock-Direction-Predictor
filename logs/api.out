@@ -1,0 +1,256 @@
+INFO:     127.0.0.1:49162 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49975 - "GET /dashboard/backtest?model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57353 - "GET /dashboard/backtest/trades?outcome=all&limit=200&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57352 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49974 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55491 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58165 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59235 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63042 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57264 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64597 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49707 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49706 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51569 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62382 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62380 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62381 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57776 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52788 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51276 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49182 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51745 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55883 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58395 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54803 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54802 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52473 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61860 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55881 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53779 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50855 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54508 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55960 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60236 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51709 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64655 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62966 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62965 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62964 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52933 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60561 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50473 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62454 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51404 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61682 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62861 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52341 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61521 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63534 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55569 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55568 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64881 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63878 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65329 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57883 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61950 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54600 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55136 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50669 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62615 - "GET /dashboard/model/live?model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64593 - "GET /dashboard/model/report?model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58099 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62243 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59420 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53471 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60435 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62137 - "GET /dashboard/stock/RELIANCE.NS/predictions?points=120&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62136 - "GET /dashboard/stock/RELIANCE.NS?points=180&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55543 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50240 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59378 - "GET /dashboard/metrics?model=v2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59377 - "GET /dashboard/metrics?model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59376 - "GET /dashboard/activity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59375 - "GET /dashboard/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54805 - "GET /dashboard/q0/ledger-summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52134 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62747 - "GET /dashboard/stock/RELIANCE.NS/predictions?points=120&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64878 - "GET /dashboard/stock/RELIANCE.NS?points=180&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53520 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50460 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57795 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57795 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60836 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57695 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57695 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59189 - "GET /dashboard/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58805 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49825 - "GET /dashboard/symbols HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63757 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61447 - "GET /dashboard/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61452 - "GET /dashboard/symbols HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61451 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57160 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54508 - "GET /dashboard/stock/RELIANCE.NS/predictions?points=120&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51026 - "GET /dashboard/stock/RELIANCE.NS?points=180&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61453 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52256 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52256 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56338 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56338 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54351 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54351 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53162 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49827 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49825 - "GET /dashboard/stock/RELIANCE.NS/predictions?points=120&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49827 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49823 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49824 - "GET /dashboard/stock/RELIANCE.NS?points=180&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49822 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49732 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52081 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53574 - "GET /dashboard/stock/RELIANCE.NS/predictions?points=120&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53575 - "GET /dashboard/stock/RELIANCE.NS?points=180&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52080 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49950 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49980 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49980 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49990 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49990 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60274 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60274 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60298 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60298 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60311 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60311 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63836 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56386 - "GET /dashboard/stock/RELIANCE.NS/predictions?points=120&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56385 - "GET /dashboard/stock/RELIANCE.NS?points=180&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56384 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56383 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56293 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51698 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58642 - "GET /dashboard/metrics?model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62460 - "GET /dashboard/metrics?model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63175 - "GET /dashboard/metrics?model=v2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63177 - "GET /dashboard/activity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63185 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63185 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62732 - "GET /dashboard/predictions?limit=500&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58175 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58238 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58237 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62672 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59276 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58851 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64035 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54172 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54174 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54174 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54814 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64983 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64897 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56792 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53677 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63396 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63398 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63398 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53013 - "GET /dashboard/predictions?limit=500&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52297 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52469 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58280 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50504 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59887 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62453 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57188 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59071 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59073 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59073 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59130 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59130 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59146 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59146 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61188 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52960 - "GET /dashboard/predictions?limit=500&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52959 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52958 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51560 - "GET /dashboard/stock/RELIANCE.NS/predictions?points=120&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51559 - "GET /dashboard/stock/RELIANCE.NS?points=180&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58109 - "GET /dashboard/predictions?limit=500&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54927 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49760 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60123 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52509 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52515 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52515 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55990 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65380 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65379 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49667 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64869 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57936 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53671 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65478 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65482 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65482 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63241 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64777 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56079 - "GET /dashboard/predictions?limit=500&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59769 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56687 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60690 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52304 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52304 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52483 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53284 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53284 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50801 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50801 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52055 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52055 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52059 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52059 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52069 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52069 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59358 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59358 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64430 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64430 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64433 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64433 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64456 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64456 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64464 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64464 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:64469 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64469 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51206 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51206 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53766 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53766 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53768 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53768 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53771 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53771 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53773 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53773 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62728 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62728 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62735 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62735 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57258 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57258 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:57263 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57263 - "GET /v1/models HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:49294 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62592 - "GET /dashboard/predictions?limit=500&model=v1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62593 - "GET /dashboard/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62595 - "GET /dashboard/symbols HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62594 - "GET /dashboard/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62597 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62596 - "GET /dashboard/data-health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63894 - "GET /dashboard/q0/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65504 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65504 - "GET /v1/models HTTP/1.1" 404 Not Found

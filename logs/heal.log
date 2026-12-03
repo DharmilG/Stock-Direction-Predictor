@@ -1,0 +1,18 @@
+2026-10-28 17:58:25,097 | INFO | Dry run: 13 symbols with holes, nothing downloaded.
+2026-10-28 17:59:38,828 | INFO | Healed ADANIPORTS.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 17:59:42,161 | INFO | Healed APOLLOHOSP.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 17:59:45,526 | INFO | Healed AXISBANK.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 17:59:48,890 | INFO | Healed CIPLA.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 17:59:52,257 | INFO | Healed EICHERMOT.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 17:59:55,577 | INFO | Healed ETERNAL.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 17:59:59,416 | INFO | Healed GRASIM.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 18:00:02,738 | INFO | Healed HINDALCO.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 18:00:06,085 | INFO | Healed HINDUNILVR.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 18:00:09,816 | INFO | Healed INDIGO.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 18:00:13,142 | INFO | Healed JIOFIN.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 18:00:16,547 | INFO | Healed MAXHEALTH.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 18:00:20,149 | INFO | Healed POWERGRID.NS: 1 -> 0 holes (1 rows added).
+2026-10-28 18:00:20,152 | INFO | Heal complete: 13 repaired, 0 still open.
+2026-10-28 18:00:20,168 | INFO | ========== REFRESH 2/13 fetch ==========
+2026-10-28 18:35:01,371 | INFO | No internal holes found in the raw price panel.
+2026-10-28 18:35:01,405 | INFO | ========== REFRESH 2/10 fetch ==========

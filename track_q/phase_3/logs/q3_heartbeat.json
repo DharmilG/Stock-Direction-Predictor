@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-11-19T03:13:56.136375+00:00",
+  "phase": "phase3",
+  "n_target": 60,
+  "budgets": [
+    256,
+    512,
+    1024
+  ],
+  "attempted": 27,
+  "ledger_rows": 38,
+  "harness_fail_rate": 0.0,
+  "status": "running",
+  "current_case": "SBIN.NS|2021-06-04|5df137ea",
+  "current_budget": 512,
+  "last_case_id": "SBIN.NS|2021-06-04|5df137ea",
+  "last_budget": 512
+}

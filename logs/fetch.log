@@ -145,3 +145,109 @@
 2026-09-15 21:18:24,495 | INFO | DRREDDY.NS is already current through 2026-09-15; skipping.
 2026-09-15 21:18:27,529 | INFO | NESTLEIND.NS is already current through 2026-09-15; skipping.
 2026-09-15 21:18:27,561 | INFO | Data fetch complete.
+2026-10-28 18:00:20,186 | INFO | Fetching macro data 2026-09-16 -> 2026-10-28
+2026-10-28 18:00:22,373 | INFO | Fetching RELIANCE.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:26,605 | INFO | Fetching BHARTIARTL.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:30,650 | INFO | Fetching HDFCBANK.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:34,648 | INFO | Fetching ICICIBANK.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:38,743 | INFO | Fetching SBIN.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:43,173 | INFO | Fetching TCS.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:47,024 | INFO | Fetching BAJFINANCE.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:51,144 | INFO | Fetching LT.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:55,284 | INFO | Fetching HINDUNILVR.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:00:59,076 | INFO | Fetching TITAN.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:03,044 | INFO | Fetching SUNPHARMA.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:07,365 | INFO | Fetching INFY.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:11,751 | INFO | Fetching KOTAKBANK.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:16,631 | INFO | Fetching ADANIENT.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:21,267 | INFO | Fetching ADANIPORTS.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:25,335 | INFO | Fetching MARUTI.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:29,832 | INFO | Fetching AXISBANK.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:34,032 | INFO | Fetching M&M.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:38,372 | INFO | Fetching HCLTECH.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:42,580 | INFO | Fetching ITC.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:46,727 | INFO | Fetching ULTRACEMCO.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:50,738 | INFO | Fetching NTPC.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:54,912 | INFO | Fetching BAJAJ-AUTO.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:01:59,712 | INFO | Fetching ETERNAL.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:03,454 | INFO | Fetching JSWSTEEL.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:07,516 | INFO | Fetching BAJAJFINSV.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:11,594 | INFO | Fetching BEL.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:15,542 | INFO | Fetching ONGC.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:19,520 | INFO | Fetching COALINDIA.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:23,722 | INFO | Fetching POWERGRID.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:27,734 | INFO | Fetching SHRIRAMFIN.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:31,815 | INFO | Fetching ASIANPAINT.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:35,713 | INFO | Fetching TATASTEEL.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:40,508 | INFO | Fetching GRASIM.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:44,742 | INFO | Fetching HINDALCO.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:48,792 | INFO | Fetching EICHERMOT.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:52,694 | INFO | Fetching INDIGO.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:02:56,616 | INFO | Fetching SBILIFE.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:00,544 | INFO | Fetching WIPRO.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:04,701 | INFO | Fetching JIOFIN.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:08,607 | INFO | Fetching TECHM.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:12,854 | INFO | Fetching TRENT.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:16,898 | INFO | Fetching APOLLOHOSP.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:21,007 | INFO | Fetching HDFCLIFE.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:24,750 | INFO | Fetching TMPV.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:28,932 | INFO | Fetching CIPLA.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:32,964 | INFO | Fetching MAXHEALTH.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:36,638 | INFO | Fetching TATACONSUM.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:40,709 | INFO | Fetching DRREDDY.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:45,142 | INFO | Fetching NESTLEIND.NS from 2026-09-16 to 2026-10-28
+2026-10-28 18:03:47,128 | INFO | Data fetch complete.
+2026-10-28 18:03:47,144 | INFO | ========== REFRESH 3/13 bhavcopy ==========
+2026-10-28 18:35:01,426 | INFO | Macro data is current; skipping.
+2026-10-28 18:35:01,434 | INFO | RELIANCE.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:04,447 | INFO | BHARTIARTL.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:07,455 | INFO | HDFCBANK.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:10,466 | INFO | ICICIBANK.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:13,477 | INFO | SBIN.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:16,498 | INFO | TCS.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:19,521 | INFO | BAJFINANCE.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:22,534 | INFO | LT.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:25,545 | INFO | HINDUNILVR.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:28,555 | INFO | TITAN.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:31,563 | INFO | SUNPHARMA.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:34,584 | INFO | INFY.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:37,594 | INFO | KOTAKBANK.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:40,605 | INFO | ADANIENT.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:43,617 | INFO | ADANIPORTS.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:46,629 | INFO | MARUTI.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:49,641 | INFO | AXISBANK.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:52,662 | INFO | M&M.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:55,687 | INFO | HCLTECH.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:35:58,696 | INFO | ITC.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:01,707 | INFO | ULTRACEMCO.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:04,716 | INFO | NTPC.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:07,725 | INFO | BAJAJ-AUTO.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:10,734 | INFO | ETERNAL.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:13,746 | INFO | JSWSTEEL.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:16,759 | INFO | BAJAJFINSV.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:19,770 | INFO | BEL.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:22,781 | INFO | ONGC.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:25,800 | INFO | COALINDIA.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:28,812 | INFO | POWERGRID.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:31,838 | INFO | SHRIRAMFIN.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:34,847 | INFO | ASIANPAINT.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:37,866 | INFO | TATASTEEL.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:40,879 | INFO | GRASIM.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:43,901 | INFO | HINDALCO.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:46,911 | INFO | EICHERMOT.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:49,922 | INFO | INDIGO.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:52,943 | INFO | SBILIFE.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:55,952 | INFO | WIPRO.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:36:58,961 | INFO | JIOFIN.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:01,982 | INFO | TECHM.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:04,996 | INFO | TRENT.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:08,005 | INFO | APOLLOHOSP.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:11,015 | INFO | HDFCLIFE.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:14,033 | INFO | TMPV.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:17,043 | INFO | CIPLA.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:20,050 | INFO | MAXHEALTH.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:23,059 | INFO | TATACONSUM.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:26,080 | INFO | DRREDDY.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:29,099 | INFO | NESTLEIND.NS is already current through 2026-10-28; skipping.
+2026-10-28 18:37:29,105 | INFO | Data fetch complete.
+2026-10-28 18:37:29,133 | INFO | ========== REFRESH 3/10 bhavcopy ==========

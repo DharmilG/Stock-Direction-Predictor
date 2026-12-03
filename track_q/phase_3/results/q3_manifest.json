@@ -1,0 +1,10 @@
+{
+  "config_fingerprint": "b6780e99ed5cdce2",
+  "n": 60,
+  "seed": 43,
+  "budgets": [
+    256,
+    512,
+    1024
+  ]
+}

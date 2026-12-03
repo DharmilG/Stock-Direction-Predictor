@@ -492,3 +492,66 @@ SerializationVersion: 1.1.0.1
 Windows PowerShell transcript end
 End time: 20261118154812
 **********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261122210655
+Username: RONIL\Ronny
+RunAs User: RONIL\Ronny
+Configuration Name: 
+Machine: RONIL (Microsoft Windows NT 10.0.26200.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\books\Adaniports\stock_direction_platform\run_q0_overnight.ps1 -NoElevate -Scheduled
+Process ID: 14840
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+2026-11-22T21:06:55.3705493+05:30 | === Q0-D1 supervisor start ===
+2026-11-22T21:06:55.5371001+05:30 | Repo: E:\books\Adaniports\stock_direction_platform
+2026-11-22T21:06:55.5926784+05:30 | Admin: True | scheduled: True | clock cap: 1400 MHz | emergency: 89 C
+2026-11-22T21:06:56.9523259+05:30 | Power settings applied: no sleep/hibernate on AC; lid close does nothing.
+2026-11-22T21:06:57.1299109+05:30 | GPU clock cap applied: 0..1400 MHz
+PS>TerminatingError(Invoke-WebRequest): "Unable to connect to the remote server"
+2026-11-22T21:06:59.2603365+05:30 | Ollama not reachable at startup; attempting recovery.
+PS>TerminatingError(Invoke-WebRequest): "Unable to connect to the remote server"
+2026-11-22T21:07:01.5627218+05:30 | Ollama endpoint is not responding - attempting to start 'ollama serve'.
+**********************
+Windows PowerShell transcript start
+Start time: 20261202043141
+Username: RONIL\Ronny
+RunAs User: RONIL\Ronny
+Configuration Name: 
+Machine: RONIL (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -ExecutionPolicy Bypass -File E:\books\Adaniports\stock_direction_platform\run_q0_overnight.ps1 -NoElevate -Scheduled
+Process ID: 14760
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+2026-12-02T04:31:41.1966850+05:30 | === Q0-D1 supervisor start ===
+2026-12-02T04:31:41.3558626+05:30 | Repo: E:\books\Adaniports\stock_direction_platform
+2026-12-02T04:31:41.4844319+05:30 | Admin: True | scheduled: True | clock cap: 1400 MHz | emergency: 89 C
+2026-12-02T04:31:42.9668252+05:30 | Power settings applied: no sleep/hibernate on AC; lid close does nothing.
+2026-12-02T04:31:43.0633594+05:30 | GPU clock cap applied: 0..1400 MHz
+PS>TerminatingError(Invoke-WebRequest): "Unable to connect to the remote server"
+2026-12-02T04:31:45.3376433+05:30 | Ollama not reachable at startup; attempting recovery.
+PS>TerminatingError(Invoke-WebRequest): "Unable to connect to the remote server"
+2026-12-02T04:31:47.3557120+05:30 | Ollama endpoint is not responding - attempting to start 'ollama serve'.
+2026-12-02T04:31:49.7453934+05:30 | Ollama is responding again.
+2026-12-02T04:31:49.9068730+05:30 | Started Python child PID 27252.
+2026-12-02T04:31:55.8059192+05:30 | Python exited code= after 6s.
+2026-12-02T04:31:55.9832112+05:30 | All Pool C cases rated; supervisor complete.
+2026-12-02T04:31:56.7451830+05:30 | GPU clock cap reset to driver default.
+**********************
+Windows PowerShell transcript end
+End time: 20261202043156
+**********************
