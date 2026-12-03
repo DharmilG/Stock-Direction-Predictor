@@ -144,3 +144,57 @@ flowchart TD
 No embeddings, chunking, vector database, RAG, retrieval, message queue, Kafka, Kubernetes, cloud storage, GPU cluster, and no second database. There is also no fine-tuned LLM anywhere on the path to node 21. The reason is in `project_QA.md` §19.5: this model reads **numbers in a fixed table**, not text passages, so there is nothing to retrieve.
 
 One note on maintenance: the diagram exists only here. `project_QA.md` §19 holds the prose and links back to this file, so the drawing cannot drift into two versions.
+
+---
+
+## Alpha Engine v2 — data planes and the kev lane (2026-12-03)
+
+The v1 core is frozen (MCC `0.0372`); the next rung changes the target and the
+model, not this plumbing. Three strictly separated data planes:
+
+| Plane | Purpose | Rule |
+|---|---|---|
+| **A — Frozen research snapshot** | Every v2 feature ablation, model comparison and Optuna run | Pinned local table + SHA-256 manifest under `data/snapshots/`; **never** fetched from live during M0–M6. Last 18 months locked as zero-touch holdout. |
+| **B — v2 OOF plane** | Rolling walk-forward on the frozen snapshot | 6y rolling (or 3y half-life decay), purge `h + 5d`, step 63d. Produces the OOF predictions all G1–G6 gates read. |
+| **C — Live EOD (M7 only)** | Daily inference after 15:30/16:30 IST | Incremental fetch into `data/live/`; scores only up to today's close T; appends to `results/live_shadow_ledger.parquet` (`decision_date = T`, `resolved = False`) and grades it at T+h. **Never trains.** |
+
+Why the split matters: if the data moves while features are being tweaked, an
+MCC change cannot be attributed. Plane A makes every comparison reproducible.
+
+### The kev decision lane (real, installed)
+
+Two corrections of record: Ollama's `/v1/systemone` endpoint is real (added in
+Ollama 0.35 — this machine runs 0.40.16), and a `kev` decision model is already
+downloaded locally (`Kev-4B-Q4_K_M.gguf`, ~2.9 GB, in the HuggingFace cache).
+It is **not yet registered** with `ollama create`. An earlier note incorrectly
+called both fabricated; that is withdrawn.
+
+Unlike Lane 5 (Qwen, which *generates* a JSON vote), this lane is a
+**decision model**: one forward pass over a filing's text with typed questions
+returns probabilities directly — `choice` (labelled options), `noul` (yes/no
+probability) and `score` (weighted rubric level). It does not write prose, so it
+is fast enough to score thousands of filings offline for the M3 `kev` event
+features.
+
+Planned questions, all about one filing as `state`:
+
+| Question | Type | Result |
+|---|---|---|
+| `earnings_surprise` | `score` | ordered miss → beat level, 1–5 |
+| `materiality` | `noul` | probability the filing is material |
+| `governance_or_regulatory_risk` | `noul` | probability of governance/regulatory risk |
+| `catalyst_type` | `choice` | earnings / order / M&A / guidance / regulatory / other |
+| `novelty` | `score` | routine → first-ever, 1–5 |
+
+It is an **optional ablation toggle** (`use_nlp=True/False`). Gate G6 decides
+whether it stays: it must add ≥ +0.004 Rank IC with p<0.05 on paired dates.
+If it fails, live inference remains pure tabular — this does not resurrect RAG,
+there is still no vector database or retrieval anywhere on the path to a call.
+
+**VRAM rule:** kev-4B and qwen3:8b must never be loaded in the same window on
+this 6 GB card; the same single-worker supervisor pattern used by Track Q
+applies.
+
+Universe note: M1 expands Lane 1 node 1 from 50 to 200 names. `universe.py`
+already supports a point-in-time membership JSON — this is a config and
+history-data change, not a code rewrite.

@@ -1356,6 +1356,76 @@ Do not proceed past a gate until its condition is met.
 
 ---
 
+## 15. Alpha Engine v2 — pivot decision (2026-12-03)
+
+**Decision:** keep the data / validation / API plumbing; replace the modelling,
+labelling and evaluation core. Freeze v1 as a permanent comparator — every v2
+number must answer "better than v1 by how much".
+
+### Why the pivot
+| Evidence | Value | Source |
+|---|---|---|
+| v1 MCC (3-class, test) | **0.0372** | `results/metrics.json` |
+| v1 balanced accuracy | 0.3803 | same |
+| v1 directional accuracy (non-flat / when acting) | 0.4939 / 0.5132 | same |
+| Q0 Qwen base agreement | **0.2655** — below 0.3333 random on 3 classes | `track_q/phase_0/verdict/q0_d1.json` |
+| Q0 delta vs FinBERT | +0.0643 (PASS, but modest) | same |
+| Universe | 50 NIFTY names, sqrt(50) ≈ 7.1 breadth | `config/config.yaml` |
+| Cost model | 31.5 bps round-trip delivery | `backtest.py` |
+
+The failure is the target and the model, not the plumbing. 50 of India's most
+efficient large caps give too little cross-sectional breadth for raw 5-day
+direction. The realistic institutional target is **55–58% precision on the top
+10–20% of convictions** and **Rank IC 0.04–0.06 across 200+ names** — not 80%
+accuracy. Public claims of 85–91% almost always come from overlapping-window
+leakage or random train/test shuffles.
+
+### Hard rules for this rung
+1. One milestone per commit. Next milestone starts only after the previous exit check passes.
+2. **G0 — only models that exist**: qwen3:8b, `kev` via Ollama `/v1/systemone`, FinBERT. No phantom models.
+3. v1 metrics are frozen in `results/v1_baseline_frozen.json` and never overwritten.
+4. The final 18-month holdout stays sealed until every OOF gate passes.
+5. kev-4B and qwen3:8b never load in the same VRAM window (8.2B + 4B OOMs on the RTX 3050 6GB).
+6. No data/feature change without a leakage-scanner run reporting 0 timestamp violations.
+
+### Milestone ladder
+| ID | Milestone | Exit check |
+|---|---|---|
+| **M0** | Stop Phase 3 sunk cost; archive Phases 3–8 → `archive/track_q_qwen8b/` (move, never delete); freeze v1 baseline; snapshot verified tables with SHA-256 manifest | `pytest` green; `v1_baseline_frozen.json` exists read-only |
+| **M1** | Universe NIFTY 50 → NIFTY 200 via `config/universe_history.json` (already supported by `universe.py` — config + data, not a rewrite); liquidity filter; 15:30 IST publication rule | 0 future-timestamp violations; <1% missing rows |
+| **M2** | Add excess-return / `y_rank` / `y_cls3` (daily 30/40/30) **alongside** v1 labels at h ∈ {5,10,20}; switch default only after head-to-head | per-year class balance within ±1%; v1 still runs unchanged |
+| **M3** | ~40 orthogonal stationary features + `kev` decision lane (`/v1/systemone`); `use_nlp` ablation toggle | stationarity checks pass; kev returns calibrated probabilities on a real filing |
+| **M4** | Rolling walk-forward (6y / 3y half-life, purge h+5, step 63d, final 18 months sealed); LGBM + CatBoost + Ridge + calibrated meta-classifier; early stop on Rank IC | no fold collapses to constant predictions |
+| **M5** | Eval v2: Rank IC/ICIR, quintile monotonicity, decay, year & VIX regime, Brier/ECE, DSR/PBO, DM vs v1, kev ablation | all blocks emit into `results/v2_eval_report.json` |
+| **M6** | Backtester v2: overlapping tranches, inverse-vol sizing, 10%/25% caps, next-open, 31.5 bps + slippage, 1.5×/2× stress, TRI benchmark | net results survive 1.5× costs |
+| **M7** | Live EOD runner + append-only `live_shadow_ledger.parquet` + drift monitor + `/dashboard/live` | one full shadow cycle completes unrepaired |
+
+### Gates (OOF only, never the holdout)
+| Gate | Bar | If failed |
+|---|---|---|
+| G0 | Dependencies actually installed | Abort before work |
+| G1 | Rank IC ≥ 0.025 (t>2.5), ICIR ≥ 0.45 | Fix features/horizon first |
+| G2 | Q5>Q4>Q3>Q2>Q1, Q5−Q1 > 2×cost | Audit SHAP leaders for leakage/regime breaks |
+| G3 | Active precision ≥ 54%, active MCC ≥ 0.08 (vs v1 0.037), positive ≥70% of years | Tighten conviction or h=5→10/20 |
+| G4 | Net Sharpe ≥ 1.0 (or IR ≥ 0.5) at 1.5× costs | Raise horizon / add rank hysteresis |
+| G5 | PBO < 0.30, DSR p < 0.05 | Simplify, raise regularisation |
+| G6 | kev adds ≥ +0.004 Rank IC (p<0.05 paired bootstrap) | Drop kev from live inference |
+
+**Output contract:** `results/v2_eval_report.json` with 8 blocks — run metadata,
+horizon decay, classification report, quintile table, year/VIX breakdown, top-20
+stable SHAP + train/val IC gap, net backtest at 1.0×/1.5×, and the
+v1-frozen / v2-tabular / v2+kev ablation comparison.
+
+### kev decision lane — correction of record
+`kev` and Ollama's `/v1/systemone` endpoint are **real** (endpoint added in
+Ollama 0.35; this project runs 0.40.16). The model is already downloaded locally
+as `Kev-4B-Q4_K_M.gguf` (2.9 GB) in the HuggingFace cache; it is not yet
+registered with `ollama create`. It answers several typed questions in one
+forward pass (`choice` / `noul` / `score`) and emits probabilities, not prose.
+An earlier review incorrectly called it fabricated — that claim is withdrawn.
+
+---
+
 ## Appendix A — Realistic expectations
 
 | Belief | Reality |

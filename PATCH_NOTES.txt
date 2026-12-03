@@ -22,6 +22,33 @@ Verification:
 - Python compileall: PASS
 - Pytest: 6 passed
 
+=== 2026-12-03 — ALPHA ENGINE v2 PIVOT (docs recorded, no code executed yet) ===
+
+Decision: keep the data/validation/API plumbing; replace the modelling,
+labelling and evaluation core. Freeze v1 permanently as the comparator so each
+v2 number answers "better than v1 by how much".
+
+Reason: v1 MCC 0.0372, balanced acc 0.3803, directional acc 0.4939/0.5132
+(results/metrics.json). Q0 Qwen base agreement 0.2655 — below 0.3333 random on
+3 classes (track_q/phase_0/verdict/q0_d1.json). 50 NIFTY names give breadth
+sqrt(50)≈7.1. The failure is the target/model, not the plumbing.
+
+Plan: M0 stop-and-freeze → M1 universe 50→200 → M2 excess-return targets →
+M3 ~40 features + kev lane → M4 rolling ensemble → M5 eval v2 → M6 backtest v2
+→ M7 live shadow ledger. One milestone per commit, hard exit checks, gates
+G0–G6 on OOF only. Full spec: MASTER_PLAN.md §15; plan file
+C:\Users\Ronny\.opencode\plan\2026-12-03-alpha-engine-v2-pivot.md.
+
+Correction of record: an earlier assessment wrongly called `kev` and Ollama's
+`/v1/systemone` endpoint fabricated. Both are real (endpoint since Ollama 0.35;
+this machine runs 0.40.16), and Kev-4B-Q4_K_M.gguf (2.9 GB) is already
+downloaded in the local HuggingFace cache — just not yet registered with
+`ollama create`. The claim is withdrawn; see architecture.md.
+
+Docs updated in this pass only: MASTER_PLAN.md, architecture.md,
+PROJECT_STRUCTURE.md, TRACK_Q_LLM_RATER_v2.md, PATCH_NOTES.txt, COMMANDS.txt.
+No implementation started.
+
 Note:
 A real live 16-year market/news run depends on the external providers and credentials configured
 for the user's machine. Those providers are intentionally not mocked in production execution.

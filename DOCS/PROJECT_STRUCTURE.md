@@ -493,3 +493,32 @@ monitor.py         -->  drift detection
 - **India-only scope:** NSE symbols, INR costs, IST timestamps.
 - **Free data sources only:** no paid API subscriptions.
 - **Delivery cost model:** 31.5 bps round-trip (realistic A-band).
+
+---
+
+## 14. Alpha Engine v2 paths (planned — 2026-12-03)
+
+These paths are where the v2 rung will live. The v1 core and its metrics stay
+where they are, frozen as the comparator.
+
+| Path | Purpose | Milestone |
+|---|---|---|
+| `archive/track_q_qwen8b/` | Phases 3–8 of Track Q, **moved not deleted** (Q0 base 0.2655 < random, 6 GB VRAM ceiling made STaR/QLoRA negative-ROI) | M0 |
+| `results/v1_baseline_frozen.json` | Read-only v1 baseline: MCC 0.0372, balanced acc 0.3803, dir acc 0.4939/0.5132, net backtest, **plus the Q0 verdict as a comparator row** | M0 |
+| `data/snapshots/` + SHA-256 manifest | Immutable frozen research snapshot for all v2 experiments | M0 |
+| `config/universe_history.json` | Point-in-time NIFTY 200 membership + delisted handling (`universe.py` already reads this shape) | M1 |
+| `src/stockml/targets/v2_targets.py` | h ∈ {5,10,20}; volatility-scaled excess return vs cross-sectional median; `y_rank`, `y_cls3` (30/40/30), `y_meta` | M2 |
+| `src/stockml/features/v2_features.py` | ~40 stationary features in 6 orthogonal buckets; collinearity pruning inside folds only | M3 |
+| `src/stockml/data/kev_event_extractor.py` | POST `/v1/systemone` (`choice`/`noul`/`score`) with resumable content-hash cache | M3 |
+| `src/stockml/validation/v2_walk_forward.py` | Rolling 6y / 3y half-life, purge h+5, step 63d, final 18 months sealed | M4 |
+| `src/stockml/evaluation/v2_eval.py` | Rank IC/ICIR, quintiles, decay, year/VIX, Brier/ECE, DSR/PBO, DM vs v1, kev ablation | M5 |
+| `src/stockml/backtest/v2_backtest.py` | Overlapping tranches, inverse-vol sizing, 10%/25% caps, 31.5 bps + slippage, 1.5×/2× stress | M6 |
+| `src/stockml/live/daily_runner.py` | 16:30 IST EOD runner; kev only on unseen filings | M7 |
+| `results/live_shadow_ledger.parquet` | Append-only forward proof: `decision_date = T`, `resolved = False`, filled at T+h | M7 |
+| `results/v2_eval_report.json` | The 8-block output contract passed back for joint review | M5 |
+| `results/v2_training_curves.jsonl` | Train/validation Rank IC + loss every 25 boosting rounds | M4 |
+
+**kev correction:** `kev` and `/v1/systemone` are real (Ollama ≥ 0.35; this
+machine runs 0.40.16). `Kev-4B-Q4_K_M.gguf` (~2.9 GB) is already in the local
+HuggingFace cache but not yet registered with `ollama create`. An earlier note
+in the review called them fabricated — that claim is withdrawn. See `architecture.md`.

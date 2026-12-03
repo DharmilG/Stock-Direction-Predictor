@@ -6,6 +6,18 @@
 
 ### Status Ledger (updated 2026-10-20 - DONE vs PENDING/TODO)
 
+> **2026-12-03 addendum — Q0 PASSED, then Phases 3–8 ARCHIVED.** Q0-D1 finished
+> with `n=1431`, `pass: true`, `complete: true`, Qwen agreement `0.2655` and
+> delta `+0.0643` vs FinBERT (`track_q/phase_0/verdict/q0_d1.json`). The gate is
+> open and stays recorded as evidence — but Phases 3–8 were **not continued**:
+> a base agreement of `0.2655` is below `0.3333` random on 3 classes, and a 4-bit
+> 8B model cannot be fine-tuned usefully on this 6 GB RTX 3050. They were moved
+> to `archive/track_q_qwen8b/` (**moved, never deleted**) under the Alpha Engine
+> v2 pivot documented in `MASTER_PLAN.md` §15. Phase 3's supervisor and
+> fault-tolerant resume code remain there as reusable infrastructure. The
+> Phase 3 pilot left 38 ledger rows / 13 cases with zero harness failures —
+> proof the resume design works, not a result to build on.
+
 | Item | Status | Evidence |
 |---|---|---|
 | Phase 0 — Environment | **DONE** | `artifacts/state/qwen_setup.json` (`status: complete`, Ollama 0.34.2, WSL torch cu130) |

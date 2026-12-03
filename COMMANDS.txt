@@ -165,3 +165,23 @@ up, then open #/compare in the dashboard:
 Every other /dashboard/* route takes ?model=v1|v2 and reads that model's own artefacts.
 v2 is not promotable by design - the gates on the page are the whole decision - and the
 label work in DOCS/MASTER_PLAN.md section 14.2.1 is still the blocker.
+
+=== ALPHA ENGINE v2 — commands will be added as each milestone lands ===
+
+The v1 pipeline above stays unchanged and is frozen as the comparator. New
+commands appear here only when their milestone passes its exit check (see
+MASTER_PLAN.md section 15). Planned entry points, not yet runnable:
+
+  M0  freeze v1 baseline + SHA-256 snapshot of verified tables
+  M1  expand universe: config/universe_history.json (NIFTY 50 -> 200)
+  M2  python -m stockml.targets.v2_targets --horizons 5,10,20
+  M3  ollama create kev-4b -f <Modelfile>   (register the downloaded GGUF)
+      python -m stockml.data.kev_event_extractor --resume
+  M4  python -m stockml.validation.v2_walk_forward
+  M5  python -m stockml.evaluation.v2_eval   -> results/v2_eval_report.json
+  M6  python -m stockml.backtest.v2_backtest
+  M7  python -m stockml.live.daily_runner    (16:30 IST Mon-Fri)
+
+Gate gates G1-G6 are read from OOF predictions only. The final 18-month holdout
+is sealed until every gate passes. Only installed models are allowed (G0):
+qwen3:8b, FinBERT, and kev via Ollama /v1/systemone.
