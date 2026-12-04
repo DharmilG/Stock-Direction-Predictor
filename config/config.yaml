@@ -136,3 +136,22 @@ monitoring:
   drift_lookback: 20
   psi_buckets: 10
   drift_psi_threshold: 0.25
+
+# Alpha Engine v2 rung. v1 remains the default; v2 columns are added alongside
+# and only become the default after M5/M6 gates pass.
+targets:
+  default_version: v1        # DO NOT FLIP until G1-G5 pass on OOF
+  v2_horizons: [5, 10, 20]
+  v2_train_target: y_reg_h10  # train continuous/rank; grade classification on y_cls3_h10
+
+# Timeline lock, set from the M1 audit (285,370 eligible symbol-day rows,
+# 2020-01-01 .. 2026-12-04). OOF is the expanding walk-forward era; the final
+# 12 months are strictly locked and must not be inspected or tuned on.
+v2_oof_end: "2025-11-30"
+v2_holdout_start: "2025-12-01"
+
+# Liquidity/eligibility (M1) and cost model (v1 backtest) referenced by v2
+# targets so they cannot drift.
+v2_universe_min_coverage: 100   # daily cross-section n>=100 required for excess return
+v2_min_median_turnover_inr: 100000000   # INR 10 crore, M1 liquidity gate
+v2_cost_round_trip_bps: 31.5

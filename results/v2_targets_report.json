@@ -1,0 +1,1473 @@
+{
+  "schema": "m2-targets-v1",
+  "built_at": "2026-12-04T19:07:03.847926+00:00",
+  "config": {
+    "horizons": [
+      5,
+      10,
+      20
+    ],
+    "min_cross_section_n": 100,
+    "cost_2x_round_trip": 0.0063,
+    "sigma_floor_daily": 0.005,
+    "rank_down_pct": 0.3,
+    "rank_up_pct": 0.7,
+    "min_flat_run": 5,
+    "outlier_thresholds": {
+      "5": 0.8,
+      "20": 1.2
+    },
+    "oof_end": "2025-11-30",
+    "holdout_start": "2025-12-01"
+  },
+  "inputs": {
+    "universe_symbols": 200,
+    "missing_ohlcv": [],
+    "calendar_sessions": 4156,
+    "raw_ohlcv_rows": 687035,
+    "off_calendar_rows_dropped": 3192
+  },
+  "plane": {
+    "rows_total": 683843,
+    "rows_eligible": 285060,
+    "symbols": 200,
+    "sessions": 4156,
+    "date_range_all": [
+      "2010-01-04",
+      "2026-12-04"
+    ],
+    "date_range_eligible": [
+      "2020-01-02",
+      "2026-12-04"
+    ],
+    "rows_valid_by_horizon": {
+      "h5": 283834,
+      "h10": 282829,
+      "h20": 280847
+    },
+    "rows_quarantined_by_horizon": {
+      "h5": 254,
+      "h10": 299,
+      "h20": 389
+    },
+    "rows_quarantined_eligible_by_horizon": {
+      "h5": 44,
+      "h10": 64,
+      "h20": 104
+    }
+  },
+  "class_balance_per_year": {
+    "h5": {
+      "2020": {
+        "n": 32365,
+        "down_pct": 0.296493,
+        "flat_pct": 0.39932,
+        "up_pct": 0.304187
+      },
+      "2021": {
+        "n": 37804,
+        "down_pct": 0.296926,
+        "flat_pct": 0.399587,
+        "up_pct": 0.303486
+      },
+      "2022": {
+        "n": 39536,
+        "down_pct": 0.296995,
+        "flat_pct": 0.399737,
+        "up_pct": 0.303268
+      },
+      "2023": {
+        "n": 41958,
+        "down_pct": 0.297416,
+        "flat_pct": 0.399328,
+        "up_pct": 0.303256
+      },
+      "2024": {
+        "n": 43841,
+        "down_pct": 0.297575,
+        "flat_pct": 0.399238,
+        "up_pct": 0.303187
+      },
+      "2025": {
+        "n": 45989,
+        "down_pct": 0.297397,
+        "flat_pct": 0.399791,
+        "up_pct": 0.302812
+      },
+      "2026": {
+        "n": 42341,
+        "down_pct": 0.298198,
+        "flat_pct": 0.398385,
+        "up_pct": 0.303417
+      }
+    },
+    "h10": {
+      "2020": {
+        "n": 32360,
+        "down_pct": 0.296477,
+        "flat_pct": 0.399351,
+        "up_pct": 0.304172
+      },
+      "2021": {
+        "n": 37799,
+        "down_pct": 0.296966,
+        "flat_pct": 0.399508,
+        "up_pct": 0.303527
+      },
+      "2022": {
+        "n": 39531,
+        "down_pct": 0.296982,
+        "flat_pct": 0.399762,
+        "up_pct": 0.303256
+      },
+      "2023": {
+        "n": 41953,
+        "down_pct": 0.297452,
+        "flat_pct": 0.399256,
+        "up_pct": 0.303292
+      },
+      "2024": {
+        "n": 43841,
+        "down_pct": 0.297575,
+        "flat_pct": 0.399238,
+        "up_pct": 0.303187
+      },
+      "2025": {
+        "n": 45989,
+        "down_pct": 0.297397,
+        "flat_pct": 0.399791,
+        "up_pct": 0.302812
+      },
+      "2026": {
+        "n": 41356,
+        "down_pct": 0.298167,
+        "flat_pct": 0.398443,
+        "up_pct": 0.30339
+      }
+    },
+    "h20": {
+      "2020": {
+        "n": 32350,
+        "down_pct": 0.296538,
+        "flat_pct": 0.399227,
+        "up_pct": 0.304235
+      },
+      "2021": {
+        "n": 37789,
+        "down_pct": 0.296912,
+        "flat_pct": 0.399614,
+        "up_pct": 0.303475
+      },
+      "2022": {
+        "n": 39521,
+        "down_pct": 0.296931,
+        "flat_pct": 0.399863,
+        "up_pct": 0.303206
+      },
+      "2023": {
+        "n": 41943,
+        "down_pct": 0.297404,
+        "flat_pct": 0.399352,
+        "up_pct": 0.303245
+      },
+      "2024": {
+        "n": 43841,
+        "down_pct": 0.297575,
+        "flat_pct": 0.399238,
+        "up_pct": 0.303187
+      },
+      "2025": {
+        "n": 45989,
+        "down_pct": 0.297397,
+        "flat_pct": 0.399791,
+        "up_pct": 0.302812
+      },
+      "2026": {
+        "n": 39414,
+        "down_pct": 0.298143,
+        "flat_pct": 0.398488,
+        "up_pct": 0.303369
+      }
+    }
+  },
+  "class_balance_check": {
+    "h5": {
+      "max_abs_deviation_from_30_40_30": 0.004187,
+      "within_1pct": true
+    },
+    "h10": {
+      "max_abs_deviation_from_30_40_30": 0.004172,
+      "within_1pct": true
+    },
+    "h20": {
+      "max_abs_deviation_from_30_40_30": 0.004235,
+      "within_1pct": true
+    }
+  },
+  "summary_stats": {
+    "y_excess_h5": {
+      "n": 283834,
+      "mean": 0.003277548244254151,
+      "std": 0.045160521892377826,
+      "min": -0.7850345378342365,
+      "max": 1.87447748286969,
+      "pct_abs_clipped_at_3": 0.0,
+      "pct_abs_gt_63bps": 0.8361471846219973
+    },
+    "y_reg_h5": {
+      "n": 283834,
+      "mean": 0.06507504848594732,
+      "std": 0.9635732275921508,
+      "min": -3.0,
+      "max": 3.0,
+      "pct_abs_clipped_at_3": 0.016805597638056047
+    },
+    "y_excess_h10": {
+      "n": 282829,
+      "mean": 0.005151651432861603,
+      "std": 0.0635860402440294,
+      "min": -0.8075814354751873,
+      "max": 1.8196365287522946,
+      "pct_abs_clipped_at_3": 0.0,
+      "pct_abs_gt_63bps": 0.8856305400082736
+    },
+    "y_reg_h10": {
+      "n": 282829,
+      "mean": 0.06977399021744396,
+      "std": 0.9723315274339123,
+      "min": -3.0,
+      "max": 3.0,
+      "pct_abs_clipped_at_3": 0.016494065318620084
+    },
+    "y_excess_h20": {
+      "n": 280847,
+      "mean": 0.00849086758298807,
+      "std": 0.09161199953183576,
+      "min": -0.829947254317671,
+      "max": 1.7788668449350338,
+      "pct_abs_clipped_at_3": 0.0,
+      "pct_abs_gt_63bps": 0.92093559838631
+    },
+    "y_reg_h20": {
+      "n": 280847,
+      "mean": 0.07522962747735934,
+      "std": 0.998527782283584,
+      "min": -3.0,
+      "max": 3.0,
+      "pct_abs_clipped_at_3": 0.018148671696688944
+    }
+  },
+  "extreme_outliers": [
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "YESBANK",
+      "date": "2020-03-09",
+      "r_raw": 1.762313,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "YESBANK",
+      "date": "2020-03-12",
+      "r_raw": 1.625277,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "ADANIENT",
+      "date": "2015-05-26",
+      "r_raw": 1.608952,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "IDEA",
+      "date": "2019-11-14",
+      "r_raw": 1.444444,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "YESBANK",
+      "date": "2020-03-06",
+      "r_raw": 1.4,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "IDEA",
+      "date": "2019-11-13",
+      "r_raw": 1.313433,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "YESBANK",
+      "date": "2020-03-11",
+      "r_raw": 1.148084,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "PATANJALI",
+      "date": "2020-01-17",
+      "r_raw": -0.951642,
+      "eligible": false,
+      "verdict": "flat_tape_artifact"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "PATANJALI",
+      "date": "2020-01-20",
+      "r_raw": -0.946716,
+      "eligible": false,
+      "verdict": "flat_tape_artifact"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "PATANJALI",
+      "date": "2020-01-21",
+      "r_raw": -0.944179,
+      "eligible": false,
+      "verdict": "flat_tape_artifact"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "PATANJALI",
+      "date": "2020-01-22",
+      "r_raw": -0.941493,
+      "eligible": false,
+      "verdict": "flat_tape_artifact"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "PATANJALI",
+      "date": "2020-01-23",
+      "r_raw": -0.938657,
+      "eligible": false,
+      "verdict": "flat_tape_artifact"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "IREDA",
+      "date": "2023-12-06",
+      "r_raw": 0.890881,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "IREDA",
+      "date": "2023-12-07",
+      "r_raw": 0.87539,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-18",
+      "r_raw": 0.872483,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "SUZLON",
+      "date": "2019-12-31",
+      "r_raw": 0.864866,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "IDEA",
+      "date": "2020-06-01",
+      "r_raw": 0.857143,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "ADANIENT",
+      "date": "2015-06-02",
+      "r_raw": -0.824699,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-19",
+      "r_raw": 0.819699,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "SUZLON",
+      "date": "2019-12-30",
+      "r_raw": 0.81579,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 5,
+      "threshold": 0.8,
+      "ticker": "HINDCOPPER",
+      "date": "2011-12-29",
+      "r_raw": 0.807362,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-01-24",
+      "r_raw": 2.308642,
+      "eligible": false,
+      "verdict": "flat_tape_artifact"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-01-30",
+      "r_raw": 2.167883,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-01-29",
+      "r_raw": 2.163266,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-01-28",
+      "r_raw": 2.157754,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-01-27",
+      "r_raw": 2.151261,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-05",
+      "r_raw": 2.034549,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-04",
+      "r_raw": 2.030181,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-03",
+      "r_raw": 2.027426,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-01-31",
+      "r_raw": 2.024337,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-05-27",
+      "r_raw": 1.930647,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "IDEA",
+      "date": "2020-05-08",
+      "r_raw": 1.905882,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-06",
+      "r_raw": 1.897033,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIENT",
+      "date": "2015-05-05",
+      "r_raw": 1.874022,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-07",
+      "r_raw": 1.766666,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "IDEA",
+      "date": "2020-05-07",
+      "r_raw": 1.75,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-05-28",
+      "r_raw": 1.666052,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-05-26",
+      "r_raw": 1.651789,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-17",
+      "r_raw": 1.650893,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-15",
+      "r_raw": 1.650787,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-16",
+      "r_raw": 1.650731,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-13",
+      "r_raw": 1.650341,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-09",
+      "r_raw": 1.650249,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-03",
+      "r_raw": 1.650175,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-08",
+      "r_raw": 1.650114,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-07",
+      "r_raw": 1.650083,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-04-01",
+      "r_raw": 1.649881,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-30",
+      "r_raw": 1.649811,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-31",
+      "r_raw": 1.649599,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-26",
+      "r_raw": 1.649264,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-27",
+      "r_raw": 1.649176,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-25",
+      "r_raw": 1.648958,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-24",
+      "r_raw": 1.648429,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-23",
+      "r_raw": 1.647647,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-20",
+      "r_raw": 1.647219,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-19",
+      "r_raw": 1.646795,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-18",
+      "r_raw": 1.646378,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-17",
+      "r_raw": 1.646265,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-16",
+      "r_raw": 1.645253,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-06",
+      "r_raw": 1.644578,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-05",
+      "r_raw": 1.644529,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-13",
+      "r_raw": 1.644522,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-12",
+      "r_raw": 1.644456,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-09",
+      "r_raw": 1.644292,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-11",
+      "r_raw": 1.644262,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-04",
+      "r_raw": 1.64409,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-25",
+      "r_raw": 1.643555,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-27",
+      "r_raw": 1.643548,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-26",
+      "r_raw": 1.643522,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-12",
+      "r_raw": 1.643512,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-20",
+      "r_raw": 1.643487,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-03",
+      "r_raw": 1.643206,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-03-02",
+      "r_raw": 1.643014,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-13",
+      "r_raw": 1.642947,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-28",
+      "r_raw": 1.642857,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-24",
+      "r_raw": 1.642724,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-11",
+      "r_raw": 1.642366,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-19",
+      "r_raw": 1.642344,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-17",
+      "r_raw": 1.642129,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-14",
+      "r_raw": 1.642092,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-18",
+      "r_raw": 1.641855,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-02-10",
+      "r_raw": 1.640692,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "HINDCOPPER",
+      "date": "2021-01-29",
+      "r_raw": 1.588623,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "HINDCOPPER",
+      "date": "2021-02-01",
+      "r_raw": 1.560466,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "HINDCOPPER",
+      "date": "2021-01-28",
+      "r_raw": 1.539682,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "IDEA",
+      "date": "2019-11-14",
+      "r_raw": 1.537037,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-05-29",
+      "r_raw": 1.527455,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2014-05-14",
+      "r_raw": 1.433775,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-03",
+      "r_raw": 1.411538,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-05",
+      "r_raw": 1.408621,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-06",
+      "r_raw": 1.407225,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2014-05-13",
+      "r_raw": 1.401993,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2014-05-12",
+      "r_raw": 1.400697,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "PATANJALI",
+      "date": "2020-05-22",
+      "r_raw": 1.399342,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-07-29",
+      "r_raw": 1.380117,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "HINDCOPPER",
+      "date": "2021-02-02",
+      "r_raw": 1.370256,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-07-28",
+      "r_raw": 1.351515,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2020-12-09",
+      "r_raw": 1.347222,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-09",
+      "r_raw": 1.333879,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2014-05-09",
+      "r_raw": 1.321429,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "HINDCOPPER",
+      "date": "2021-01-27",
+      "r_raw": 1.313149,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-08-03",
+      "r_raw": 1.303922,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-07-31",
+      "r_raw": 1.297436,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-07-30",
+      "r_raw": 1.295699,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "IDEA",
+      "date": "2020-05-14",
+      "r_raw": 1.273684,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ATGL",
+      "date": "2023-11-07",
+      "r_raw": 1.266446,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-08-06",
+      "r_raw": 1.256881,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-08-07",
+      "r_raw": 1.253275,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2014-05-08",
+      "r_raw": 1.250909,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-08-05",
+      "r_raw": 1.244019,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-02",
+      "r_raw": 1.241187,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2020-12-08",
+      "r_raw": 1.236111,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIGREEN",
+      "date": "2018-07-04",
+      "r_raw": 1.233222,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "SUZLON",
+      "date": "2014-05-15",
+      "r_raw": 1.206081,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ATGL",
+      "date": "2023-11-09",
+      "r_raw": 1.205607,
+      "eligible": true,
+      "verdict": "genuine_extreme_move"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "CGPOWER",
+      "date": "2020-07-27",
+      "r_raw": 1.202381,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    },
+    {
+      "horizon": 20,
+      "threshold": 1.2,
+      "ticker": "ADANIGREEN",
+      "date": "2018-06-28",
+      "r_raw": 1.20202,
+      "eligible": false,
+      "verdict": "outside_eligible_plane"
+    }
+  ],
+  "extreme_outlier_tally": {
+    "total": 117,
+    "eligible": 15,
+    "flat_tape_artifacts": 6,
+    "genuine_moves": 15
+  },
+  "flat_tape_runs": [
+    {
+      "ticker": "GVT&D",
+      "run_sessions": 113,
+      "from": "2016-09-12",
+      "to": "2017-02-23",
+      "eligible_rows": 0
+    },
+    {
+      "ticker": "PATANJALI",
+      "run_sessions": 52,
+      "from": "2019-11-13",
+      "to": "2020-01-24",
+      "eligible_rows": 0
+    },
+    {
+      "ticker": "ASTRAL",
+      "run_sessions": 5,
+      "from": "2012-04-13",
+      "to": "2012-04-19",
+      "eligible_rows": 0
+    },
+    {
+      "ticker": "GODFRYPHLP",
+      "run_sessions": 5,
+      "from": "2010-04-21",
+      "to": "2010-04-27",
+      "eligible_rows": 0
+    },
+    {
+      "ticker": "IDEA",
+      "run_sessions": 5,
+      "from": "2021-04-19",
+      "to": "2021-04-26",
+      "eligible_rows": 5
+    },
+    {
+      "ticker": "IDEA",
+      "run_sessions": 5,
+      "from": "2023-04-13",
+      "to": "2023-04-20",
+      "eligible_rows": 5
+    },
+    {
+      "ticker": "SUZLON",
+      "run_sessions": 5,
+      "from": "2019-12-16",
+      "to": "2019-12-20",
+      "eligible_rows": 0
+    },
+    {
+      "ticker": "YESBANK",
+      "run_sessions": 5,
+      "from": "2021-01-01",
+      "to": "2021-01-07",
+      "eligible_rows": 5
+    },
+    {
+      "ticker": "YESBANK",
+      "run_sessions": 5,
+      "from": "2022-06-30",
+      "to": "2022-07-06",
+      "eligible_rows": 5
+    }
+  ],
+  "dq_volume_zero": {
+    "rows_volume_zero": 485,
+    "eligible_rows_volume_zero": 225,
+    "eligible_zero_volume_with_bhavcopy_match": 224,
+    "eligible_zero_volume_with_positive_exchange_turnover": 224,
+    "verdict": "yfinance volume field under-reports on these sessions; prices are unaffected. Volume is not used by any v2 target."
+  },
+  "timeline": {
+    "oof_rows": 634194,
+    "holdout_rows": 49649,
+    "oof_eligible_valid_h5": 237329,
+    "holdout_eligible_valid_h5": 46505,
+    "holdout_sessions": 249,
+    "holdout_date_range": [
+      "2025-12-01",
+      "2026-12-04"
+    ]
+  },
+  "verification": {
+    "off_calendar_check": {
+      "raw_ohlcv_rows": 687035,
+      "calendar_sessions": 4156,
+      "off_calendar_rows_dropped": 3192
+    },
+    "m1_reconciliation": {
+      "m1_eligibility_rows": 687035,
+      "m1_eligible_rows": 285370,
+      "eligible_rows_off_calendar": 310,
+      "expected_after_join": 285060,
+      "plane_eligible_rows": 285060,
+      "reconciles": true
+    },
+    "price_sanity_eligible": {
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "volume": 225
+    },
+    "tail_rule": {
+      "h5": {
+        "tail_rows": 1200,
+        "tail_all_nan": true,
+        "non_tail_nan": 0,
+        "non_tail_valid": 682643
+      },
+      "h10": {
+        "tail_rows": 2200,
+        "tail_all_nan": true,
+        "non_tail_nan": 0,
+        "non_tail_valid": 681643
+      },
+      "h20": {
+        "tail_rows": 4200,
+        "tail_all_nan": true,
+        "non_tail_nan": 0,
+        "non_tail_valid": 679643
+      }
+    },
+    "sigma20_backward_only": {
+      "symbols_checked": 24,
+      "max_abs_diff_vs_independent_recompute": 5.030698080332741e-16,
+      "truncation_test_ok": true,
+      "truncation_failures": [],
+      "definition": "ddof=1 std of the 20 close-to-close returns of sessions t-20..t-1 (closes t-21..t-1), floored at 0.005"
+    },
+    "entry_exit_identity": {
+      "h5": {
+        "rows_checked": 2340,
+        "max_abs_err": 0.0
+      },
+      "h10": {
+        "rows_checked": 2340,
+        "max_abs_err": 0.0
+      },
+      "h20": {
+        "rows_checked": 2340,
+        "max_abs_err": 0.0
+      }
+    }
+  },
+  "outputs": {
+    "plane_path": "data\\v2\\targets_v2.parquet",
+    "plane_sha256": "4a159f16f58a42a8078c334bc144b66ee37e8fcd151ece5ef6995e931ecca7fe",
+    "plane_bytes": 71756176,
+    "report_path": "results\\v2_targets_report.json"
+  }
+}
