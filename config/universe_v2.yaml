@@ -1,0 +1,612 @@
+model_name: nifty200
+source: https://niftyindices.com/IndexConstituent/ind_nifty200list.csv
+fetched_at: '2026-12-04'
+count: 200
+survivorship_adjusted: false
+survivorship_note: Today's published roster only. NSE does not publish free historical
+  constituent membership, so per-year active counts must be computed from the eligibility
+  ledger in v2_eligibility.py, not from this file.
+extra_tickers:
+- ^NSEI
+- ^INDIAVIX
+symbols:
+- symbol: 360ONE
+  yahoo_ticker: 360ONE.NS
+  industry: Financial Services
+- symbol: ABB
+  yahoo_ticker: ABB.NS
+  industry: Capital Goods
+- symbol: ABCAPITAL
+  yahoo_ticker: ABCAPITAL.NS
+  industry: Financial Services
+- symbol: ADANIENSOL
+  yahoo_ticker: ADANIENSOL.NS
+  industry: Power
+- symbol: ADANIENT
+  yahoo_ticker: ADANIENT.NS
+  industry: Metals & Mining
+- symbol: ADANIGREEN
+  yahoo_ticker: ADANIGREEN.NS
+  industry: Power
+- symbol: ADANIPORTS
+  yahoo_ticker: ADANIPORTS.NS
+  industry: Services
+- symbol: ADANIPOWER
+  yahoo_ticker: ADANIPOWER.NS
+  industry: Power
+- symbol: AMBUJACEM
+  yahoo_ticker: AMBUJACEM.NS
+  industry: Construction Materials
+- symbol: APARINDS
+  yahoo_ticker: APARINDS.NS
+  industry: Capital Goods
+- symbol: APLAPOLLO
+  yahoo_ticker: APLAPOLLO.NS
+  industry: Capital Goods
+- symbol: APOLLOHOSP
+  yahoo_ticker: APOLLOHOSP.NS
+  industry: Healthcare
+- symbol: ASHOKLEY
+  yahoo_ticker: ASHOKLEY.NS
+  industry: Capital Goods
+- symbol: ASIANPAINT
+  yahoo_ticker: ASIANPAINT.NS
+  industry: Consumer Durables
+- symbol: ASTRAL
+  yahoo_ticker: ASTRAL.NS
+  industry: Capital Goods
+- symbol: ATGL
+  yahoo_ticker: ATGL.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: AUBANK
+  yahoo_ticker: AUBANK.NS
+  industry: Financial Services
+- symbol: AUROPHARMA
+  yahoo_ticker: AUROPHARMA.NS
+  industry: Healthcare
+- symbol: AXISBANK
+  yahoo_ticker: AXISBANK.NS
+  industry: Financial Services
+- symbol: BAJAJ-AUTO
+  yahoo_ticker: BAJAJ-AUTO.NS
+  industry: Automobile and Auto Components
+- symbol: BAJAJFINSV
+  yahoo_ticker: BAJAJFINSV.NS
+  industry: Financial Services
+- symbol: BAJAJHLDNG
+  yahoo_ticker: BAJAJHLDNG.NS
+  industry: Financial Services
+- symbol: BAJFINANCE
+  yahoo_ticker: BAJFINANCE.NS
+  industry: Financial Services
+- symbol: BANKBARODA
+  yahoo_ticker: BANKBARODA.NS
+  industry: Financial Services
+- symbol: BANKINDIA
+  yahoo_ticker: BANKINDIA.NS
+  industry: Financial Services
+- symbol: BDL
+  yahoo_ticker: BDL.NS
+  industry: Capital Goods
+- symbol: BEL
+  yahoo_ticker: BEL.NS
+  industry: Capital Goods
+- symbol: BHARATFORG
+  yahoo_ticker: BHARATFORG.NS
+  industry: Automobile and Auto Components
+- symbol: BHARTIARTL
+  yahoo_ticker: BHARTIARTL.NS
+  industry: Telecommunication
+- symbol: BHEL
+  yahoo_ticker: BHEL.NS
+  industry: Capital Goods
+- symbol: BIOCON
+  yahoo_ticker: BIOCON.NS
+  industry: Healthcare
+- symbol: BLUESTARCO
+  yahoo_ticker: BLUESTARCO.NS
+  industry: Consumer Durables
+- symbol: BOSCHLTD
+  yahoo_ticker: BOSCHLTD.NS
+  industry: Automobile and Auto Components
+- symbol: BPCL
+  yahoo_ticker: BPCL.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: BRITANNIA
+  yahoo_ticker: BRITANNIA.NS
+  industry: Fast Moving Consumer Goods
+- symbol: BSE
+  yahoo_ticker: BSE.NS
+  industry: Financial Services
+- symbol: CANBK
+  yahoo_ticker: CANBK.NS
+  industry: Financial Services
+- symbol: CGPOWER
+  yahoo_ticker: CGPOWER.NS
+  industry: Capital Goods
+- symbol: CHOLAFIN
+  yahoo_ticker: CHOLAFIN.NS
+  industry: Financial Services
+- symbol: CIPLA
+  yahoo_ticker: CIPLA.NS
+  industry: Healthcare
+- symbol: COALINDIA
+  yahoo_ticker: COALINDIA.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: COCHINSHIP
+  yahoo_ticker: COCHINSHIP.NS
+  industry: Capital Goods
+- symbol: COFORGE
+  yahoo_ticker: COFORGE.NS
+  industry: Information Technology
+- symbol: COLPAL
+  yahoo_ticker: COLPAL.NS
+  industry: Fast Moving Consumer Goods
+- symbol: CONCOR
+  yahoo_ticker: CONCOR.NS
+  industry: Services
+- symbol: CUMMINSIND
+  yahoo_ticker: CUMMINSIND.NS
+  industry: Capital Goods
+- symbol: DABUR
+  yahoo_ticker: DABUR.NS
+  industry: Fast Moving Consumer Goods
+- symbol: DIVISLAB
+  yahoo_ticker: DIVISLAB.NS
+  industry: Healthcare
+- symbol: DIXON
+  yahoo_ticker: DIXON.NS
+  industry: Consumer Durables
+- symbol: DLF
+  yahoo_ticker: DLF.NS
+  industry: Realty
+- symbol: DMART
+  yahoo_ticker: DMART.NS
+  industry: Consumer Services
+- symbol: DRREDDY
+  yahoo_ticker: DRREDDY.NS
+  industry: Healthcare
+- symbol: EICHERMOT
+  yahoo_ticker: EICHERMOT.NS
+  industry: Automobile and Auto Components
+- symbol: ENRIN
+  yahoo_ticker: ENRIN.NS
+  industry: Capital Goods
+- symbol: ETERNAL
+  yahoo_ticker: ETERNAL.NS
+  industry: Consumer Services
+- symbol: EXIDEIND
+  yahoo_ticker: EXIDEIND.NS
+  industry: Automobile and Auto Components
+- symbol: FEDERALBNK
+  yahoo_ticker: FEDERALBNK.NS
+  industry: Financial Services
+- symbol: FORTIS
+  yahoo_ticker: FORTIS.NS
+  industry: Healthcare
+- symbol: GAIL
+  yahoo_ticker: GAIL.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: GLENMARK
+  yahoo_ticker: GLENMARK.NS
+  industry: Healthcare
+- symbol: GMRAIRPORT
+  yahoo_ticker: GMRAIRPORT.NS
+  industry: Services
+- symbol: GODFRYPHLP
+  yahoo_ticker: GODFRYPHLP.NS
+  industry: Fast Moving Consumer Goods
+- symbol: GODREJCP
+  yahoo_ticker: GODREJCP.NS
+  industry: Fast Moving Consumer Goods
+- symbol: GODREJPROP
+  yahoo_ticker: GODREJPROP.NS
+  industry: Realty
+- symbol: GRASIM
+  yahoo_ticker: GRASIM.NS
+  industry: Construction Materials
+- symbol: GROWW
+  yahoo_ticker: GROWW.NS
+  industry: Financial Services
+- symbol: GVT&D
+  yahoo_ticker: GVT&D.NS
+  industry: Capital Goods
+- symbol: HAL
+  yahoo_ticker: HAL.NS
+  industry: Capital Goods
+- symbol: HAVELLS
+  yahoo_ticker: HAVELLS.NS
+  industry: Consumer Durables
+- symbol: HCLTECH
+  yahoo_ticker: HCLTECH.NS
+  industry: Information Technology
+- symbol: HDFCAMC
+  yahoo_ticker: HDFCAMC.NS
+  industry: Financial Services
+- symbol: HDFCBANK
+  yahoo_ticker: HDFCBANK.NS
+  industry: Financial Services
+- symbol: HDFCLIFE
+  yahoo_ticker: HDFCLIFE.NS
+  industry: Financial Services
+- symbol: HEROMOTOCO
+  yahoo_ticker: HEROMOTOCO.NS
+  industry: Automobile and Auto Components
+- symbol: HINDALCO
+  yahoo_ticker: HINDALCO.NS
+  industry: Metals & Mining
+- symbol: HINDCOPPER
+  yahoo_ticker: HINDCOPPER.NS
+  industry: Metals & Mining
+- symbol: HINDPETRO
+  yahoo_ticker: HINDPETRO.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: HINDUNILVR
+  yahoo_ticker: HINDUNILVR.NS
+  industry: Fast Moving Consumer Goods
+- symbol: HINDZINC
+  yahoo_ticker: HINDZINC.NS
+  industry: Metals & Mining
+- symbol: HYUNDAI
+  yahoo_ticker: HYUNDAI.NS
+  industry: Automobile and Auto Components
+- symbol: ICICIAMC
+  yahoo_ticker: ICICIAMC.NS
+  industry: Financial Services
+- symbol: ICICIBANK
+  yahoo_ticker: ICICIBANK.NS
+  industry: Financial Services
+- symbol: ICICIGI
+  yahoo_ticker: ICICIGI.NS
+  industry: Financial Services
+- symbol: IDEA
+  yahoo_ticker: IDEA.NS
+  industry: Telecommunication
+- symbol: IDFCFIRSTB
+  yahoo_ticker: IDFCFIRSTB.NS
+  industry: Financial Services
+- symbol: INDHOTEL
+  yahoo_ticker: INDHOTEL.NS
+  industry: Consumer Services
+- symbol: INDIANB
+  yahoo_ticker: INDIANB.NS
+  industry: Financial Services
+- symbol: INDIGO
+  yahoo_ticker: INDIGO.NS
+  industry: Services
+- symbol: INDUSINDBK
+  yahoo_ticker: INDUSINDBK.NS
+  industry: Financial Services
+- symbol: INDUSTOWER
+  yahoo_ticker: INDUSTOWER.NS
+  industry: Telecommunication
+- symbol: INFY
+  yahoo_ticker: INFY.NS
+  industry: Information Technology
+- symbol: IOC
+  yahoo_ticker: IOC.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: IRCTC
+  yahoo_ticker: IRCTC.NS
+  industry: Consumer Services
+- symbol: IREDA
+  yahoo_ticker: IREDA.NS
+  industry: Financial Services
+- symbol: IRFC
+  yahoo_ticker: IRFC.NS
+  industry: Financial Services
+- symbol: ITC
+  yahoo_ticker: ITC.NS
+  industry: Fast Moving Consumer Goods
+- symbol: JINDALSTEL
+  yahoo_ticker: JINDALSTEL.NS
+  industry: Metals & Mining
+- symbol: JIOFIN
+  yahoo_ticker: JIOFIN.NS
+  industry: Financial Services
+- symbol: JSWENERGY
+  yahoo_ticker: JSWENERGY.NS
+  industry: Power
+- symbol: JSWSTEEL
+  yahoo_ticker: JSWSTEEL.NS
+  industry: Metals & Mining
+- symbol: JUBLFOOD
+  yahoo_ticker: JUBLFOOD.NS
+  industry: Consumer Services
+- symbol: KALYANKJIL
+  yahoo_ticker: KALYANKJIL.NS
+  industry: Consumer Durables
+- symbol: KEI
+  yahoo_ticker: KEI.NS
+  industry: Capital Goods
+- symbol: KOTAKBANK
+  yahoo_ticker: KOTAKBANK.NS
+  industry: Financial Services
+- symbol: LAURUSLABS
+  yahoo_ticker: LAURUSLABS.NS
+  industry: Healthcare
+- symbol: LENSKART
+  yahoo_ticker: LENSKART.NS
+  industry: Consumer Services
+- symbol: LGEINDIA
+  yahoo_ticker: LGEINDIA.NS
+  industry: Consumer Durables
+- symbol: LICHSGFIN
+  yahoo_ticker: LICHSGFIN.NS
+  industry: Financial Services
+- symbol: LICI
+  yahoo_ticker: LICI.NS
+  industry: Financial Services
+- symbol: LODHA
+  yahoo_ticker: LODHA.NS
+  industry: Realty
+- symbol: LT
+  yahoo_ticker: LT.NS
+  industry: Construction
+- symbol: LTF
+  yahoo_ticker: LTF.NS
+  industry: Financial Services
+- symbol: LTM
+  yahoo_ticker: LTM.NS
+  industry: Information Technology
+- symbol: LUPIN
+  yahoo_ticker: LUPIN.NS
+  industry: Healthcare
+- symbol: M&M
+  yahoo_ticker: M&M.NS
+  industry: Automobile and Auto Components
+- symbol: M&MFIN
+  yahoo_ticker: M&MFIN.NS
+  industry: Financial Services
+- symbol: MAHABANK
+  yahoo_ticker: MAHABANK.NS
+  industry: Financial Services
+- symbol: MANKIND
+  yahoo_ticker: MANKIND.NS
+  industry: Healthcare
+- symbol: MARICO
+  yahoo_ticker: MARICO.NS
+  industry: Fast Moving Consumer Goods
+- symbol: MARUTI
+  yahoo_ticker: MARUTI.NS
+  industry: Automobile and Auto Components
+- symbol: MAXHEALTH
+  yahoo_ticker: MAXHEALTH.NS
+  industry: Healthcare
+- symbol: MAZDOCK
+  yahoo_ticker: MAZDOCK.NS
+  industry: Capital Goods
+- symbol: MCX
+  yahoo_ticker: MCX.NS
+  industry: Financial Services
+- symbol: MEESHO
+  yahoo_ticker: MEESHO.NS
+  industry: Consumer Services
+- symbol: MFSL
+  yahoo_ticker: MFSL.NS
+  industry: Financial Services
+- symbol: MOTHERSON
+  yahoo_ticker: MOTHERSON.NS
+  industry: Automobile and Auto Components
+- symbol: MOTILALOFS
+  yahoo_ticker: MOTILALOFS.NS
+  industry: Financial Services
+- symbol: MPHASIS
+  yahoo_ticker: MPHASIS.NS
+  industry: Information Technology
+- symbol: MRF
+  yahoo_ticker: MRF.NS
+  industry: Automobile and Auto Components
+- symbol: MUTHOOTFIN
+  yahoo_ticker: MUTHOOTFIN.NS
+  industry: Financial Services
+- symbol: NATIONALUM
+  yahoo_ticker: NATIONALUM.NS
+  industry: Metals & Mining
+- symbol: NAUKRI
+  yahoo_ticker: NAUKRI.NS
+  industry: Consumer Services
+- symbol: NESTLEIND
+  yahoo_ticker: NESTLEIND.NS
+  industry: Fast Moving Consumer Goods
+- symbol: NHPC
+  yahoo_ticker: NHPC.NS
+  industry: Power
+- symbol: NLCINDIA
+  yahoo_ticker: NLCINDIA.NS
+  industry: Power
+- symbol: NMDC
+  yahoo_ticker: NMDC.NS
+  industry: Metals & Mining
+- symbol: NTPC
+  yahoo_ticker: NTPC.NS
+  industry: Power
+- symbol: NYKAA
+  yahoo_ticker: NYKAA.NS
+  industry: Consumer Services
+- symbol: OBEROIRLTY
+  yahoo_ticker: OBEROIRLTY.NS
+  industry: Realty
+- symbol: OFSS
+  yahoo_ticker: OFSS.NS
+  industry: Information Technology
+- symbol: OIL
+  yahoo_ticker: OIL.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: ONGC
+  yahoo_ticker: ONGC.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: PAGEIND
+  yahoo_ticker: PAGEIND.NS
+  industry: Textiles
+- symbol: PATANJALI
+  yahoo_ticker: PATANJALI.NS
+  industry: Fast Moving Consumer Goods
+- symbol: PAYTM
+  yahoo_ticker: PAYTM.NS
+  industry: Financial Services
+- symbol: PERSISTENT
+  yahoo_ticker: PERSISTENT.NS
+  industry: Information Technology
+- symbol: PFC
+  yahoo_ticker: PFC.NS
+  industry: Financial Services
+- symbol: PHOENIXLTD
+  yahoo_ticker: PHOENIXLTD.NS
+  industry: Realty
+- symbol: PIDILITIND
+  yahoo_ticker: PIDILITIND.NS
+  industry: Chemicals
+- symbol: PIIND
+  yahoo_ticker: PIIND.NS
+  industry: Chemicals
+- symbol: PNB
+  yahoo_ticker: PNB.NS
+  industry: Financial Services
+- symbol: POLICYBZR
+  yahoo_ticker: POLICYBZR.NS
+  industry: Financial Services
+- symbol: POLYCAB
+  yahoo_ticker: POLYCAB.NS
+  industry: Capital Goods
+- symbol: POWERGRID
+  yahoo_ticker: POWERGRID.NS
+  industry: Power
+- symbol: POWERINDIA
+  yahoo_ticker: POWERINDIA.NS
+  industry: Capital Goods
+- symbol: PREMIERENE
+  yahoo_ticker: PREMIERENE.NS
+  industry: Capital Goods
+- symbol: PRESTIGE
+  yahoo_ticker: PRESTIGE.NS
+  industry: Realty
+- symbol: RADICO
+  yahoo_ticker: RADICO.NS
+  industry: Fast Moving Consumer Goods
+- symbol: RECLTD
+  yahoo_ticker: RECLTD.NS
+  industry: Financial Services
+- symbol: RELIANCE
+  yahoo_ticker: RELIANCE.NS
+  industry: Oil Gas & Consumable Fuels
+- symbol: RVNL
+  yahoo_ticker: RVNL.NS
+  industry: Construction
+- symbol: SAIL
+  yahoo_ticker: SAIL.NS
+  industry: Metals & Mining
+- symbol: SBICARD
+  yahoo_ticker: SBICARD.NS
+  industry: Financial Services
+- symbol: SBILIFE
+  yahoo_ticker: SBILIFE.NS
+  industry: Financial Services
+- symbol: SBIN
+  yahoo_ticker: SBIN.NS
+  industry: Financial Services
+- symbol: SHRIRAMFIN
+  yahoo_ticker: SHRIRAMFIN.NS
+  industry: Financial Services
+- symbol: SIEMENS
+  yahoo_ticker: SIEMENS.NS
+  industry: Capital Goods
+- symbol: SOLARINDS
+  yahoo_ticker: SOLARINDS.NS
+  industry: Chemicals
+- symbol: SRF
+  yahoo_ticker: SRF.NS
+  industry: Chemicals
+- symbol: SUNPHARMA
+  yahoo_ticker: SUNPHARMA.NS
+  industry: Healthcare
+- symbol: SUPREMEIND
+  yahoo_ticker: SUPREMEIND.NS
+  industry: Capital Goods
+- symbol: SUZLON
+  yahoo_ticker: SUZLON.NS
+  industry: Capital Goods
+- symbol: SWIGGY
+  yahoo_ticker: SWIGGY.NS
+  industry: Consumer Services
+- symbol: TATACAP
+  yahoo_ticker: TATACAP.NS
+  industry: Financial Services
+- symbol: TATACOMM
+  yahoo_ticker: TATACOMM.NS
+  industry: Telecommunication
+- symbol: TATACONSUM
+  yahoo_ticker: TATACONSUM.NS
+  industry: Fast Moving Consumer Goods
+- symbol: TATAPOWER
+  yahoo_ticker: TATAPOWER.NS
+  industry: Power
+- symbol: TATASTEEL
+  yahoo_ticker: TATASTEEL.NS
+  industry: Metals & Mining
+- symbol: TCS
+  yahoo_ticker: TCS.NS
+  industry: Information Technology
+- symbol: TECHM
+  yahoo_ticker: TECHM.NS
+  industry: Information Technology
+- symbol: TIINDIA
+  yahoo_ticker: TIINDIA.NS
+  industry: Automobile and Auto Components
+- symbol: TITAN
+  yahoo_ticker: TITAN.NS
+  industry: Consumer Durables
+- symbol: TMCV
+  yahoo_ticker: TMCV.NS
+  industry: Capital Goods
+- symbol: TMPV
+  yahoo_ticker: TMPV.NS
+  industry: Automobile and Auto Components
+- symbol: TORNTPHARM
+  yahoo_ticker: TORNTPHARM.NS
+  industry: Healthcare
+- symbol: TRENT
+  yahoo_ticker: TRENT.NS
+  industry: Consumer Services
+- symbol: TVSMOTOR
+  yahoo_ticker: TVSMOTOR.NS
+  industry: Automobile and Auto Components
+- symbol: ULTRACEMCO
+  yahoo_ticker: ULTRACEMCO.NS
+  industry: Construction Materials
+- symbol: UNIONBANK
+  yahoo_ticker: UNIONBANK.NS
+  industry: Financial Services
+- symbol: UNITDSPR
+  yahoo_ticker: UNITDSPR.NS
+  industry: Fast Moving Consumer Goods
+- symbol: UPL
+  yahoo_ticker: UPL.NS
+  industry: Chemicals
+- symbol: VAML
+  yahoo_ticker: VAML.NS
+  industry: Metals & Mining
+- symbol: VBL
+  yahoo_ticker: VBL.NS
+  industry: Fast Moving Consumer Goods
+- symbol: VEDL
+  yahoo_ticker: VEDL.NS
+  industry: Metals & Mining
+- symbol: VMM
+  yahoo_ticker: VMM.NS
+  industry: Consumer Services
+- symbol: VOLTAS
+  yahoo_ticker: VOLTAS.NS
+  industry: Consumer Durables
+- symbol: WAAREEENER
+  yahoo_ticker: WAAREEENER.NS
+  industry: Capital Goods
+- symbol: WIPRO
+  yahoo_ticker: WIPRO.NS
+  industry: Information Technology
+- symbol: YESBANK
+  yahoo_ticker: YESBANK.NS
+  industry: Financial Services
+- symbol: ZYDUSLIFE
+  yahoo_ticker: ZYDUSLIFE.NS
+  industry: Healthcare

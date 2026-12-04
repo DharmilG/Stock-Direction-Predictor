@@ -1,0 +1,36 @@
+{
+  "schema": "m1-leakage-audit-v1",
+  "checked_at": "2026-12-04T21:36:00.412113+05:30",
+  "universe": 200,
+  "violations": [
+    {
+      "kind": "ohlcv",
+      "files": 200,
+      "rows": 687035,
+      "off_calendar_rows": 3192,
+      "violations": [],
+      "violation_count": 0
+    },
+    {
+      "kind": "bhavcopy",
+      "present": true,
+      "rows": 3209763,
+      "violations": [],
+      "violation_count": 0,
+      "off_calendar_rows": 5288,
+      "date_range": [
+        "2020-01-01",
+        "2026-12-04"
+      ]
+    },
+    {
+      "kind": "announcements",
+      "files": 50,
+      "rows": 93659,
+      "violations": [],
+      "violation_count": 0
+    }
+  ],
+  "total_violations": 0,
+  "exit_check": "PASS"
+}

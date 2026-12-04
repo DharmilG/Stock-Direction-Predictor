@@ -39,16 +39,23 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+RAW_V2 = REPO_ROOT / "data" / "raw_v2"
 
 FILES = [
     "config/config.yaml",
     "config/q_track.yaml",
     "config/universe_history.json.example",
+    "config/universe_v2.yaml",
+    "config/symbol_aliases_v2.yaml",
     "data/reference/trading_calendar.parquet",
     "data/reference/sector_map.json",
+    "data/reference/sector_map_v2.json",
+    "data/reference_v2/eligibility_v2.parquet",
     "results/metrics.json",
     "results/backtest_metrics.json",
     "results/v1_baseline_frozen.json",
+    "results/reference_v2_audit.json",
+    "results/m1_leakage_audit.json",
     "track_q/phase_0/verdict/q0_d1.json",
 ]
 
@@ -94,7 +101,11 @@ def build(name: str) -> int:
     os.chdir(REPO_ROOT)
     snap = REPO_ROOT / "data" / "snapshots" / name
 
-    files = sorted(glob.glob("data/processed/*_dataset.parquet")) + FILES
+    files = (sorted(glob.glob("data/processed/*_dataset.parquet"))
+             + sorted(glob.glob("data/raw_v2/*.NS.parquet"))
+             + sorted(glob.glob("data/raw_v2/IDX_*.parquet"))
+             + [str(RAW_V2 / "nse_bhavcopy_v2.parquet")]
+             + FILES)
     files = [f for f in files if os.path.exists(f)]
     missing = [f for f in FILES if not os.path.exists(f)]
     if missing:

@@ -1,0 +1,4 @@
+generated_at: '2026-12-04'
+ticker_overrides: {}
+note: Rotate to the yahoo_ticker in universe_v2.yaml instead of hardcoding .NS when
+  a symbol is renamed (e.g. a scheme of arrangement print).

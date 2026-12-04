@@ -1,0 +1,223 @@
+{
+  "schema": "m1-audit-v1",
+  "generated_at": "2026-12-04",
+  "universe": {
+    "declared": 200,
+    "ohlcv_ok": 200,
+    "files_on_disk": 200,
+    "failed": []
+  },
+  "survivorship_adjusted": false,
+  "survivorship_note": "Today's published roster only. per-year counts below come from the backward-looking eligibility flag on data that actually exists, not from invented membership history.",
+  "eligibility": {
+    "symbol_day_rows": 687035,
+    "eligible_rows": 285370,
+    "frac_eligible": 0.4153645738572271,
+    "filtered_low_liquidity": 11450,
+    "pct_filtered_low_liquidity": 0.016665817607545468,
+    "filtered_short_history": 50242,
+    "pct_filtered_short_history": 0.07312873434395628,
+    "per_year": [
+      {
+        "year": 2010,
+        "symbol_days": 34297,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 251
+      },
+      {
+        "year": 2011,
+        "symbol_days": 34841,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 246
+      },
+      {
+        "year": 2012,
+        "symbol_days": 35481,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 245
+      },
+      {
+        "year": 2013,
+        "symbol_days": 36208,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 248
+      },
+      {
+        "year": 2014,
+        "symbol_days": 35624,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 244
+      },
+      {
+        "year": 2015,
+        "symbol_days": 36088,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 246
+      },
+      {
+        "year": 2016,
+        "symbol_days": 36812,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 246
+      },
+      {
+        "year": 2017,
+        "symbol_days": 38684,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 248
+      },
+      {
+        "year": 2018,
+        "symbol_days": 40495,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 246
+      },
+      {
+        "year": 2019,
+        "symbol_days": 41051,
+        "eligible": 0,
+        "frac_eligible": 0.0,
+        "distinct_dates": 243
+      },
+      {
+        "year": 2020,
+        "symbol_days": 43460,
+        "eligible": 32501,
+        "frac_eligible": 0.747837091578463,
+        "distinct_dates": 251
+      },
+      {
+        "year": 2021,
+        "symbol_days": 44209,
+        "eligible": 37820,
+        "frac_eligible": 0.855481915447081,
+        "distinct_dates": 248
+      },
+      {
+        "year": 2022,
+        "symbol_days": 45294,
+        "eligible": 39547,
+        "frac_eligible": 0.8731178522541617,
+        "distinct_dates": 248
+      },
+      {
+        "year": 2023,
+        "symbol_days": 45107,
+        "eligible": 41969,
+        "frac_eligible": 0.9304320837120624,
+        "distinct_dates": 245
+      },
+      {
+        "year": 2024,
+        "symbol_days": 45971,
+        "eligible": 43841,
+        "frac_eligible": 0.9536664418872768,
+        "distinct_dates": 246
+      },
+      {
+        "year": 2025,
+        "symbol_days": 47932,
+        "eligible": 45989,
+        "frac_eligible": 0.959463406492531,
+        "distinct_dates": 249
+      },
+      {
+        "year": 2026,
+        "symbol_days": 45481,
+        "eligible": 43703,
+        "frac_eligible": 0.9609067522701787,
+        "distinct_dates": 228
+      }
+    ]
+  },
+  "bhavcopy": {
+    "rows": 3209763,
+    "universe_rows": 302358,
+    "deliv_per_notna_pct_overall": 1.0,
+    "deliv_per_notna_pct_2020_plus": 1.0,
+    "join_coverage_pct_overall": 0.4395714919909466,
+    "join_coverage_per_year": [
+      {
+        "year": 2010,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2011,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2012,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2013,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2014,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2015,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2016,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2017,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2018,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2019,
+        "join_coverage": 0.0
+      },
+      {
+        "year": 2020,
+        "join_coverage": 0.9113207547169812
+      },
+      {
+        "year": 2021,
+        "join_coverage": 0.9176864439367549
+      },
+      {
+        "year": 2022,
+        "join_coverage": 0.928820594339206
+      },
+      {
+        "year": 2023,
+        "join_coverage": 0.9518921675128029
+      },
+      {
+        "year": 2024,
+        "join_coverage": 0.9653694720584717
+      },
+      {
+        "year": 2025,
+        "join_coverage": 0.9846449136276392
+      },
+      {
+        "year": 2026,
+        "join_coverage": 0.9947670455794727
+      }
+    ],
+    "date_range": [
+      "2020-01-01",
+      "2026-12-04"
+    ]
+  }
+}
