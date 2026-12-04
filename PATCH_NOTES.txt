@@ -49,6 +49,52 @@ Docs updated in this pass only: MASTER_PLAN.md, architecture.md,
 PROJECT_STRUCTURE.md, TRACK_Q_LLM_RATER_v2.md, PATCH_NOTES.txt, COMMANDS.txt.
 No implementation started.
 
+=== 2026-12-04 00:00 — M0 COMPLETE (Alpha Engine v2) ===
+
+Three commits, one per M0 step:
+
+8546e5d  chore(m0): archive Track Q phase 3 state
+         git mv of all 27 files track_q/phase_3 -> archive/track_q_qwen8b/phase_3
+         (rename, never deletion). Rationale: Q0 base 0.2655 < 0.3333 random on
+         3 classes, so Phases 3-8 were negative-ROI; the 38 pilot ledger rows /
+         13 unique cases prove the resume design, not a result. track_q/_common
+         stays as the v2 shared layer and its sync_manifest now records the
+         archive. track_q/phase_0 (the Q0 gate) remains live evidence.
+
+fbaaa32  feat(m0): freeze v1 baseline as read-only comparator
+         results/v1_baseline_frozen.json: MCC 0.0372, balanced acc 0.3803,
+         accuracy 0.4714, AUC 0.5544, directional acc 0.4939/0.5132, net Sharpe
+         -2.49, cost 31.5 bps, plus the Q0 verdict (n=1431, delta +0.0643).
+         Every value copied verbatim from its source file and verified by diff
+         against metrics.json / backtest_metrics.json / q0_d1.json, then marked
+         read-only on disk. This is the comparator every v2 number must beat.
+
+0d2c576  chore(m0): snapshot frozen research plane with SHA-256 manifest
+         data/snapshots/nse_v1_2026-12-03/ — Plane A of the v2 data split:
+         59 files (50 processed datasets, calendar, sector map, config files,
+         baseline, Q0 verdict) plus MANIFEST.sha256, all 59 hashes verified by
+         re-hashing. It is gitignored as a local research plane;
+         scripts/build_frozen_snapshot.py rebuilds it idempotently and refuses
+         any path that would escape the snapshot dir.
+
+M0 exit checks, all passed:
+  1. pytest: 185/185 green (run after the archive move)
+  2. archive: 27 files, 38 pilot rows, supervisor script intact, phase_3 gone
+  3. v1 baseline: exists, read_only true, MCC matches metrics.json exactly
+  4. snapshot: 59/59 hashes match, 0 extra / 0 missing files
+  5. Q0 evidence: pass true, complete true, n 1431, 1499 traces intact
+
+Locked decisions carried into M1: parallel v2 target columns (never replacing
+v1), universe NIFTY 200 directly with a 20d INR-10-cr liquidity filter, kev-4b
+only as an offline ablation behind a flag with G6 to clear.
+
+Docs currently describe M0-M7 as planned; MASTER_PLAN.md section 15 remains the
+ladder and is updated only when a later milestone's exit check passes.
+
+Note:
+A real live 16-year market/news run depends on the external providers and credentials configured
+for the user's machine. Those providers are intentionally not mocked in production execution.
+
 Note:
 A real live 16-year market/news run depends on the external providers and credentials configured
 for the user's machine. Those providers are intentionally not mocked in production execution.
