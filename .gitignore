@@ -36,3 +36,6 @@ session-*.md
 # deliberately tracked. The broad *.parquet ignore above is reverted inside
 # track_q/ so the Q0 and phase-3 ledgers/pools are synced too.
 !track_q/**/*.parquet
+
+# Archived Track Q rungs keep the same commit-runtime-state policy as track_q/.
+!archive/track_q_qwen8b/**/*.parquet
