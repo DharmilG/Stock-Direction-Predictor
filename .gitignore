@@ -13,6 +13,11 @@ __pycache__/
 # Large rebuildable binaries (data refetch/rebuild via pipeline; see docs/PROJECT_SETUP.md)
 *.parquet
 *.png
+
+# Frozen research snapshots (Plane A of the Alpha Engine v2 data split) are a
+# local 170 MB research plane. Rebuild them with:
+#   .venv/Scripts/python.exe scripts/build_frozen_snapshot.py
+data/snapshots/
 mlruns/
 artifacts/hf_cache/
 
