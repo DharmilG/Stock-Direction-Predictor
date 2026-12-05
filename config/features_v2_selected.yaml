@@ -1,0 +1,54 @@
+# Alpha Engine v2 selected feature set (M3 output).
+# Chosen by pre-holdout redundancy pruning at |Spearman rho| > 0.85;
+# every number behind this list lives in results/v2_m3_feature_diagnostics.json.
+# Engineered: 51   Surviving: 43   Dropped: 8
+# IC computed on sessions <= 2025-11-30 only.
+features_v2:
+  - amihud_20d
+  - atr_pct_14
+  - sigma_60
+  - sigma_20_xs_z
+  - sigma_20_sec_z
+  - ret_252_20_vol
+  - ret_252_20_vol_xs_z
+  - ret_5d_vol_sec_z
+  - downside_vol_20
+  - max_dd_60d
+  - sigma_5
+  - deliv_per_z20
+  - ret_3d_vol
+  - ret_1d_vol
+  - ret_5d_vol
+  - ret_5d_vol_xs_z
+  - dist_from_sma_200
+  - vol_ratio_20_60
+  - intraday_clv
+  - log_turnover_z20
+  - dist_from_52w_high
+  - mean_clv_5d
+  - amihud_z60
+  - signed_deliv_shock_5d
+  - ret_20d_vol
+  - ret_20d_vol_xs_z
+  - overnight_gap_z20
+  - ret_20d_vol_sec_z
+  - ret_60d_vol_sec_z
+  - dist_from_sma_50
+  - ret_60d_vol_xs_z
+  - ret_60d_vol
+  - signed_deliv_shock_1d
+  - deliv_per_level_20d
+  - vol_ratio_5_60
+  - nifty_ret_20d
+  - nifty_ret_60d
+  - nifty_vol_20d
+  - india_vix_level
+  - india_vix_chg_5d
+  - india_vix_z60
+  - mkt_breadth_50dma
+  - xs_return_dispersion_5d
+
+horizon_targets:
+  - y_reg_h5
+  - y_reg_h10
+  - y_reg_h20
