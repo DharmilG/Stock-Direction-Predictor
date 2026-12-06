@@ -734,12 +734,17 @@ def evaluate_gates(eval_report: dict[str, Any], bt: dict[str, Any],
     gate_bps = 2 * COST_RT_BPS * 2 / 2
     g2 = {
         "name": "G2",
-        "rule": "Monotonic Q5>Q4>Q3>Q2>Q1 AND Q5-Q1 spread > 2x the round-trip "
-                "cost (2 x 63 bps = 126 bps per holding period)",
+        "rule": "Monotonic Q5>Q4>Q3>Q2>Q1 AND Q5-Q1 spread > 2 x round-trip delivery "
+                "(2 x 31.5 bps = 63.0 bps per holding period)",
         "staircase_monotone": q.get("staircase_monotone"),
         "q5_minus_q1_bps_per_period": q.get("q5_minus_q1_bps_per_period"),
         "required_bps": gate_bps,
         "spread_over_required_x": (q.get("q5_minus_q1_bps_per_period", 0) / gate_bps),
+        "delivery_only_bps": gate_bps,
+        "delivery_plus_slippage_bps": gate_bps + 2 * (SLIP_FLOOR_BPS + SLIP_SLOPE_BPS),
+        "ratio_vs_delivery_plus_slippage": (
+            q.get("q5_minus_q1_bps_per_period", 0)
+            / (gate_bps + 2 * (SLIP_FLOOR_BPS + SLIP_SLOPE_BPS))),
         "pass": bool(q.get("staircase_monotone") and
                      q.get("q5_minus_q1_bps_per_period", 0) > gate_bps),
     }

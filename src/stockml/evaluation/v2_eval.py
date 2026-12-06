@@ -44,6 +44,7 @@ TILT_FEATURES = ["amihud_20d", "sigma_60"]
 COST_2X_BPS = 63.0
 V1_MCC = 0.0372
 TRADING_DAYS = 252.0
+MIN_DSR_DAYS = 900            # a DSR trial needs a real series, not a 51-day artefact
 
 
 # --------------------------------------------------------------------------- #
@@ -713,8 +714,45 @@ def trial_return_series(frame: pd.DataFrame, score: str, policy: str,
     return out
 
 
-def overfitting_block(frames: dict[int, pd.DataFrame]) -> dict[str, Any]:
-    """DSR and combinatorial purged CV over the (model x horizon x policy) grid."""
+def overfitting_block(frames: dict[int, pd.DataFrame],
+                      daily_net_returns: dict[str, pd.Series] | None = None) -> dict[str, Any]:
+    """DSR and combinatorial purged CV.
+
+    If realized daily net backtest returns are supplied they are used and the
+    trial is judged on one clock: the Sharpe is mean/std of the DAILY series x
+    sqrt(252), with no horizon scaling, and any series shorter than
+    MIN_DSR_DAYS is skipped and logged rather than fed to DSR. Without them the
+    cost-free spread returns fall back to the M6 grid, which is why M6.5 keeps
+    the honest numbers in v2_backtest_m65.honest_overfitting instead.
+    """
+    if daily_net_returns:
+        clean = {k: v.dropna() for k, v in daily_net_returns.items()
+                 if len(v.dropna()) >= MIN_DSR_DAYS}
+        skipped = {k: int(len(v.dropna())) for k, v in daily_net_returns.items()
+                   if k not in clean}
+        if not clean:
+            return {"n_trials": 0, "skipped": skipped,
+                    "reason": f"no trial with at least {MIN_DSR_DAYS} daily observations"}
+        common = None
+        for v in clean.values():
+            common = v.index if common is None else common.intersection(v.index)
+        common = pd.DatetimeIndex(sorted(common))
+        mat = np.vstack([v.reindex(common).to_numpy(dtype=float)
+                         for v in clean.values()]).T
+        mat = np.where(np.isfinite(mat), mat, 0.0)
+        sharpes = [float(mat[:, j].mean() / mat[:, j].std(ddof=1) * math.sqrt(TRADING_DAYS))
+                   for j in range(mat.shape[1])]
+        best = int(np.argmax(sharpes))
+        return {
+            "n_trials": len(clean), "skipped": skipped,
+            "trial_names": list(clean), "trial_days": int(mat.shape[0]),
+            "annualised_sharpes": dict(zip(clean, sharpes)),
+            "pbo": E_pbo(mat) if False else pbo_cpcv(mat, n_blocks=8),
+            "deflated_sharpe_ratio": deflated_sharpe_ratio(sharpes, best, mat.shape[0]),
+            "definition": "realized daily net backtest returns, n_days >= "
+                          f"{MIN_DSR_DAYS}, Sharpe = mean/std x sqrt(252); no horizon "
+                          "scaling and no sparse gated artifacts",
+        }
     trials: list[dict[str, Any]] = []
     series: list[np.ndarray] = []
     for h in (5, 10, 20):
@@ -724,14 +762,25 @@ def overfitting_block(frames: dict[int, pd.DataFrame]) -> dict[str, Any]:
                 s = trial_return_series(frame, score, policy)
                 if not np.isfinite(s).any():
                     continue
+                n_days = int(np.isfinite(s).sum())
+                if n_days < MIN_DSR_DAYS:
+                    continue
                 mu, sd = float(np.nanmean(s)), float(np.nanstd(s, ddof=1))
-                sharpe = mu / sd * math.sqrt(TRADING_DAYS) if sd > 0 else float("nan")
+                # these are h-day spread returns, so the daily-clock Sharpe is
+                # sqrt(252/h), never sqrt(252)
+                sharpe = mu / sd * math.sqrt(TRADING_DAYS / h) if sd > 0 else float("nan")
                 trials.append({"score": score, "horizon": h, "policy": policy,
                                "sharpe": sharpe, "mean_daily": mu, "std": sd,
-                               "n_days": int(np.isfinite(s).sum())})
+                               "n_days": n_days,
+                               "note": "cost-free h-day spread; see "
+                                       "v2_backtest_m65.honest_overfitting for the "
+                                       "realized-return version"})
                 series.append(s)
     if not trials:
-        return {"n_trials": 0}
+        return {"n_trials": 0, "n_trials_skipped_short_series": int(sum(
+            1 for h in (5, 10, 20) for sc in CANDIDATES for p in ("A", "B", "B_gated")
+            if int(np.isfinite(trial_return_series(frames[h], sc, p)).sum()) < MIN_DSR_DAYS)),
+            "min_dsr_days": MIN_DSR_DAYS}
     intended = 4 * 3 * 3
     mat = np.vstack([np.where(np.isfinite(s), s, 0.0) for s in series]).T
     best = int(np.nanargmax([t["sharpe"] for t in trials]))
@@ -748,6 +797,10 @@ def overfitting_block(frames: dict[int, pd.DataFrame]) -> dict[str, Any]:
                                     "reason": "no day had both tails populated"})
     return {
         "n_trials": len(trials),
+            "n_trials_skipped_short_series": int(sum(
+                1 for h in (5, 10, 20) for sc in CANDIDATES for p in ("A", "B", "B_gated")
+                if int(np.isfinite(trial_return_series(frames[h], sc, p)).sum()) < MIN_DSR_DAYS)),
+            "min_dsr_days": MIN_DSR_DAYS,
         "n_trials_intended": intended,
         "n_trials_skipped": len(skipped),
         "skipped_trials": skipped,
