@@ -1,6 +1,6 @@
 // `v2` is kept recognised for one release: it was its own page before the model
 // selector existed, and old links are redirected to `compare`.
-export const ROUTES = ['overview', 'predictions', 'stock', 'model', 'evaluation', 'backtesting', 'q0', 'data', 'compare', 'v2', 'cv'];
+export const ROUTES = ['overview', 'predictions', 'stock', 'model', 'evaluation', 'backtesting', 'q0', 'data', 'compare', 'v2', 'cv', 'liveV2'];
 
 export const LEGACY_ROUTES = { v2: 'compare' };
 
@@ -30,6 +30,10 @@ export const NAV_SECTIONS = [
     ],
   },
   {
+    label: 'Live v2 (shadow)',
+    items: [{ id: 'liveV2', label: 'Live v2 shadow', hint: 'Paper book, health, forward ledger' }],
+  },
+  {
     label: 'Computer vision',
     items: [{ id: 'cv', label: 'Chart Vision', hint: 'Upload a chart, read pattern and direction' }],
   },
@@ -53,6 +57,7 @@ export const POLL_INTERVALS = {
   q0: 5000,
   artifacts: 60000,
   modelLive: 5000,
+  liveV2: 60000,
 };
 
 /**

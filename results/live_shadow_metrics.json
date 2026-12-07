@@ -1,0 +1,12 @@
+{
+  "status": "PENDING",
+  "rows": 197,
+  "pending": 197,
+  "ledger_rows": 197,
+  "resolved_rows": 0,
+  "pending_rows": 197,
+  "distinct_decision_dates": 1,
+  "resolved": 0,
+  "note": "no decision date has a fully traded 20-session horizon yet",
+  "generated_at": "2026-12-07T12:15:27.057184+00:00"
+}

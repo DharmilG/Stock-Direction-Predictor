@@ -169,4 +169,15 @@ export const api = {
   v2Reasons: (options) => getJson('/dashboard/v2/reasons', options),
   v2Cases: ({ predicted = 'all', actual = 'all', correct = 'all', symbol = '', limit = 50, offset = 0 } = {}, options) =>
     getJson('/dashboard/v2/cases', { ...options, params: { predicted, actual, correct, symbol, limit, offset } }),
+
+  // M7 live shadow engine. Read-only: every one of these answers from the
+  // artefacts the daily runner wrote, so the page cannot start a run.
+  liveV2Latest: ({ limit = 200 } = {}, options) =>
+    getJson('/dashboard/v2/live/latest', { ...options, params: { limit } }),
+  liveV2Portfolio: (options) => getJson('/dashboard/v2/live/portfolio', options),
+  liveV2Shadow: (options) => getJson('/dashboard/v2/live/shadow-performance', options),
+  liveV2Health: (options) => getJson('/dashboard/v2/live/health', options),
+  liveV2Benchmarks: (options) => getJson('/dashboard/v2/live/benchmarks', options),
+  liveV2Stock: (symbol, options) =>
+    getJson(`/dashboard/v2/live/stock/${encodeURIComponent(symbol)}`, options),
 };

@@ -14,6 +14,7 @@ import Q0Research from './pages/Q0Research';
 import DataIntegration from './pages/DataIntegration';
 import ModelCompare from './pages/ModelCompare';
 import Cv from './pages/Cv';
+import LiveV2 from './pages/LiveV2';
 
 const PAGES = {
   overview: Overview,
@@ -26,6 +27,7 @@ const PAGES = {
   data: DataIntegration,
   compare: ModelCompare,
   cv: Cv,
+  liveV2: LiveV2,
 };
 
 const TITLES = Object.fromEntries(NAV_SECTIONS.flatMap((section) => section.items.map((item) => [item.id, item.label])));
