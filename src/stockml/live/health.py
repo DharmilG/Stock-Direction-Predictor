@@ -167,23 +167,77 @@ def feature_drift(feats: pd.DataFrame, as_of: pd.Timestamp,
     }
 
 
+def _book_vol(held: pd.DataFrame, window: int = 60) -> dict[str, Any]:
+    """True portfolio volatility `sqrt(w' Sigma w)` from trailing returns.
+
+    The independent-variance sum this replaces assumes every pair of names is
+    uncorrelated, which is exactly wrong for a 15-name Indian large/mid-cap
+    book: their correlations are typically 0.3-0.6, so the independent number
+    understates the book's real risk. The covariance is estimated from the
+    trailing `window` sessions of closes on the staged live plane, so it uses
+    the same prices the rest of the pipeline reads.
+
+    A 60-session window over 15 names is a small sample for a covariance
+    estimate, so the independent figure is reported beside it and the ratio is
+    stated: the honest claim is the direction and rough size of the gap, not
+    the third decimal place.
+    """
+    w = held["target_portfolio_weight"].to_numpy(dtype=float)
+    w = w / w.sum()
+    sigma_i = pd.to_numeric(held["sigma_60"], errors="coerce").fillna(0.02
+                                                                     ).to_numpy(dtype=float)
+    independent = float(np.sqrt(np.sum((w * sigma_i) ** 2)))
+
+    try:
+        px = pd.read_parquet(LIVE_DIR / "ohlcv.parquet")
+        px["session"] = pd.to_datetime(px["session"]).dt.normalize()
+        px["close"] = pd.to_numeric(px["close"], errors="coerce")
+        wide = (px[px["symbol"].isin(held["symbol"])]
+                .pivot_table(index="session", columns="symbol", values="close")
+                .sort_index().tail(window + 1))
+        rets = np.log(wide).diff().dropna(how="any")
+        rets = rets[[c for c in wide.columns if rets[c].notna().all()]]
+        if rets.shape[0] < 20 or rets.shape[1] < 2:
+            raise ValueError(f"too few overlapping sessions ({rets.shape[0]}) or "
+                             f"names ({rets.shape[1]}) for a covariance estimate")
+        cov = rets.cov().to_numpy(dtype=float)
+        order = {s: i for i, s in enumerate(rets.columns)}
+        ww = np.array([w[held["symbol"].tolist().index(s)] for s in rets.columns])
+        cov_vol = float(np.sqrt(max(ww @ cov @ ww, 0.0)))
+        overlap = int(rets.shape[0])
+        names = int(rets.shape[1])
+    except Exception as exc:                            # pragma: no cover
+        return {"held": int(len(held)), "portfolio_sigma_60": independent,
+                "annualised_vol_pct": independent * np.sqrt(252) * 100,
+                "vol_method": "independent_variance_sum",
+                "vol_note": f"covariance unavailable: {exc}"}
+
+    return {
+        "held": int(len(held)),
+        "portfolio_sigma_60": cov_vol,
+        "portfolio_sigma_60_independent": independent,
+        "correlation_uplift": cov_vol / independent if independent > 0 else None,
+        "annualised_vol_pct": cov_vol * np.sqrt(252) * 100,
+        "annualised_vol_pct_independent": independent * np.sqrt(252) * 100,
+        "vol_method": "covariance_sqrt_wSigmaW",
+        "covariance_window_sessions": overlap,
+        "covariance_names": names,
+    }
+
+
 def portfolio_tilt(payload: pd.DataFrame) -> dict[str, Any]:
     held = payload[payload["target_portfolio_weight"] > 0]
     if not len(held):
         return {"held": 0}
     w = held["target_portfolio_weight"].to_numpy(dtype=float)
     w = w / w.sum()
-    sig = pd.to_numeric(held["sigma_60"], errors="coerce").fillna(0.02).to_numpy(dtype=float)
     amihud = pd.to_numeric(held["amihud_20d"], errors="coerce").fillna(0.0).to_numpy(dtype=float)
     sectors = float(held.groupby("sector")["target_portfolio_weight"].sum().max())
-    return {
-        "held": int(len(held)),
-        "portfolio_sigma_60": float(np.sqrt(np.sum((w * sig) ** 2))),
-        "portfolio_amihud_20d": float(np.dot(w, amihud)),
-        "annualised_vol_pct": float(np.sqrt(np.sum((w * sig) ** 2)) * np.sqrt(252) * 100),
-        "top_weight": float(w.max()),
-        "sector_concentration": sectors,
-    }
+    out = _book_vol(held)
+    out.update({"portfolio_amihud_20d": float(np.dot(w, amihud)),
+                "top_weight": float(w.max()),
+                "sector_concentration": sectors})
+    return out
 
 
 def market_regime(as_of: pd.Timestamp, shadow_ic: float | None) -> dict[str, Any]:
@@ -192,7 +246,10 @@ def market_regime(as_of: pd.Timestamp, shadow_ic: float | None) -> dict[str, Any
     row = idx[idx["session"] == pd.Timestamp(as_of)]
     if not len(row):
         return {"vix_level": None, "regime": "UNKNOWN",
-                "caution": "the decision date has no India VIX print"}
+                "cautions": ["the decision date has no India VIX print in the "
+                             "staged index frame"],
+                "thresholds": {"high": VIX_HIGH, "elevated": VIX_ELEVATED},
+                "shadow_rolling_20d_ic": shadow_ic}
     vix = float(pd.to_numeric(row["vix_close"].iloc[0], errors="coerce"))
     recent = idx[idx["session"] <= pd.Timestamp(as_of)].tail(20)
     med = float(pd.to_numeric(recent["vix_close"], errors="coerce").median())

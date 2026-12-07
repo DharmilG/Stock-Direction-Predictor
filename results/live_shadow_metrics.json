@@ -1,12 +1,25 @@
 {
   "status": "PENDING",
-  "rows": 197,
-  "pending": 197,
-  "ledger_rows": 197,
+  "rows": 394,
+  "pending": 394,
+  "ledger_rows": 394,
   "resolved_rows": 0,
-  "pending_rows": 197,
-  "distinct_decision_dates": 1,
+  "pending_rows": 394,
+  "resolved_rows_h5": 0,
+  "pending_rows_h5": 394,
+  "distinct_decision_dates": 2,
   "resolved": 0,
-  "note": "no decision date has a fully traded 20-session horizon yet",
-  "generated_at": "2026-12-07T12:15:27.057184+00:00"
+  "realised_h5": {
+    "n_dates": 0,
+    "min_cross_section": 20,
+    "dates_below_min_cross_section": [],
+    "rank_ic_mean": null,
+    "rolling_20d_rank_ic": null,
+    "rolling_60d_rank_ic": null,
+    "q5_minus_q1_bps_mean": null,
+    "icir": null
+  },
+  "per_day_h5": [],
+  "note": "no decision date has a fully traded horizon yet; the 5-day call grades six sessions after its decision date and the 20-day book twenty-one",
+  "generated_at": "2026-12-07T18:25:19.260273+00:00"
 }

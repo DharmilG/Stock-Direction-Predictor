@@ -219,23 +219,100 @@ def attribute(rows: pd.DataFrame, parts: dict[str, Any]) -> pd.DataFrame:
         for j, feature in enumerate(spec["features"]):
             merged[feature] = merged.get(feature, 0.0) + k * shap[pos, j]
 
+    return _top_drivers(rows["symbol"].tolist(), merged)
+
+
+def attribute_5d(rows: pd.DataFrame, parts: dict[str, Any]) -> pd.DataFrame:
+    """Top-3 signed contributors to the 5-day leg alone (`ens_3m_h5`).
+
+    Same affine construction as the blended attribution, but with the h20 leg
+    removed and the blend weight set to 1, so a driver explains the 5-day call
+    rather than the 20-day book.
+    """
+    full, legs, contribs = parts["scored"], parts["legs"], parts["contribs"]
+    key = pd.MultiIndex.from_arrays([full["session"], full["symbol"]])
+    pos = key.get_indexer(pd.MultiIndex.from_arrays([rows["session"], rows["symbol"]]))
+    if (pos < 0).any():
+        raise RuntimeError("attribution rows are not a subset of the scored window")
+    sd_e = pd.Series(parts["ens_raw"]).groupby(full["session"].to_numpy()).transform(
+        "std").to_numpy()[pos]
+    merged: dict[str, np.ndarray] = {}
+    for model in ("h5_lgbm_huber", "h5_catboost_huber", "h5_ridge"):
+        sd_m = pd.Series(legs[model]).groupby(full["session"].to_numpy()).transform(
+            "std").to_numpy()[pos]
+        k = 1.0 / (3.0 * np.maximum(sd_m * sd_e, 1e-12))
+        if model == "h5_ridge":
+            for feature, values in contribs["h5_ridge"].items():
+                merged[feature] = merged.get(feature, 0.0) + k * values[pos]
+            continue
+        _, shap = _tree_leg(full, parts["bundle"], 5, model[len("h5_"):], contrib=True)
+        spec = parts["bundle"]["manifest"]["models"][model]
+        for j, feature in enumerate(spec["features"]):
+            merged[feature] = merged.get(feature, 0.0) + k * shap[pos, j]
+    return _top_drivers(rows["symbol"].tolist(), merged)
+
+
+def _top_drivers(symbols: list[str], merged: dict[str, np.ndarray]
+                 ) -> pd.DataFrame:
+    """Rank each symbol's feature contributions and keep the three largest."""
     feats = sorted(merged, key=lambda f: -np.nanmax(np.abs(merged[f])))
     M_ = np.vstack([merged[f] for f in feats])
     top = np.argsort(-np.abs(M_), axis=0)[:TOP_DRIVERS]
-    symbols = rows["symbol"].tolist()
-    rows = []
+    out = []
     for idx in range(len(symbols)):
         value = lambda d: float(M_[top[d, idx], idx])
-        rows.append({"symbol": symbols[idx],
-                     "drivers": [{"feature": feats[top[d, idx]], "contribution": value(d),
-                                  "direction": "bullish" if value(d) > 0 else "bearish"}
-                                 for d in range(TOP_DRIVERS)]})
-    return pd.DataFrame(rows)
+        out.append({"symbol": symbols[idx],
+                    "drivers": [{"feature": feats[top[d, idx]], "contribution": value(d),
+                                 "direction": "bullish" if value(d) > 0 else "bearish"}
+                                for d in range(TOP_DRIVERS)]})
+    return pd.DataFrame(out)
 
 
 # --------------------------------------------------------------------------- #
 # the decision-date payload
 # --------------------------------------------------------------------------- #
+# --------------------------------------------------------------------------- #
+# the 5-day leg's own ranking, and its alignment with the 20-day book
+# --------------------------------------------------------------------------- #
+SIGNAL_5D = ("RISE", "NEUTRAL", "FALL")
+
+
+def _alignment(p5: float, p20: float) -> str:
+    """How the 5-day call and the 20-day book agree, in one label.
+
+    ALIGNED_* requires both horizons to sit in the same tail; 5D_ONLY_* means
+    the short horizon is in a tail the long one is not (including the genuinely
+    conflicting case where the 5-day says up and the 20-day says down, which the
+    5-day call wins on name because it is the shorter, faster signal); MIXED is
+    everything else.
+    """
+    top5, bot5 = p5 >= 0.90, p5 <= 0.10
+    top20, bot20 = p20 >= 0.90, p20 <= 0.10
+    if top5 and top20:
+        return "ALIGNED_UP"
+    if bot5 and bot20:
+        return "ALIGNED_DOWN"
+    if top5:
+        return "5D_ONLY_UP"
+    if bot5:
+        return "5D_ONLY_DOWN"
+    return "MIXED"
+
+
+def add_5d_frame(g: pd.DataFrame) -> pd.DataFrame:
+    """Rank, percentile, signal and alignment for the 5-day leg."""
+    g = g.copy()
+    g["score_5d"] = g["score_ens_3m_h5"]
+    g["rank_5d"] = g["score_5d"].rank(ascending=False, method="first").astype(int)
+    g["percentile_5d"] = 1.0 - (g["rank_5d"] - 1) / max(len(g) - 1, 1)
+    g["signal_5d"] = np.where(g["percentile_5d"] >= 0.90, "RISE",
+                              np.where(g["percentile_5d"] <= 0.10, "FALL", "NEUTRAL"))
+    g["alignment"] = [_alignment(p5, p20) for p5, p20 in
+                      zip(g["percentile_5d"].to_numpy(dtype=float),
+                          g["percentile"].to_numpy(dtype=float))]
+    return g
+
+
 def portfolio(scored: pd.DataFrame, top_k: int = TOP_K_DEFAULT) -> dict[str, Any]:
     """The netted_K15 target book: inverse-vol, 10% stock cap, 25% sector cap.
 
@@ -276,20 +353,35 @@ def latest_predictions(as_of: pd.Timestamp | None = None) -> dict[str, Any]:
     g["percentile"] = 1.0 - (g["rank"] - 1) / max(len(g) - 1, 1)
     g["signal"] = np.where(g["percentile"] >= 0.90, "UP",
                            np.where(g["percentile"] <= 0.10, "DOWN", "FLAT"))
+    g = add_5d_frame(g)
     book = portfolio(g)
     g["target_portfolio_weight"] = g["symbol"].map(book["weights"]).fillna(0.0)
-    drivers = attribute(g, parts)
-    g = g.merge(drivers, on="symbol", how="left")
+    g = g.merge(attribute(g, parts), on="symbol", how="left")
+    g = g.merge(attribute_5d(g, parts).rename(columns={"drivers": "h5_top_drivers"}),
+                on="symbol", how="left")
 
     payload = g[["session", "symbol", "sector", "score_champion_raw", "score_ridge_h20",
                  "score_ens_3m_h5", "score_champion", "rank", "percentile", "signal",
                  "target_portfolio_weight", "sigma_20", "amihud_20d", "sigma_60",
-                 "median_20d_turnover_inr", "drivers"]].copy()
+                 "median_20d_turnover_inr", "close",
+                 "score_5d", "rank_5d", "percentile_5d", "signal_5d", "alignment",
+                 "drivers", "h5_top_drivers"]].copy()
     payload = payload.rename(columns={"session": "date", "score_champion": "champion_score"})
     payload = payload.sort_values("rank").reset_index(drop=True)
+
+    # the summary the 5-day view is built from, computed once here so the
+    # endpoint and the page cannot disagree about what the counts are
+    counts = {
+        "eligible": int(len(payload)),
+        "RISE": int((payload["signal_5d"] == "RISE").sum()),
+        "FALL": int((payload["signal_5d"] == "FALL").sum()),
+        "NEUTRAL": int((payload["signal_5d"] == "NEUTRAL").sum()),
+        "ALIGNED_UP": int((payload["alignment"] == "ALIGNED_UP").sum()),
+        "ALIGNED_DOWN": int((payload["alignment"] == "ALIGNED_DOWN").sum()),
+    }
     return {"decision_date": str(pd.Timestamp(as_of).date()), "payload": payload,
             "portfolio": book, "feature_stats": fstats, "eligible": int(len(payload)),
-            "feature_frame": parts["scored"],
+            "feature_frame": parts["scored"], "summary_counts": counts,
             "champion": bundle["manifest"]["champion"],
             "champion_sha256": bundle["manifest"]["champion_sha256"],
             "trained_through": bundle["manifest"]["trained_through"]}

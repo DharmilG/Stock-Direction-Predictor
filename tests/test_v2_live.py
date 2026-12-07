@@ -190,24 +190,35 @@ def test_live_caps_fail_loudly_when_infeasible():
 def ledger_paths(tmp_path, monkeypatch):
     led = tmp_path / "shadow.parquet"
     met = tmp_path / "shadow.json"
+    back = tmp_path / "backup.jsonl"
     monkeypatch.setattr(L, "LEDGER", led)
     monkeypatch.setattr(L, "METRICS", met)
-    return led, met
+    # the backup mirror is append-only, so it must be isolated too or a fixture
+    # row would land in the real forward record
+    monkeypatch.setattr(L, "BACKUP", back)
+    return led, met, back
 
 
 def _payload(date: str, n: int = 6, weight: float | None = None):
+    """A full decision-date payload: every column the ledger requires."""
     rows = []
     for i in range(n):
+        left = (n - 1 - i) / max(n - 1, 1)
         rows.append({
-            "date": pd.Timestamp(date), "symbol": f"S{i}", "sector": "Fin",
+            "date": pd.Timestamp(date), "symbol": f"S{i:02d}", "sector": "Fin",
             "champion_score": 1.0 - 0.05 * i, "rank": i + 1,
-            "percentile": 1.0 - i / (n - 1), "signal": "UP" if i < n // 2 else "FLAT",
+            "percentile": left, "signal": "UP" if left >= 0.5 else "FLAT",
             "target_portfolio_weight": weight if weight is not None else 1.0 / n,
             "score_ridge_h20": 0.1, "score_ens_3m_h5": 0.2, "score_champion_raw": 0.3,
             "sigma_20": 0.02, "amihud_20d": 1e-5, "sigma_60": 0.02,
-            "median_20d_turnover_inr": 5e8,
+            "median_20d_turnover_inr": 5e8, "close": 100.0,
+            "score_5d": 0.5 - 0.05 * i, "rank_5d": n - i,
+            "signal_5d": "RISE" if i % 2 == 0 else "FALL",
+            "alignment": "MIXED",
             "drivers": [{"feature": "sigma_20_xs_z", "contribution": 0.4,
                          "direction": "bullish"}],
+            "h5_top_drivers": [{"feature": "dist_from_52w_high", "contribution": 0.6,
+                                "direction": "bullish"}],
         })
     return pd.DataFrame(rows)
 
@@ -217,7 +228,7 @@ def _calendar(dates) -> pd.DatetimeIndex:
 
 
 def test_ledger_append_is_idempotent(ledger_paths):
-    led, _ = ledger_paths
+    led, _met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=60))
     first = L.append_day(_payload("2026-01-05"), pd.Timestamp("2026-01-05"), sessions)
     assert first["appended"] > 0
@@ -230,7 +241,7 @@ def test_ledger_append_is_idempotent(ledger_paths):
 
 
 def test_ledger_never_overwrites_a_written_prediction(ledger_paths):
-    led, _ = ledger_paths
+    led, _met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=60))
     L.append_day(_payload("2026-01-05", weight=0.5), pd.Timestamp("2026-01-05"), sessions)
     before = L.read_ledger()
@@ -243,7 +254,7 @@ def test_ledger_never_overwrites_a_written_prediction(ledger_paths):
 
 def test_ledger_exit_is_twenty_sessions_after_entry(ledger_paths):
     """Entry is T+1 and the h=20 horizon closes 20 sessions after the entry."""
-    _, _ = ledger_paths
+    _led, _met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=60))
     out = L.append_day(_payload("2026-01-05"), pd.Timestamp("2026-01-05"), sessions)
     assert out["entry_open_date"] == str(sessions[1].date())
@@ -254,7 +265,7 @@ def test_ledger_exit_is_twenty_sessions_after_entry(ledger_paths):
 
 
 def test_ledger_projects_dates_at_the_calendar_edge(ledger_paths):
-    _, _ = ledger_paths
+    _led, _met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-11-05", periods=22))
     out = L.append_day(_payload(sessions[-1]), sessions[-1], sessions)
     assert out["dates_projected"] is True
@@ -262,36 +273,50 @@ def test_ledger_projects_dates_at_the_calendar_edge(ledger_paths):
 
 
 def test_row_stays_pending_until_its_horizon_trades(ledger_paths):
-    _, _ = ledger_paths
+    """Each horizon resolves only on its own exit session, not a day early."""
+    _led, _met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=60))
     decision = sessions[10]
     n = 6
     L.append_day(_payload(decision, n=n), decision, sessions)
     prices = pd.DataFrame({
         "session": np.repeat(sessions, n),
-        "symbol": np.tile([f"S{i}" for i in range(n)], len(sessions)),
+        "symbol": np.tile([f"S{i:02d}" for i in range(n)], len(sessions)),
         "open": 100.0 + np.arange(len(sessions) * n) % 7,
     })
-    exit_pos = sessions.get_loc(decision) + 1 + L.HORIZON
-    # the session before the exit is published: nothing may resolve
-    out = L.resolve(prices, sessions[exit_pos - 1])
-    assert out["resolved_now"] == 0
-    assert out["still_pending"] == L.read_ledger().shape[0]
-    # the exit session itself arrives: every row resolves
-    out = L.resolve(prices, sessions[exit_pos])
-    assert out["resolved_now"] == L.read_ledger().shape[0]
-    assert out["still_pending"] == 0
+    entry_pos = sessions.get_loc(decision) + L.ENTRY_LAG
+    # one session before the 5-day exit: nothing has closed yet
+    out = L.resolve(prices, sessions[entry_pos + L.HORIZON_5D - 1])
+    assert out["by_horizon"]["h5"] == 0
+    assert out["by_horizon"]["h20"] == 0
+    assert out["pending_by_horizon"]["h5"] == n
+    assert out["pending_by_horizon"]["h20"] == n
+    # the 5-day exit arrives: the short call grades and the book is still open
+    out = L.resolve(prices, sessions[entry_pos + L.HORIZON_5D])
+    assert out["by_horizon"]["h5"] == n
+    assert out["by_horizon"]["h20"] == 0
+    assert out["resolved_total_h5"] == n
+    assert out["pending_by_horizon"]["h20"] == n
+    # one session before the 20-day exit the book is still pending
+    out = L.resolve(prices, sessions[entry_pos + L.HORIZON - 1])
+    assert out["by_horizon"]["h20"] == 0
+    assert out["pending_by_horizon"]["h20"] == n
+    # and on the exit session it resolves
+    out = L.resolve(prices, sessions[entry_pos + L.HORIZON])
+    assert out["by_horizon"]["h20"] == n
+    assert out["resolved_total_h20"] == n
+    assert out["resolved_total_h5"] == n
 
 
 def test_row_resolves_only_when_both_opens_exist(ledger_paths):
-    _, _ = ledger_paths
+    _led, _met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=60))
     decision = sessions[5]
     n = 6
     L.append_day(_payload(decision, n=n), decision, sessions)
     full = pd.DataFrame({
         "session": np.repeat(sessions, n),
-        "symbol": np.tile([f"S{i}" for i in range(n)], len(sessions)),
+        "symbol": np.tile([f"S{i:02d}" for i in range(n)], len(sessions)),
         "open": 100.0,
     })
     exit_pos = sessions.get_loc(decision) + 1 + L.HORIZON
@@ -299,35 +324,42 @@ def test_row_resolves_only_when_both_opens_exist(ledger_paths):
     broken = full.copy()
     broken.loc[broken["session"] == sessions[exit_pos], "open"] = np.nan
     out = L.resolve(broken, sessions[-1])
-    assert out["resolved_now"] == 0
+    assert out["by_horizon"]["h20"] == 0
+    assert out["resolved_total_h20"] == 0
     assert L.read_ledger()["resolved"].fillna(False).astype(bool).sum() == 0
 
 
 def test_reconciliation_fills_outcomes_and_marks_resolved(ledger_paths):
-    _, _ = ledger_paths
+    _led, _met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=60))
     decision = sessions[5]
     n = 6
     L.append_day(_payload(decision, n=n), decision, sessions)
     prices = pd.DataFrame({
         "session": np.repeat(sessions, n),
-        "symbol": np.tile([f"S{i}" for i in range(n)], len(sessions)),
+        "symbol": np.tile([f"S{i:02d}" for i in range(n)], len(sessions)),
         "open": 100.0,
     })
     out = L.resolve(prices, sessions[-1])
-    assert out["resolved_now"] == L.read_ledger().shape[0]
+    # both horizons resolve on the same window: 2n outcomes over n rows
+    assert out["resolved_now"] == 2 * L.read_ledger().shape[0]
+    assert out["by_horizon"]["h20"] == n
+    assert out["by_horizon"]["h5"] == n
     done = L.read_ledger()
     assert done["resolved"].all()
+    assert done["resolved_h5"].all()
     assert done["r_raw_h20"].notna().all()
+    assert done["r_raw_h5"].notna().all()
     assert done["y_excess_h20"].notna().all()
     assert done["y_cls3_h20"].isin([0.0, 1.0, 2.0]).all()
     # a flat book has zero return and a FLAT class
     assert np.allclose(done["r_raw_h20"].to_numpy(dtype=float), 0.0)
+    assert np.allclose(done["r_raw_h5"].to_numpy(dtype=float), 0.0)
     assert set(done["y_cls3_h20"]) == {1.0}
 
 
 def test_shadow_metrics_reports_pending_not_zero(ledger_paths):
-    _, met = ledger_paths
+    _, met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=30))
     L.append_day(_payload("2026-01-05"), sessions[0], sessions)
     m = L.write_metrics(sessions[-1])
@@ -339,13 +371,13 @@ def test_shadow_metrics_reports_pending_not_zero(ledger_paths):
 
 
 def test_shadow_metrics_measures_once_resolved(ledger_paths):
-    _, met = ledger_paths
+    _, met, _back = ledger_paths
     sessions = _calendar(pd.bdate_range("2026-01-05", periods=60))
     decision = sessions[5]
     L.append_day(_payload(decision), decision, sessions)
     prices = pd.DataFrame({
         "session": np.repeat(sessions, 4),
-        "symbol": np.tile([f"S{i}" for i in range(4)], len(sessions)),
+        "symbol": np.tile([f"S{i:02d}" for i in range(4)], len(sessions)),
         "open": 100.0,
     })
     L.resolve(prices, sessions[-1])

@@ -84,10 +84,10 @@ def live_panel(ohlcv: pd.DataFrame, bhav: pd.DataFrame) -> pd.DataFrame:
     return panel
 
 
-# Columns the champion does not score on but the live engine sizes and monitors
-# with. They are kept beside the 43 rather than instead of them.
+# Columns the champion does not score on but the live engine sizes, monitors and
+# reports with. They are kept beside the 43 rather than instead of them.
 EXTRA_COLS = ["sigma_20", "sigma_60", "amihud_20d", "median_20d_turnover_inr",
-              "india_vix_level", "prior_valid_sessions"]
+              "india_vix_level", "prior_valid_sessions", "close", "open"]
 
 
 def build_live_features(panel: pd.DataFrame, bhav: pd.DataFrame, market: pd.DataFrame,
@@ -97,10 +97,12 @@ def build_live_features(panel: pd.DataFrame, bhav: pd.DataFrame, market: pd.Data
     from ..features import v2_features as V3
 
     feats, stats = V3.build_features(panel, bhav, sector_map, market, cutoff=cutoff)
-    # the M1 gate columns are inputs to the cascade, not features, so they are
-    # carried back through the merge the cascade does internally
-    gate_cols = [c for c in ("median_20d_turnover_inr", "prior_valid_sessions")
-                 if c in panel.columns]
+    # the M1 gate columns and the raw prices are inputs to the cascade, not
+    # features, so they are carried back through the merge the cascade does
+    # internally: the live engine needs the last close to report a level and the
+    # open to reconcile a shadow row's realised return.
+    gate_cols = [c for c in ("median_20d_turnover_inr", "prior_valid_sessions",
+                             "close", "open") if c in panel.columns]
     if gate_cols:
         feats = feats.merge(panel[["session", "symbol"] + gate_cols],
                             on=["session", "symbol"], how="left")

@@ -48,8 +48,21 @@ def universe_symbols() -> list[str]:
 
 
 def calendar() -> pd.DatetimeIndex:
+    """The session index the live engine works on.
+
+    The canonical calendar is a frozen research artefact and ends before today,
+    so it is extended with the sessions the live staging actually holds. A
+    session is only added when NSE data exists for it, which is what makes it a
+    trading session; nothing is invented.
+    """
     cal = pd.read_parquet(ROOT / "data" / "reference" / "trading_calendar.parquet")
-    return pd.DatetimeIndex(pd.to_datetime(cal.iloc[:, 0])).tz_localize(None)
+    index = pd.DatetimeIndex(pd.to_datetime(cal.iloc[:, 0])).tz_localize(None)
+    live = F.LIVE_DIR / "ohlcv.parquet"
+    if live.exists():
+        staged = pd.read_parquet(live, columns=["session"])
+        staged = pd.DatetimeIndex(pd.to_datetime(staged["session"]).unique())
+        index = index.append(staged[~staged.isin(index)]).unique().sort_values()
+    return index
 
 
 def _artifact_is_fresh(manifest: dict[str, Any], sessions: pd.DatetimeIndex) -> tuple[bool, str]:
@@ -78,13 +91,45 @@ def run(force_stage: bool = False, as_of: str | None = None,
     staged = F.stage_live_data(fetch=force_stage)
     sessions = calendar()
     decision = pd.Timestamp(as_of) if as_of else pd.Timestamp(staged["latest_session"])
+    # the window a RISE/FALL call is graded over: entry is T+1 and the h=5
+    # horizon closes five sessions after the entry
+    next_window = L.forward_window(decision, sessions, L.ENTRY_LAG,
+                                   L.ENTRY_LAG + L.HORIZON_5D)
+
+    # The decision date is only scorable if the Bhavcopy for it has posted. The
+    # champion's liquidity features come from rupee turnover and delivery
+    # percentage, and a missing day is indistinguishable from a zero one, so the
+    # run stops here with an explicit status rather than scoring a stale book.
+    bhav_latest = F.latest_bhavcopy_session()
+    if as_of is None and (bhav_latest is None
+                          or pd.Timestamp(bhav_latest) < decision):
+        gate = H.evaluate(decision, pd.DataFrame(), features_list(),
+                          universe_symbols(), {})
+        out = {
+            "schema": "m7-daily-run-v1",
+            "generated_at": datetime.now(timezone.utc).isoformat(),
+            "mode": "SHADOW / PAPER RESEARCH MODE",
+            "staging": staged,
+            "decision_date": str(decision.date()),
+            "status": gate["status"],
+            "message": gate["message"],
+            "latest_bhavcopy_session": bhav_latest,
+            "latest_ohlcv_session": staged.get("latest_session"),
+            "next_5_sessions_window": next_window,
+            "scored": False,
+            "health": {"status": gate["status"], "warnings": gate.get("warnings", []),
+                       "blocking": gate.get("blocking", False)},
+            "touch_log_untouched": True,
+        }
+        atomic_write_json(ROOT / "results" / "live_last_run.json", out)
+        return out
 
     art = load_or_train(sessions)
     scored = S.latest_predictions(decision)
     payload = scored["payload"]
 
     # ---- predictions artefact -------------------------------------------- #
-    atomic_write_json( PRED_JSON, {
+    atomic_write_json(PRED_JSON, {
         "schema": "m7-live-predictions-v1",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "decision_date": scored["decision_date"],
@@ -95,6 +140,8 @@ def run(force_stage: bool = False, as_of: str | None = None,
         "eligible_symbols": scored["eligible"],
         "signal_counts": {k: int(v) for k, v in
                           payload["signal"].value_counts().items()},
+        "summary_counts": scored["summary_counts"],
+        "next_5_sessions_window": next_window,
         "portfolio": {
             "members": scored["portfolio"]["members"],
             "weights": scored["portfolio"]["weights"],
@@ -132,23 +179,44 @@ def run(force_stage: bool = False, as_of: str | None = None,
                      "features": art["manifest"]["feature_count"],
                      "champion": art["manifest"]["champion"]},
         "decision_date": scored["decision_date"],
+        "next_5_sessions_window": next_window,
         "eligible_symbols": scored["eligible"],
         "top15": [{"rank": int(r["rank"]), "symbol": r["symbol"], "sector": r["sector"],
                    "champion_score": float(r["champion_score"]),
                    "target_weight": float(r["target_portfolio_weight"]),
                    "top_driver": (r["drivers"][0] if r["drivers"] else None)}
                   for _, r in payload.head(15).iterrows()],
+        "top10_risers": [_summary_row(r) for _, r in
+                         payload.sort_values("rank_5d").head(10).iterrows()],
+        "top10_fallers": [_summary_row(r) for _, r in
+                          payload.sort_values("rank_5d", ascending=False).head(10).iterrows()],
+        "high_conviction_aligned": [
+            _summary_row(r) for _, r in
+            payload[payload["alignment"].isin(["ALIGNED_UP", "ALIGNED_DOWN"])]
+            .sort_values("rank_5d").iterrows()],
+        "summary_counts": scored["summary_counts"],
         "signal_counts": {k: int(v) for k, v in payload["signal"].value_counts().items()},
         "portfolio": scored["portfolio"],
         "ledger": ledger,
         "reconciliation": resolved,
         "shadow_metrics_status": (shadow if isinstance(shadow, dict) else {}).get("status"),
         "health": {"status": live["status"], "warnings": live.get("warnings", []),
-                   "blocking": live.get("blocking", False)},
+                   "blocking": live.get("blocking", False),
+                   "book_vol": (live.get("portfolio_tilt") or {}).get("annualised_vol_pct")},
         "touch_log_untouched": True,
     }
     atomic_write_json(ROOT / "results" / "live_last_run.json", out)
     return out
+
+
+def _summary_row(r: pd.Series) -> dict[str, Any]:
+    """One row of the 5-day outlook summary, drivers included."""
+    top = (r["h5_top_drivers"] or [None])[0]
+    return {"rank_5d": int(r["rank_5d"]), "symbol": r["symbol"], "sector": r["sector"],
+            "last_close": None if pd.isna(r["close"]) else float(r["close"]),
+            "score_5d": float(r["score_5d"]),
+            "alignment": r["alignment"], "signal_5d": r["signal_5d"],
+            "top_driver": top}
 
 
 def main() -> None:
@@ -163,13 +231,20 @@ def main() -> None:
               skip_ledger=args.skip_ledger)
     print(json.dumps({
         "decision_date": out["decision_date"],
+        "next_5_sessions_window": out["next_5_sessions_window"],
         "mode": out["mode"],
-        "eligible": out["eligible_symbols"],
-        "top15": out["top15"],
-        "health": out["health"]["status"],
-        "ledger": out["ledger"],
-        "reconciliation": out["reconciliation"],
-        "shadow_metrics_status": out["shadow_metrics_status"],
+        "status": out.get("status"),
+        "message": out.get("message"),
+        "latest_bhavcopy_session": out.get("latest_bhavcopy_session"),
+        "eligible": out.get("eligible_symbols"),
+        "summary_counts": out.get("summary_counts"),
+        "top10_risers": out.get("top10_risers"),
+        "top10_fallers": out.get("top10_fallers"),
+        "high_conviction_aligned": out.get("high_conviction_aligned"),
+        "health": out["health"],
+        "ledger": out.get("ledger"),
+        "reconciliation": out.get("reconciliation"),
+        "shadow_metrics_status": out.get("shadow_metrics_status"),
     }, indent=2, default=str))
 
 

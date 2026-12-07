@@ -31,6 +31,24 @@ HEALTH = ROOT / "results" / "live_health.json"
 HOLDOUT = ROOT / "results" / "v2_holdout_verdict.json"
 OOF_REPORT = ROOT / "results" / "v2_eval_report.json"
 
+SUMMARY_METRIC_CONTRACT: dict[str, dict[str, str]] = {
+    "score_5d": {
+        "denominator": "z(ens_3m_h5), the frozen 5-session ensemble leg",
+        "decision": "Which names the short horizon ranks highest for the next five sessions.",
+    },
+    "signal_5d": {
+        "denominator": "RISE = top decile, FALL = bottom decile, NEUTRAL = middle 80%",
+        "decision": "The 5-day directional label, for monitoring and timing only.",
+    },
+    "alignment": {
+        "denominator": "ALIGNED_* when both horizons share a tail; 5D_ONLY_* when only the short one is in a tail",
+        "decision": "Whether the fast call and the slow book agree, which is where conviction comes from.",
+    },
+    "shadow_5d_accuracy": {
+        "denominator": "RISE/FALL calls matched against realised y_excess_h5 / resolved rows only",
+        "decision": "Whether the 5-day call is actually working on resolved forward data.",
+    },
+}
 METRIC_CONTRACT: dict[str, dict[str, str]] = {
     "champion_score": {
         "denominator": "0.70*z(ridge h20) + 0.30*z(ens h5), then a 5-day EMA",
@@ -204,6 +222,112 @@ def live_stock(symbol: str) -> dict[str, Any]:
         "today": row,
         "shadow_history": history,
     }, _artifacts(LATEST_PARQUET, LEDGER_PARQUET))
+
+
+def _summary_row(row: dict[str, Any]) -> dict[str, Any]:
+    """One row of the 5-day outlook, in the shape the page renders."""
+    drivers = row.get("h5_top_drivers") or []
+    top = drivers[0] if drivers else None
+    return {
+        "symbol": row.get("symbol"),
+        "sector": row.get("sector"),
+        "last_close": row.get("close"),
+        "score_5d": row.get("score_5d"),
+        "rank_5d": row.get("rank_5d"),
+        "percentile_5d": row.get("percentile_5d"),
+        "signal_5d": row.get("signal_5d"),
+        "alignment": row.get("alignment"),
+        "rank_20d": row.get("rank"),
+        "signal_20d": row.get("signal"),
+        "top_driver": top,
+        "top_drivers": drivers,
+    }
+
+
+@router.get("/summary-5d")
+def live_summary_5d() -> dict[str, Any]:
+    """The 5-day rise/fall outlook and its agreement with the 20-day book.
+
+    The 5-day leg is the frozen `ens_3m_h5` on its own, ranked cross-sectionally,
+    with no smoothing: the champion's 5-day EMA is an execution choice for the
+    20-day book, and the short call is the unsmoothed, faster quantity.
+    """
+    payload = json_file(LATEST_JSON)
+    health = json_file(HEALTH)
+    metrics = json_file(SHADOW_METRICS)
+    if not payload:
+        return _envelope(None, _artifacts(LATEST_JSON, HEALTH, SHADOW_METRICS),
+                         warnings=["no live predictions yet: run "
+                                   "`python -m stockml.live.daily_runner`"])
+    rows = payload.get("predictions") or []
+    risers = sorted([r for r in rows if r.get("signal_5d") == "RISE"],
+                    key=lambda r: r.get("rank_5d") or 10 ** 9)
+    fallers = sorted([r for r in rows if r.get("signal_5d") == "FALL"],
+                     key=lambda r: r.get("rank_5d") or 10 ** 9, reverse=True)
+    aligned = [r for r in rows if r.get("alignment") in ("ALIGNED_UP", "ALIGNED_DOWN")]
+    aligned_up = [r for r in aligned if r["alignment"] == "ALIGNED_UP"]
+    aligned_down = [r for r in aligned if r["alignment"] == "ALIGNED_DOWN"]
+
+    realised = (metrics or {}).get("realised_h5") or {}
+    resolved5 = (metrics or {}).get("resolved_rows_h5") or 0
+    pending5 = (metrics or {}).get("pending_rows_h5") or 0
+    if resolved5 and realised.get("n_dates"):
+        accuracy = {
+            "status": "MEASURED",
+            "resolved_rows": resolved5,
+            "n_dates": realised["n_dates"],
+            "directional_hit_rate": realised.get("directional_hit_rate"),
+            "rank_ic_mean": realised.get("rank_ic_mean"),
+            "rolling_20d_rank_ic": realised.get("rolling_20d_rank_ic"),
+            "rise_fall_counts": realised.get("rise_fall_counts"),
+        }
+    else:
+        accuracy = {
+            "status": "PENDING",
+            "resolved_rows": resolved5,
+            "pending_rows": pending5,
+            "directional_hit_rate": None,
+            "rank_ic_mean": None,
+            "note": "the 5-day call grades six sessions after its decision date; "
+                    "no resolved 5-session horizon exists yet",
+        }
+
+    data = {
+        "decision_date": payload.get("decision_date"),
+        "next_5_sessions_window": payload.get("next_5_sessions_window"),
+        "mode": payload.get("mode"),
+        "champion": payload.get("champion"),
+        "market_regime": {
+            "vix_level": ((health or {}).get("market_regime") or {}).get("vix_level"),
+            "regime": ((health or {}).get("market_regime") or {}).get("regime"),
+            "drift_status": (health or {}).get("status"),
+            "drift_features_over_gate": len(((health or {}).get("feature_drift") or {})
+                                            .get("features_above_threshold") or []),
+            "book_annualised_vol_pct": ((health or {}).get("portfolio_tilt") or {}).get(
+                "annualised_vol_pct"),
+            "book_vol_method": ((health or {}).get("portfolio_tilt") or {}).get("vol_method"),
+        },
+        "summary_counts": payload.get("summary_counts"),
+        "top_risers": [_summary_row(r) for r in risers[:15]],
+        "top_fallers": [_summary_row(r) for r in fallers[:15]],
+        "aligned_high_conviction": {
+            "ALIGNED_UP": [_summary_row(r) for r in sorted(
+                aligned_up, key=lambda r: r.get("rank_5d") or 10 ** 9)],
+            "ALIGNED_DOWN": [_summary_row(r) for r in sorted(
+                aligned_down, key=lambda r: r.get("rank_5d") or 10 ** 9, reverse=True)],
+        },
+        "shadow_5d_accuracy": accuracy,
+        "interpretation": (
+            "The 5-day leg is a timing and monitoring signal. Traded standalone it "
+            "turns over roughly every five sessions, and on Indian delivery equity a "
+            "round trip costs about 31.5 bps, so a standalone 5-day book gives back a "
+            "large share of its gross edge to cost. The 20-day netted_K15 book is the "
+            "cost-efficient portfolio; use this view to anticipate and to monitor, not "
+            "as a trading instruction."),
+    }
+    return _envelope(data, _artifacts(LATEST_JSON, HEALTH, SHADOW_METRICS),
+                     as_of=payload.get("generated_at"),
+                     warnings=(health or {}).get("warnings"))
 
 
 @router.get("/benchmarks")
