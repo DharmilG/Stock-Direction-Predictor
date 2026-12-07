@@ -1,0 +1,59 @@
+# Alpha Engine v2 - CHAMPION (frozen after the M6.6 check)
+#
+# The 43-feature M4 stack beats the 55-feature M6.5 stack on every metric that
+# pays: Rank IC, Newey-West t, Q5-Q1 spread, net CAGR and Sharpe, with a lower
+# turnover. It is the champion until the sealed holdout is unlocked and a
+# one-time confirmation run is done (nothing in this file has seen a date on or
+# after 2025-12-01).
+#
+#   candidate              feats    IC      NW t   neutral IC  Q5-Q1 bps  netCAGR  Sharpe
+#   m4_mh_ridge_h5_ema5      43   0.0356   2.21     0.0232     120.6     +40.51%    1.52
+#   m4_mh_ridge_h5           43   0.0357   2.31     0.0258     112.5     +39.31%    1.49
+#   m65_mh_ridge_h5_ema5     55   0.0331   2.01     0.0246      97.1     +37.86%    1.45
+#
+# Selection rule: the runner-up on Rank IC (the 43-feature pair is within noise
+# of each other) chosen on execution quality, i.e. the best net Sharpe and the
+# lowest turnover among the candidates that clear active directional precision
+# 0.54 and active binary MCC 0.08.
+
+champion:
+  name: m4_mh_ridge_h5_ema5
+  feature_set: m4_43                    # data/v2/features_v2.parquet survivors
+  horizon: 20
+  signal: 0.70 * z(score_ridge_h20) + 0.30 * z(score_ens_3m_h5)
+  smoothing: 5-day EMA per symbol, strictly backward
+  oof_span: ["2022-01-06", "2025-11-28"]
+  oof_rows: 166674
+
+  runner_up:
+    name: m4_mh_ridge_h5
+    note: "highest Rank IC (0.0357) and Newey-West t (2.31) of the three; the "
+          "difference from the champion is execution, not signal"
+
+  execution:
+    mode: netted_tranches               # aggregate target, cost on the net delta
+    top_k: 15
+    sizing: inverse-vol, 10% single-stock cap, 25% single-sector cap
+    portfolio_inr: 1000000               # Rs 10 lakh reference
+    cost_round_trip_delivery_bps: 31.5
+    slippage: "5 + 10*sqrt(order_notional/adv_20d), capped at 25 bps"
+
+  gates_on_oof:
+    G1: FAIL                            # IC 0.0356 and annICIR clear; NW t 2.21 < 2.5
+    G2: PASS                            # Q5-Q1 120.6 bps > 63 bps, monotone
+    G3: PASS                            # precision 0.5402, active MCC 0.0801, 4/4 years
+    G4: PASS                            # net Sharpe 1.52 at 1x, 1.44 at 1.5x, 1.37 at 2x
+    G5: PASS_ON_ACTIVE_DIAGNOSTIC       # active-alpha PBO 0.10, DSR p < 1e-16
+    G5_raw_all_24_trials: FAIL          # raw-return PBO 0.486 across M6+M6.5 (continuity)
+
+  holdout:
+    sealed: true
+    start: "2025-12-01"
+    reads: 0
+    holdout_touches_jsonl_lines: 22
+    note: "no M6.6 computation touched a date on or after 2025-12-01"
+
+  not_used:
+    - lgbm_rank                         # inverted at h=5, flat at h=10/h=20
+    - 55-feature M6.5 stack             # weaker on every paying metric
+    - long_short_decile                 # long leg carries the alpha; short does not pay

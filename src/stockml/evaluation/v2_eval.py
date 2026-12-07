@@ -607,10 +607,33 @@ def policies_block(frame: pd.DataFrame, h: int, score: str,
     policy_b = classification_metrics(y, np.concatenate(preds_b))
     policy_bg = classification_metrics(y, np.concatenate(preds_bg))
 
-    cal = calibration_bits(pg.to_numpy(dtype=float),
-                           ((np.where(np.concatenate(preds_b) == 2, 1.0,
-                                      np.where(np.concatenate(preds_b) == 0, -1.0, 0.0))
-                             * g["y_excess"].to_numpy(dtype=float)) > 0).astype(float))
+    # Calibration is evaluated on the SAME rows the gated policy trades on: the
+    # Policy-B active rows. Scoring all rows gives every flat row a win of 0
+    # (0 * y_excess is not > 0) and reports a calibration error that belongs to
+    # the 80% of rows the policy never trades.
+    pb = np.concatenate(preds_b)
+    active = pb != 1
+    pg_active = pg.to_numpy(dtype=float)[active]
+    win_active = (np.where(pb[active] == 2, 1.0, -1.0)
+                  * g["y_excess"].to_numpy(dtype=float)[active] > 0).astype(float)
+    cal = calibration_bits(pg_active, win_active)
+    cal["rows_scored"] = int(active.sum())
+    cal["rows_total"] = int(len(y))
+    cal["note"] = ("Policy-B active rows only (top/bottom 10%); the flat rows the "
+                   "policy never trades are excluded")
+    # calibrated gated metrics at the thresholds the policy is tuned on
+    gated = {}
+    for thr in (0.52, 0.54, 0.55):
+        mask = pg.to_numpy(dtype=float) >= thr
+        pred = np.where(mask & (pb == 2), 2.0, np.where(mask & (pb == 0), 0.0, 1.0))
+        m = classification_metrics(y, pred)
+        gated[f"threshold_{thr:.2f}"] = {
+            "active_directional_precision": m["active_directional_precision"],
+            "active_binary_mcc": m["active_binary_mcc"],
+            "trade_coverage_pct": m["trade_coverage_pct"],
+            "active_traded_rows": m["active_traded_rows"],
+        }
+    cal["calibrated_policy_b_gated"] = gated
     return {"policy_a_matched_30_40_30": policy_a,
             "policy_b_top_bottom_10pct": policy_b,
             "policy_b_gated_on_meta": policy_bg,

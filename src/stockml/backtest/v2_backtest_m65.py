@@ -264,20 +264,28 @@ def netted_engine(targets: dict[pd.Timestamp, dict[str, float]],
         r_d = {s: (rets.get((d, s)) or 0.0) for s in w_t}
         gross = sum(w_t[s] * r_d[s] for s in w_t if np.isfinite(r_d[s]))
         names = set(w_t)
+        gross_tgt = sum(abs(v) for v in w_t.values())
         if prev_w is None:
             rows[d]["gross"] = gross
             rows[d]["cost"] = 0.0
-            rows[d]["one_way"] = 0.5 * sum(abs(v) for v in w_t.values())
+            rows[d]["one_way"] = 0.5 * gross_tgt
             rows[d]["n_names"] = len([s for s, v in w_t.items() if abs(v) > 1e-9])
             prev_w = dict(w_t)
             continue
         d_prev = dates[i - 1]
         r_prev = {s: (rets.get((d_prev, s)) or 0.0) for s in prev_w}
         marked = {s: prev_w[s] * (1.0 + r_prev[s]) for s in prev_w}
+        # rescale the target back to the drifted book's gross exposure. The
+        # scale must be gross_ref / gross(w_t), NOT gross_ref: a dollar-neutral
+        # target already carries a gross of 2, and multiplying by the marked
+        # gross again doubles the book and trades all of it every session.
         gross_ref = sum(abs(v) for v in marked.values())
-        if gross_ref <= 0:
-            gross_ref = 1.0
-        target_val = {s: w_t[s] * gross_ref for s in w_t}
+        gross_tgt = sum(abs(v) for v in w_t.values())
+        if gross_ref <= 0 or gross_tgt <= 0:
+            scale = 1.0
+        else:
+            scale = gross_ref / gross_tgt
+        target_val = {s: w_t[s] * scale for s in w_t}
         names |= set(marked)
         cost_inr = 0.0
         net_delta = 0.0

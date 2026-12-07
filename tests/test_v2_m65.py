@@ -249,6 +249,66 @@ def test_isotonic_target_is_the_directional_win_on_active_rows():
     assert "Policy-B active rows" in iso["target"]
 
 
+# --------------------------------------------------------------------------- #
+# M6.6 fix 2: the calibration block must score Policy-B active rows only
+# --------------------------------------------------------------------------- #
+def _cal_frame():
+    dates = pd.bdate_range("2022-01-06", periods=10, freq="B")
+    rows = []
+    for t, d in enumerate(dates):
+        for i in range(60):
+            rows.append({"date": d, "symbol": f"S{i:03d}", "score": float(i),
+                         "y_excess": 0.002 * (i - 30.0) * (1.0 if i % 2 == 0 else -1.0),
+                         "y_cls3": 1.0,
+                         "p_meta_trade": 0.5 + 0.01 * i})
+    return pd.DataFrame(rows)
+
+
+def test_calibration_scores_only_the_active_rows():
+    cal = E.policies_block(_cal_frame(), 5, "score")["calibration_of_p_meta_trade"]
+    total = 10 * 60
+    active = 10 * 12                      # top/bottom 6 of 60 names each day
+    assert cal["rows_total"] == total
+    assert cal["rows_scored"] == active
+    assert cal["rows_scored"] < cal["rows_total"]
+    assert "Policy-B active rows only" in cal["note"]
+    # the flat rows that the policy never trades are excluded, so the ECE is a
+    # number about the traded rows rather than about an all-zero target
+    assert cal["ece"] < 0.5
+
+
+def test_calibration_target_is_the_directional_win():
+    cal = E.policies_block(_cal_frame(), 5, "score")["calibration_of_p_meta_trade"]
+    # a probability that is not the observed win rate must score a positive
+    # error, and a constant one scores the worst possible error
+    assert 0.0 <= cal["ece"] <= 1.0
+    frame = _cal_frame()
+    frame["p_meta_trade"] = 1.0            # always "confident"
+    cal2 = E.policies_block(frame, 5, "score")["calibration_of_p_meta_trade"]
+    assert cal2["ece"] >= cal["ece"]
+    assert cal2["brier"] >= cal["brier"]
+
+
+def test_calibration_reports_the_gated_thresholds():
+    cal = E.policies_block(_cal_frame(), 5, "score")["calibration_of_p_meta_trade"]
+    gated = cal["calibrated_policy_b_gated"]
+    for thr in ("0.52", "0.54", "0.55"):
+        assert f"threshold_{thr}" in gated
+        m = gated[f"threshold_{thr}"]
+        assert m["active_traded_rows"] >= 0
+        assert 0.0 <= m["trade_coverage_pct"] <= 1.0
+
+
+def test_calibration_gate_thresholds_are_monotone_in_strictness():
+    """A higher gate can only shrink coverage, never grow it."""
+    frame = _cal_frame()
+    frame["p_meta_trade"] = np.linspace(0.45, 0.65, len(frame))
+    cal = E.policies_block(frame, 5, "score")["calibration_of_p_meta_trade"]
+    g = cal["calibrated_policy_b_gated"]
+    covs = [g[f"threshold_{t}"]["trade_coverage_pct"] for t in ("0.52", "0.54", "0.55")]
+    assert covs[0] >= covs[1] >= covs[2]
+
+
 def test_ece_helper_is_zero_for_perfect_probabilities():
     p = np.array([0.0, 0.0, 1.0, 1.0])
     y = np.array([0.0, 0.0, 1.0, 1.0])
@@ -323,22 +383,55 @@ def test_new_features_truncation_proof_and_pruning():
 
 def test_new_features_do_not_read_yfinance_volume():
     """Volume must come from Bhavcopy only, so a volume bump changes nothing."""
-    base = pd.read_parquet(FP.M3_PLANE).head(2000).copy()
-    base["session"] = pd.to_datetime(base["session"]).dt.normalize()
-    m2 = pd.read_parquet(FP.M2_PLANE)
-    m2["session"] = pd.to_datetime(m2["session"]).dt.normalize()
-    keep = ["session", "symbol", "is_eligible", "dq_flat_tape5", "open", "high",
-            "low", "close", "sigma_20"]
-    plane = m2[keep].copy()
-    for h in (5, 10, 20):
-        plane[f"dq_quarantined_h{h}"] = m2[f"dq_quarantined_h{h}"]
-    bhav = pd.read_parquet(FP.BHAVCOPY)
-    bhav["session"] = pd.to_datetime(bhav["date"]).dt.normalize()
-    bhav["deliv_per"] = pd.to_numeric(bhav["deliv_per"], errors="coerce")
-    px = plane.merge(bhav[["session", "symbol", "deliv_per"]],
-                     on=["session", "symbol"], how="left")
-    px = px[px["symbol"].isin(plane["symbol"].unique()[:20])]
-    px = px.head(600)
-    # the feature build must not reference the volume column at all
     src = FP.build_features.__code__.co_names
     assert "volume" not in src
+
+
+# --------------------------------------------------------------------------- #
+# M6.6 fix 1: the long-short netted-tranche turnover bug
+# --------------------------------------------------------------------------- #
+def test_netted_target_preserves_the_gross_of_a_dollar_neutral_book():
+    """The regression that traded 100% of a dollar-neutral book every session."""
+    dates = pd.bdate_range("2022-01-03", periods=12, freq="B")
+    basket = {"A": 0.5, "B": -0.5}
+    tgt = M65.netted_tranche_targets({d: dict(basket) for d in dates},
+                                     dates, h=5, gross=2.0)
+    w = tgt[dates[-1]]
+    assert sum(w.values()) == pytest.approx(0.0, abs=1e-12)
+    assert sum(abs(v) for v in w.values()) == pytest.approx(2.0, rel=1e-9)
+
+
+def test_dollar_neutral_netted_turnover_is_drift_only():
+    """A constant dollar-neutral book must not churn ~100% of itself per day."""
+    dates = pd.bdate_range("2022-01-03", periods=14, freq="B")
+    rows = []
+    for i, d in enumerate(dates):
+        for j, sym in enumerate(("A", "B")):
+            price = 100.0 + j + i
+            rows.append({"date": d, "symbol": sym, "open": price, "close": price,
+                         "is_eligible": True, "y_excess": 0.0, "sigma": 0.01,
+                         "adv": 1e12, "sector": "X"})
+    engine = B.engine_inputs(pd.DataFrame(rows))
+    basket = {"A": 0.5, "B": -0.5}
+    tgt = M65.netted_tranche_targets({d: dict(basket) for d in dates[2:]},
+                                     dates, h=5, gross=2.0)
+    daily = M65.netted_engine(tgt, engine, B.CostCfg(1.0, B.REF_PORTFOLIO_INR))
+    steady = daily[daily["date"].isin(dates[5:])]
+    assert (steady["one_way"] < 0.05).all()          # drift only, no wash trade
+    assert steady["cost"].max() < 1e-6
+
+
+def test_long_short_netted_turnover_is_comparable_to_long_only():
+    """The h20 L/S decile must sit at ~1.5-2.5x the long-only turnover."""
+    frame = M65.load_inputs(M65.ALL_SIGNALS)
+    engine = B.engine_inputs(frame)
+    b_ls = M65.baskets(engine["frame"], "score_mh_ridge_h5", 0, "long_short")
+    b_lo = M65.baskets(engine["frame"], "score_mh_ridge_h5", 15, "long")
+    t_ls = M65.netted_tranche_targets(b_ls, engine["dates"], 20, gross=2.0)
+    t_lo = M65.netted_tranche_targets(b_lo, engine["dates"], 20)
+    d_ls = M65.netted_engine(t_ls, engine, B.CostCfg(1.0, B.REF_PORTFOLIO_INR))
+    d_lo = M65.netted_engine(t_lo, engine, B.CostCfg(1.0, B.REF_PORTFOLIO_INR))
+    tls = d_ls["one_way"].mean() * 252 * 100
+    tlo = d_lo["one_way"].mean() * 252 * 100
+    assert tls < 5000                          # not the 25,000%/yr bug
+    assert 1.5 <= tls / tlo <= 2.5, f"L/S {tls:.0f}% vs long {tlo:.0f}%"
