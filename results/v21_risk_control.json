@@ -1,0 +1,117 @@
+{
+  "schema": "v21-risk-control-v1",
+  "generated_at": "2026-12-07T23:12:02.653281+00:00",
+  "finished_at": "2026-12-07T23:15:00.308514+00:00",
+  "guardrails": {
+    "holdout_touches_lines": 23,
+    "m67_entries": 1
+  },
+  "rows": 166554,
+  "tilt_target": 0.1,
+  "orthogonalisation": {
+    "against": "sigma_60",
+    "method": "per-date cross-sectional regression of the champion score on sigma_60, residual kept; causal by construction because each date uses only its own cross-section"
+  },
+  "variants": {
+    "champion": {
+      "rank_ic_mean": 0.035968584374327935,
+      "n_days": 963,
+      "newey_west_t": 3.547601407147074,
+      "icir_daily": 0.25469772876237423,
+      "pct_days_positive": 0.6137071651090342,
+      "sigma_60_tilt": 0.2600979677600935,
+      "sigma_60_tilt_t": 12.614010657250924,
+      "amihud_20d_tilt": 0.18730634508503277,
+      "worst_year": 2025,
+      "worst_year_ic": 0.02461676708738411,
+      "worst_quarter": "2025Q1",
+      "worst_quarter_ic": -0.0846906076622188,
+      "policy_b_precision": 0.5419455709190404,
+      "active_binary_mcc": 0.08324663931120128,
+      "backtest": {
+        "label": "champion",
+        "h": 20,
+        "net_cagr": 0.3931341999609359,
+        "gross_cagr": 0.4484933278177736,
+        "sharpe_net": 1.493163116419317,
+        "sortino_net": 1.7609802428126649,
+        "max_drawdown": -0.2847421826497577,
+        "calmar": 1.3806672278146577,
+        "profit_factor": 1.311083858453556,
+        "n_days": 961,
+        "cost_drag_bps_per_year": 390.2022396190982,
+        "annualised_one_way_turnover_pct": 952.5194932914376,
+        "cost_bps_per_100pct_turnover": 40.96527602503458,
+        "information_ratio_vs_ew_nifty200": 0.827471213669739,
+        "excess_cagr_vs_ew_nifty200": 0.09654169386249967,
+        "information_ratio_vs_nifty50": 1.4558179004319047,
+        "excess_cagr_vs_nifty50": 0.28599811952181664,
+        "benchmark_ew_nifty200_cagr": 0.29659250609843624,
+        "benchmark_nifty50_cagr": 0.10713608043911926,
+        "year_by_year_net": {
+          "2022": 0.24656024985008163,
+          "2023": 0.6488495267791321,
+          "2024": 0.3959984643709804,
+          "2025": 0.2340613424473892
+        },
+        "avg_unique_names": 44.86680541103018,
+        "equity_blow_up": false
+      }
+    },
+    "orthogonalised": {
+      "rank_ic_mean": 0.036617354380458954,
+      "n_days": 963,
+      "newey_west_t": 4.086458156144742,
+      "icir_daily": 0.2925773643014192,
+      "pct_days_positive": 0.6240913811007269,
+      "sigma_60_tilt": -0.0024510630960934026,
+      "sigma_60_tilt_t": -0.3062546533883163,
+      "amihud_20d_tilt": 0.12852169405433073,
+      "worst_year": 2025,
+      "worst_year_ic": 0.02810984905878112,
+      "worst_quarter": "2025Q1",
+      "worst_quarter_ic": -0.03348676119449991,
+      "policy_b_precision": 0.5351982034758836,
+      "active_binary_mcc": 0.06916993801936663,
+      "backtest": {
+        "label": "orthogonalised",
+        "h": 20,
+        "net_cagr": 0.3522036313630761,
+        "gross_cagr": 0.40860904557522004,
+        "sharpe_net": 1.520887044971281,
+        "sortino_net": 1.7921109431293019,
+        "max_drawdown": -0.2695493576111426,
+        "calmar": 1.306638733938933,
+        "profit_factor": 1.3112990179679045,
+        "n_days": 961,
+        "cost_drag_bps_per_year": 409.1941837494008,
+        "annualised_one_way_turnover_pct": 998.2523819264925,
+        "cost_bps_per_100pct_turnover": 40.99105508365642,
+        "information_ratio_vs_ew_nifty200": 0.6070397511231257,
+        "excess_cagr_vs_ew_nifty200": 0.05561112526463985,
+        "information_ratio_vs_nifty50": 1.4766805206840021,
+        "excess_cagr_vs_nifty50": 0.24506755092395682,
+        "benchmark_ew_nifty200_cagr": 0.29659250609843624,
+        "benchmark_nifty50_cagr": 0.10713608043911926,
+        "year_by_year_net": {
+          "2022": 0.23249951804357671,
+          "2023": 0.4999777080530783,
+          "2024": 0.46616918667996554,
+          "2025": 0.16592965712250196
+        },
+        "avg_unique_names": 49.45265348595213,
+        "equity_blow_up": false
+      }
+    }
+  },
+  "verdict": {
+    "tilt_removed": 0.26254903085618686,
+    "orthogonalised_tilt": -0.0024510630960934026,
+    "tilt_under_target": true,
+    "ic_sacrificed": -0.0006487700061310192,
+    "ic_retained_frac": 1.018037129273124,
+    "sharpe_change": 0.027723928551963928,
+    "max_drawdown_change": 0.015192825038615076,
+    "note": "the orthogonality is worth trading Rank IC for only if the worst-year and worst-quarter IC improve enough to offset the mean IC lost, or the netted book's Sharpe rises and its drawdown falls"
+  }
+}

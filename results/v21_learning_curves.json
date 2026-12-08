@@ -1,0 +1,139 @@
+{
+  "schema": "v21-learning-curves-v1",
+  "generated_at": "2026-12-07T22:55:09.679961+00:00",
+  "finished_at": "2026-12-07T23:11:54.015465+00:00",
+  "plane": {
+    "as_of": "2025-11-30",
+    "features": 43,
+    "splitter": "M4 16-fold purged expanding walk-forward"
+  },
+  "guardrails": {
+    "holdout_touches_lines": 23,
+    "m67_entries": 1,
+    "sealed": true
+  },
+  "history": [
+    {
+      "rank_ic_mean": 0.0495878630860318,
+      "n_days": 963,
+      "newey_west_t": 4.883123587525341,
+      "policy_b_precision": 0.5556048725156582,
+      "active_binary_mcc": 0.11000608921853516,
+      "trade_coverage_pct": 0.20034918463587603,
+      "label": "1.5yr",
+      "cap_years": 1.5,
+      "folds": 16,
+      "oof_rows": 166674,
+      "oof_sessions": 963,
+      "train_sessions_min": 324,
+      "train_sessions_max": 378,
+      "ridge_rows_scored": 166674,
+      "last_oof_session": "2025-11-28"
+    },
+    {
+      "rank_ic_mean": 0.04663983234914186,
+      "n_days": 963,
+      "newey_west_t": 4.519850961540085,
+      "policy_b_precision": 0.5521284359036731,
+      "active_binary_mcc": 0.10319237267495678,
+      "trade_coverage_pct": 0.20034918463587603,
+      "label": "2.5yr",
+      "cap_years": 2.5,
+      "folds": 16,
+      "oof_rows": 166674,
+      "oof_sessions": 963,
+      "train_sessions_min": 324,
+      "train_sessions_max": 630,
+      "ridge_rows_scored": 166674,
+      "last_oof_session": "2025-11-28"
+    },
+    {
+      "rank_ic_mean": 0.03700725985097992,
+      "n_days": 963,
+      "newey_west_t": 3.5948474450192998,
+      "policy_b_precision": 0.5429884158561025,
+      "active_binary_mcc": 0.08528180572325361,
+      "trade_coverage_pct": 0.20034918463587603,
+      "label": "4yr",
+      "cap_years": 4.0,
+      "folds": 16,
+      "oof_rows": 166674,
+      "oof_sessions": 963,
+      "train_sessions_min": 324,
+      "train_sessions_max": 1008,
+      "ridge_rows_scored": 166674,
+      "last_oof_session": "2025-11-28"
+    },
+    {
+      "rank_ic_mean": 0.03573320541210814,
+      "n_days": 963,
+      "newey_west_t": 3.523041126869646,
+      "policy_b_precision": 0.5415608517288533,
+      "active_binary_mcc": 0.08244375221091854,
+      "trade_coverage_pct": 0.20034918463587603,
+      "label": "expanding_all",
+      "cap_years": null,
+      "folds": 16,
+      "oof_rows": 166674,
+      "oof_sessions": 963,
+      "train_sessions_min": 324,
+      "train_sessions_max": 1269,
+      "ridge_rows_scored": 166674,
+      "last_oof_session": "2025-11-28"
+    }
+  ],
+  "breadth": [
+    {
+      "n_days": 963,
+      "newey_west_t": -0.5795651744897236,
+      "policy_b_precision": 0.48651290070367476,
+      "active_binary_mcc": -0.030443593044874963,
+      "trade_coverage_pct": 0.19742810487163204,
+      "label": "top_50",
+      "eligible": 44092,
+      "rank_ic_full": -0.008251995733033642,
+      "rank_ic_top50": -0.008251995733033642,
+      "top50_rows": 44092,
+      "top50_precision": 0.48651290070367476,
+      "top50_active_mcc": -0.030443593044874963,
+      "newey_west_t_full": -0.5795651744897236
+    },
+    {
+      "n_days": 963,
+      "newey_west_t": 0.9087781165327914,
+      "policy_b_precision": 0.5043758636573008,
+      "active_binary_mcc": 0.008561722473609703,
+      "trade_coverage_pct": 0.2012221196912066,
+      "label": "top_100",
+      "eligible": 88862,
+      "rank_ic_full": 0.010203038870947685,
+      "rank_ic_top50": 0.008421384415595675,
+      "top50_rows": 44092,
+      "top50_precision": 0.5131452696219536,
+      "top50_active_mcc": 0.023093104290952935,
+      "newey_west_t_full": 0.9087781165327914
+    },
+    {
+      "n_days": 963,
+      "newey_west_t": 3.523041126869646,
+      "policy_b_precision": 0.5415608517288533,
+      "active_binary_mcc": 0.08244375221091854,
+      "trade_coverage_pct": 0.20034918463587603,
+      "label": "full_200",
+      "eligible": 166674,
+      "rank_ic_full": 0.03573320541210814,
+      "rank_ic_top50": 0.023044311512990794,
+      "top50_rows": 44092,
+      "top50_precision": 0.5358029406148558,
+      "top50_active_mcc": 0.06900737989494513,
+      "newey_west_t_full": 3.523041126869646
+    }
+  ],
+  "verdict": {
+    "history_ic_gain_full_over_shortest": -0.01385465767392366,
+    "breadth_ic_gain_full_over_top50": 0.04398520114514179,
+    "data_starved": false,
+    "breadth_limited": true,
+    "note": "a history gain above 0.004 means more history still pays and the model is data-starved; a breadth gain above 0.004 means a wider universe still pays. Below both, the binding constraint is the feature set, not the data"
+  }
+}
