@@ -1,0 +1,3511 @@
+model_name: nifty500_liquid_v22
+source: https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv
+fetched_at: '2026-12-12T16:49:20.022149+00:00'
+count: 500
+survivorship_adjusted: false
+survivorship_note: The roster is the current NIFTY 500 constituent list applied backwards
+  over 2010-2025. Eligibility (252 prior sessions and a median 20-day Bhavcopy turnover
+  of at least INR 10 crore) is point-in-time correct, but names that left the index
+  before today are absent, so the plane carries survivorship bias.
+extra_tickers: []
+symbols:
+- symbol: 360ONE
+  yahoo_ticker: 360ONE.NS
+  industry: Financial Services
+  isin: INE466L01038
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: AADHARHFC
+  yahoo_ticker: AADHARHFC.NS
+  industry: Financial Services
+  isin: INE883F01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AARTIIND
+  yahoo_ticker: AARTIIND.NS
+  industry: Chemicals
+  isin: INE769A01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AAVAS
+  yahoo_ticker: AAVAS.NS
+  industry: Financial Services
+  isin: INE216P01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ABB
+  yahoo_ticker: ABB.NS
+  industry: Capital Goods
+  isin: INE117A01022
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ABBOTINDIA
+  yahoo_ticker: ABBOTINDIA.NS
+  industry: Healthcare
+  isin: INE358A01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ABCAPITAL
+  yahoo_ticker: ABCAPITAL.NS
+  industry: Financial Services
+  isin: INE674K01013
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ABDL
+  yahoo_ticker: ABDL.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE552Z01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ABREL
+  yahoo_ticker: ABREL.NS
+  industry: Realty
+  isin: INE055A01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ABSLAMC
+  yahoo_ticker: ABSLAMC.NS
+  industry: Financial Services
+  isin: INE404A01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ACC
+  yahoo_ticker: ACC.NS
+  industry: Construction Materials
+  isin: INE012A01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ACE
+  yahoo_ticker: ACE.NS
+  industry: Capital Goods
+  isin: INE731H01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ACMESOLAR
+  yahoo_ticker: ACMESOLAR.NS
+  industry: Power
+  isin: INE622W01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ACUTAAS
+  yahoo_ticker: ACUTAAS.NS
+  industry: Healthcare
+  isin: INE00FF01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ADANIENSOL
+  yahoo_ticker: ADANIENSOL.NS
+  industry: Power
+  isin: INE931S01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ADANIENT
+  yahoo_ticker: ADANIENT.NS
+  industry: Metals & Mining
+  isin: INE423A01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ADANIGREEN
+  yahoo_ticker: ADANIGREEN.NS
+  industry: Power
+  isin: INE364U01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ADANIPORTS
+  yahoo_ticker: ADANIPORTS.NS
+  industry: Services
+  isin: INE742F01042
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ADANIPOWER
+  yahoo_ticker: ADANIPOWER.NS
+  industry: Power
+  isin: INE814H01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: AEGISLOG
+  yahoo_ticker: AEGISLOG.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE208C01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AEGISVOPAK
+  yahoo_ticker: AEGISVOPAK.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE0INX01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AETHER
+  yahoo_ticker: AETHER.NS
+  industry: Chemicals
+  isin: INE0BWX01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AFCONS
+  yahoo_ticker: AFCONS.NS
+  industry: Construction
+  isin: INE101I01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AFFLE
+  yahoo_ticker: AFFLE.NS
+  industry: Information Technology
+  isin: INE00WC01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AIAENG
+  yahoo_ticker: AIAENG.NS
+  industry: Capital Goods
+  isin: INE212H01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AIIL
+  yahoo_ticker: AIIL.NS
+  industry: Financial Services
+  isin: INE206F01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AJANTPHARM
+  yahoo_ticker: AJANTPHARM.NS
+  industry: Healthcare
+  isin: INE031B01049
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ALKEM
+  yahoo_ticker: ALKEM.NS
+  industry: Healthcare
+  isin: INE540L01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AMBER
+  yahoo_ticker: AMBER.NS
+  industry: Consumer Durables
+  isin: INE371P01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AMBUJACEM
+  yahoo_ticker: AMBUJACEM.NS
+  industry: Construction Materials
+  isin: INE079A01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ANANDRATHI
+  yahoo_ticker: ANANDRATHI.NS
+  industry: Financial Services
+  isin: INE463V01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ANANTRAJ
+  yahoo_ticker: ANANTRAJ.NS
+  industry: Realty
+  isin: INE242C01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ANGELONE
+  yahoo_ticker: ANGELONE.NS
+  industry: Financial Services
+  isin: INE732I01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ANTHEM
+  yahoo_ticker: ANTHEM.NS
+  industry: Healthcare
+  isin: INE0CZ201020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ANURAS
+  yahoo_ticker: ANURAS.NS
+  industry: Chemicals
+  isin: INE930P01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: APARINDS
+  yahoo_ticker: APARINDS.NS
+  industry: Capital Goods
+  isin: INE372A01015
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: APLAPOLLO
+  yahoo_ticker: APLAPOLLO.NS
+  industry: Capital Goods
+  isin: INE702C01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: APOLLOHOSP
+  yahoo_ticker: APOLLOHOSP.NS
+  industry: Healthcare
+  isin: INE437A01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: APOLLOTYRE
+  yahoo_ticker: APOLLOTYRE.NS
+  industry: Automobile and Auto Components
+  isin: INE438A01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: APTUS
+  yahoo_ticker: APTUS.NS
+  industry: Financial Services
+  isin: INE852O01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ARE&M
+  yahoo_ticker: ARE&M.NS
+  industry: Automobile and Auto Components
+  isin: INE885A01032
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ASAHIINDIA
+  yahoo_ticker: ASAHIINDIA.NS
+  industry: Automobile and Auto Components
+  isin: INE439A01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ASHOKLEY
+  yahoo_ticker: ASHOKLEY.NS
+  industry: Capital Goods
+  isin: INE208A01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ASIANPAINT
+  yahoo_ticker: ASIANPAINT.NS
+  industry: Consumer Durables
+  isin: INE021A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ASTERDM
+  yahoo_ticker: ASTERDM.NS
+  industry: Healthcare
+  isin: INE914M01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ASTRAL
+  yahoo_ticker: ASTRAL.NS
+  industry: Capital Goods
+  isin: INE006I01046
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ATGL
+  yahoo_ticker: ATGL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE399L01023
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ATHERENERG
+  yahoo_ticker: ATHERENERG.NS
+  industry: Automobile and Auto Components
+  isin: INE0LEZ01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ATUL
+  yahoo_ticker: ATUL.NS
+  industry: Chemicals
+  isin: INE100A01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AUBANK
+  yahoo_ticker: AUBANK.NS
+  industry: Financial Services
+  isin: INE949L01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: AUROPHARMA
+  yahoo_ticker: AUROPHARMA.NS
+  industry: Healthcare
+  isin: INE406A01037
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: AVANTIFEED
+  yahoo_ticker: AVANTIFEED.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE871C01038
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AWL
+  yahoo_ticker: AWL.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE699H01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: AXISBANK
+  yahoo_ticker: AXISBANK.NS
+  industry: Financial Services
+  isin: INE238A01034
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: AZAD
+  yahoo_ticker: AZAD.NS
+  industry: Capital Goods
+  isin: INE02IJ01035
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BAGMANE
+  yahoo_ticker: BAGMANE.NS
+  industry: Realty
+  isin: INE2OVN25015
+  series: RR
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BAJAJ-AUTO
+  yahoo_ticker: BAJAJ-AUTO.NS
+  industry: Automobile and Auto Components
+  isin: INE917I01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BAJAJFINSV
+  yahoo_ticker: BAJAJFINSV.NS
+  industry: Financial Services
+  isin: INE918I01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BAJAJHFL
+  yahoo_ticker: BAJAJHFL.NS
+  industry: Financial Services
+  isin: INE377Y01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BAJAJHLDNG
+  yahoo_ticker: BAJAJHLDNG.NS
+  industry: Financial Services
+  isin: INE118A01012
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BAJFINANCE
+  yahoo_ticker: BAJFINANCE.NS
+  industry: Financial Services
+  isin: INE296A01032
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BALKRISIND
+  yahoo_ticker: BALKRISIND.NS
+  industry: Automobile and Auto Components
+  isin: INE787D01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BALRAMCHIN
+  yahoo_ticker: BALRAMCHIN.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE119A01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BANDHANBNK
+  yahoo_ticker: BANDHANBNK.NS
+  industry: Financial Services
+  isin: INE545U01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BANKBARODA
+  yahoo_ticker: BANKBARODA.NS
+  industry: Financial Services
+  isin: INE028A01039
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BANKINDIA
+  yahoo_ticker: BANKINDIA.NS
+  industry: Financial Services
+  isin: INE084A01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BATAINDIA
+  yahoo_ticker: BATAINDIA.NS
+  industry: Consumer Durables
+  isin: INE176A01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BBOX
+  yahoo_ticker: BBOX.NS
+  industry: Information Technology
+  isin: INE676A01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BDL
+  yahoo_ticker: BDL.NS
+  industry: Capital Goods
+  isin: INE171Z01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BEL
+  yahoo_ticker: BEL.NS
+  industry: Capital Goods
+  isin: INE263A01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BELRISE
+  yahoo_ticker: BELRISE.NS
+  industry: Automobile and Auto Components
+  isin: INE894V01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BEML
+  yahoo_ticker: BEML.NS
+  industry: Capital Goods
+  isin: INE258A01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BERGEPAINT
+  yahoo_ticker: BERGEPAINT.NS
+  industry: Consumer Durables
+  isin: INE463A01038
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BHARATCOAL
+  yahoo_ticker: BHARATCOAL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE05XR01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BHARATFORG
+  yahoo_ticker: BHARATFORG.NS
+  industry: Automobile and Auto Components
+  isin: INE465A01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BHARTIARTL
+  yahoo_ticker: BHARTIARTL.NS
+  industry: Telecommunication
+  isin: INE397D01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BHARTIHEXA
+  yahoo_ticker: BHARTIHEXA.NS
+  industry: Telecommunication
+  isin: INE343G01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BHEL
+  yahoo_ticker: BHEL.NS
+  industry: Capital Goods
+  isin: INE257A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BIOCON
+  yahoo_ticker: BIOCON.NS
+  industry: Healthcare
+  isin: INE376G01013
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BIRET
+  yahoo_ticker: BIRET.NS
+  industry: Realty
+  isin: INE0FDU25010
+  series: RR
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BLS
+  yahoo_ticker: BLS.NS
+  industry: Consumer Services
+  isin: INE153T01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BLUESTARCO
+  yahoo_ticker: BLUESTARCO.NS
+  industry: Consumer Durables
+  isin: INE472A01039
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BOSCHLTD
+  yahoo_ticker: BOSCHLTD.NS
+  industry: Automobile and Auto Components
+  isin: INE323A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BPCL
+  yahoo_ticker: BPCL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE029A01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BRIGADE
+  yahoo_ticker: BRIGADE.NS
+  industry: Realty
+  isin: INE791I01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: BRITANNIA
+  yahoo_ticker: BRITANNIA.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE216A01030
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BSE
+  yahoo_ticker: BSE.NS
+  industry: Financial Services
+  isin: INE118H01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: BSOFT
+  yahoo_ticker: BSOFT.NS
+  industry: Information Technology
+  isin: INE836A01035
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CAMS
+  yahoo_ticker: CAMS.NS
+  industry: Financial Services
+  isin: INE596I01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CANBK
+  yahoo_ticker: CANBK.NS
+  industry: Financial Services
+  isin: INE476A01022
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: CANFINHOME
+  yahoo_ticker: CANFINHOME.NS
+  industry: Financial Services
+  isin: INE477A01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CANHLIFE
+  yahoo_ticker: CANHLIFE.NS
+  industry: Financial Services
+  isin: INE01TY01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CAPLIPOINT
+  yahoo_ticker: CAPLIPOINT.NS
+  industry: Healthcare
+  isin: INE475E01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CARBORUNIV
+  yahoo_ticker: CARBORUNIV.NS
+  industry: Capital Goods
+  isin: INE120A01034
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CARTRADE
+  yahoo_ticker: CARTRADE.NS
+  industry: Consumer Services
+  isin: INE290S01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CASTROLIND
+  yahoo_ticker: CASTROLIND.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE172A01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CCL
+  yahoo_ticker: CCL.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE421D01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CDSL
+  yahoo_ticker: CDSL.NS
+  industry: Financial Services
+  isin: INE736A01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CEATLTD
+  yahoo_ticker: CEATLTD.NS
+  industry: Automobile and Auto Components
+  isin: INE482A01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CEMPRO
+  yahoo_ticker: CEMPRO.NS
+  industry: Construction
+  isin: INE686A01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CENTRALBK
+  yahoo_ticker: CENTRALBK.NS
+  industry: Financial Services
+  isin: INE483A01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CESC
+  yahoo_ticker: CESC.NS
+  industry: Power
+  isin: INE486A01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CGCL
+  yahoo_ticker: CGCL.NS
+  industry: Financial Services
+  isin: INE180C01042
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CGPOWER
+  yahoo_ticker: CGPOWER.NS
+  industry: Capital Goods
+  isin: INE067A01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: CHAMBLFERT
+  yahoo_ticker: CHAMBLFERT.NS
+  industry: Chemicals
+  isin: INE085A01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CHENNPETRO
+  yahoo_ticker: CHENNPETRO.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE178A01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CHOICEIN
+  yahoo_ticker: CHOICEIN.NS
+  industry: Financial Services
+  isin: INE102B01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CHOLAFIN
+  yahoo_ticker: CHOLAFIN.NS
+  industry: Financial Services
+  isin: INE121A01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: CHOLAHLDNG
+  yahoo_ticker: CHOLAHLDNG.NS
+  industry: Financial Services
+  isin: INE149A01033
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CIEINDIA
+  yahoo_ticker: CIEINDIA.NS
+  industry: Automobile and Auto Components
+  isin: INE536H01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CIPLA
+  yahoo_ticker: CIPLA.NS
+  industry: Healthcare
+  isin: INE059A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: CLEAN
+  yahoo_ticker: CLEAN.NS
+  industry: Chemicals
+  isin: INE227W01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CLEANMAX
+  yahoo_ticker: CLEANMAX.NS
+  industry: Power
+  isin: INE647U01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CMPDI
+  yahoo_ticker: CMPDI.NS
+  industry: Services
+  isin: INE05HV01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: COALINDIA
+  yahoo_ticker: COALINDIA.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE522F01014
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: COCHINSHIP
+  yahoo_ticker: COCHINSHIP.NS
+  industry: Capital Goods
+  isin: INE704P01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: COFORGE
+  yahoo_ticker: COFORGE.NS
+  industry: Information Technology
+  isin: INE591G01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: COHANCE
+  yahoo_ticker: COHANCE.NS
+  industry: Healthcare
+  isin: INE03QK01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: COLPAL
+  yahoo_ticker: COLPAL.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE259A01022
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: CONCOR
+  yahoo_ticker: CONCOR.NS
+  industry: Services
+  isin: INE111A01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: CONCORDBIO
+  yahoo_ticker: CONCORDBIO.NS
+  industry: Healthcare
+  isin: INE338H01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: COROMANDEL
+  yahoo_ticker: COROMANDEL.NS
+  industry: Chemicals
+  isin: INE169A01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CPPLUS
+  yahoo_ticker: CPPLUS.NS
+  industry: Capital Goods
+  isin: INE819V01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CRAFTSMAN
+  yahoo_ticker: CRAFTSMAN.NS
+  industry: Automobile and Auto Components
+  isin: INE00LO01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CREDITACC
+  yahoo_ticker: CREDITACC.NS
+  industry: Financial Services
+  isin: INE741K01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CRISIL
+  yahoo_ticker: CRISIL.NS
+  industry: Financial Services
+  isin: INE007A01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CROMPTON
+  yahoo_ticker: CROMPTON.NS
+  industry: Consumer Durables
+  isin: INE299U01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CUB
+  yahoo_ticker: CUB.NS
+  industry: Financial Services
+  isin: INE491A01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CUMMINSIND
+  yahoo_ticker: CUMMINSIND.NS
+  industry: Capital Goods
+  isin: INE298A01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: CUPID
+  yahoo_ticker: CUPID.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE509F01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: CYIENT
+  yahoo_ticker: CYIENT.NS
+  industry: Information Technology
+  isin: INE136B01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DABUR
+  yahoo_ticker: DABUR.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE016A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: DALBHARAT
+  yahoo_ticker: DALBHARAT.NS
+  industry: Construction Materials
+  isin: INE00R701025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DATAPATTNS
+  yahoo_ticker: DATAPATTNS.NS
+  industry: Capital Goods
+  isin: INE0IX101010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DEEPAKFERT
+  yahoo_ticker: DEEPAKFERT.NS
+  industry: Chemicals
+  isin: INE501A01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DEEPAKNTR
+  yahoo_ticker: DEEPAKNTR.NS
+  industry: Chemicals
+  isin: INE288B01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DELHIVERY
+  yahoo_ticker: DELHIVERY.NS
+  industry: Services
+  isin: INE148O01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DEVYANI
+  yahoo_ticker: DEVYANI.NS
+  industry: Consumer Services
+  isin: INE872J01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DIVISLAB
+  yahoo_ticker: DIVISLAB.NS
+  industry: Healthcare
+  isin: INE361B01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: DIXON
+  yahoo_ticker: DIXON.NS
+  industry: Consumer Durables
+  isin: INE935N01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: DLF
+  yahoo_ticker: DLF.NS
+  industry: Realty
+  isin: INE271C01023
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: DMART
+  yahoo_ticker: DMART.NS
+  industry: Consumer Services
+  isin: INE192R01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: DOMS
+  yahoo_ticker: DOMS.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE321T01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: DRREDDY
+  yahoo_ticker: DRREDDY.NS
+  industry: Healthcare
+  isin: INE089A01031
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ECLERX
+  yahoo_ticker: ECLERX.NS
+  industry: Services
+  isin: INE738I01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: EICHERMOT
+  yahoo_ticker: EICHERMOT.NS
+  industry: Automobile and Auto Components
+  isin: INE066A01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: EIDPARRY
+  yahoo_ticker: EIDPARRY.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE126A01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: EIHOTEL
+  yahoo_ticker: EIHOTEL.NS
+  industry: Consumer Services
+  isin: INE230A01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ELECON
+  yahoo_ticker: ELECON.NS
+  industry: Capital Goods
+  isin: INE205B01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ELGIEQUIP
+  yahoo_ticker: ELGIEQUIP.NS
+  industry: Capital Goods
+  isin: INE285A01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: EMAMILTD
+  yahoo_ticker: EMAMILTD.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE548C01032
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: EMBASSY
+  yahoo_ticker: EMBASSY.NS
+  industry: Realty
+  isin: INE041025011
+  series: RR
+  in_nifty200: false
+  source: fetch_v22
+- symbol: EMCURE
+  yahoo_ticker: EMCURE.NS
+  industry: Healthcare
+  isin: INE168P01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: EMMVEE
+  yahoo_ticker: EMMVEE.NS
+  industry: Capital Goods
+  isin: INE1C6T01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ENDURANCE
+  yahoo_ticker: ENDURANCE.NS
+  industry: Automobile and Auto Components
+  isin: INE913H01037
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ENGINERSIN
+  yahoo_ticker: ENGINERSIN.NS
+  industry: Construction
+  isin: INE510A01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ENRIN
+  yahoo_ticker: ENRIN.NS
+  industry: Capital Goods
+  isin: INE1NPP01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ESCORTS
+  yahoo_ticker: ESCORTS.NS
+  industry: Capital Goods
+  isin: INE042A01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ETERNAL
+  yahoo_ticker: ETERNAL.NS
+  industry: Consumer Services
+  isin: INE758T01015
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: EXIDEIND
+  yahoo_ticker: EXIDEIND.NS
+  industry: Automobile and Auto Components
+  isin: INE302A01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: FACT
+  yahoo_ticker: FACT.NS
+  industry: Chemicals
+  isin: INE188A01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: FEDERALBNK
+  yahoo_ticker: FEDERALBNK.NS
+  industry: Financial Services
+  isin: INE171A01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: FINCABLES
+  yahoo_ticker: FINCABLES.NS
+  industry: Capital Goods
+  isin: INE235A01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: FIRSTCRY
+  yahoo_ticker: FIRSTCRY.NS
+  industry: Consumer Services
+  isin: INE02RE01045
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: FIVESTAR
+  yahoo_ticker: FIVESTAR.NS
+  industry: Financial Services
+  isin: INE128S01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: FLUOROCHEM
+  yahoo_ticker: FLUOROCHEM.NS
+  industry: Chemicals
+  isin: INE09N301011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: FORCEMOT
+  yahoo_ticker: FORCEMOT.NS
+  industry: Automobile and Auto Components
+  isin: INE451A01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: FORTIS
+  yahoo_ticker: FORTIS.NS
+  industry: Healthcare
+  isin: INE061F01013
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: FRACTAL
+  yahoo_ticker: FRACTAL.NS
+  industry: Information Technology
+  isin: INE212S01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: FSL
+  yahoo_ticker: FSL.NS
+  industry: Services
+  isin: INE684F01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GABRIEL
+  yahoo_ticker: GABRIEL.NS
+  industry: Automobile and Auto Components
+  isin: INE524A01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GAIL
+  yahoo_ticker: GAIL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE129A01019
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GALLANTT
+  yahoo_ticker: GALLANTT.NS
+  industry: Capital Goods
+  isin: INE297H01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GESHIP
+  yahoo_ticker: GESHIP.NS
+  industry: Services
+  isin: INE017A01032
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GICRE
+  yahoo_ticker: GICRE.NS
+  industry: Financial Services
+  isin: INE481Y01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GILLETTE
+  yahoo_ticker: GILLETTE.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE322A01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GLAND
+  yahoo_ticker: GLAND.NS
+  industry: Healthcare
+  isin: INE068V01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GLAXO
+  yahoo_ticker: GLAXO.NS
+  industry: Healthcare
+  isin: INE159A01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GLENMARK
+  yahoo_ticker: GLENMARK.NS
+  industry: Healthcare
+  isin: INE935A01035
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GMDCLTD
+  yahoo_ticker: GMDCLTD.NS
+  industry: Metals & Mining
+  isin: INE131A01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GMRAIRPORT
+  yahoo_ticker: GMRAIRPORT.NS
+  industry: Services
+  isin: INE776C01039
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GODFRYPHLP
+  yahoo_ticker: GODFRYPHLP.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE260B01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GODREJCP
+  yahoo_ticker: GODREJCP.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE102D01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GODREJIND
+  yahoo_ticker: GODREJIND.NS
+  industry: Diversified
+  isin: INE233A01035
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GODREJPROP
+  yahoo_ticker: GODREJPROP.NS
+  industry: Realty
+  isin: INE484J01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GPIL
+  yahoo_ticker: GPIL.NS
+  industry: Capital Goods
+  isin: INE177H01039
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GRANULES
+  yahoo_ticker: GRANULES.NS
+  industry: Healthcare
+  isin: INE101D01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GRAPHITE
+  yahoo_ticker: GRAPHITE.NS
+  industry: Capital Goods
+  isin: INE371A01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GRASIM
+  yahoo_ticker: GRASIM.NS
+  industry: Construction Materials
+  isin: INE047A01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GRAVITA
+  yahoo_ticker: GRAVITA.NS
+  industry: Metals & Mining
+  isin: INE024L01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GROWW
+  yahoo_ticker: GROWW.NS
+  industry: Financial Services
+  isin: INE0HOQ01053
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: GRSE
+  yahoo_ticker: GRSE.NS
+  industry: Capital Goods
+  isin: INE382Z01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: GVT&D
+  yahoo_ticker: GVT&D.NS
+  industry: Capital Goods
+  isin: INE200A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HAL
+  yahoo_ticker: HAL.NS
+  industry: Capital Goods
+  isin: INE066F01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HAVELLS
+  yahoo_ticker: HAVELLS.NS
+  industry: Consumer Durables
+  isin: INE176B01034
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HBLENGINE
+  yahoo_ticker: HBLENGINE.NS
+  industry: Capital Goods
+  isin: INE292B01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HCLTECH
+  yahoo_ticker: HCLTECH.NS
+  industry: Information Technology
+  isin: INE860A01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HDBFS
+  yahoo_ticker: HDBFS.NS
+  industry: Financial Services
+  isin: INE756I01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HDFCAMC
+  yahoo_ticker: HDFCAMC.NS
+  industry: Financial Services
+  isin: INE127D01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HDFCBANK
+  yahoo_ticker: HDFCBANK.NS
+  industry: Financial Services
+  isin: INE040A01034
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HDFCLIFE
+  yahoo_ticker: HDFCLIFE.NS
+  industry: Financial Services
+  isin: INE795G01014
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HEGAM
+  yahoo_ticker: HEGAM.NS
+  industry: Capital Goods
+  isin: INE545A01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HEROMOTOCO
+  yahoo_ticker: HEROMOTOCO.NS
+  industry: Automobile and Auto Components
+  isin: INE158A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HEXT
+  yahoo_ticker: HEXT.NS
+  industry: Information Technology
+  isin: INE093A01041
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HFCL
+  yahoo_ticker: HFCL.NS
+  industry: Telecommunication
+  isin: INE548A01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HINDALCO
+  yahoo_ticker: HINDALCO.NS
+  industry: Metals & Mining
+  isin: INE038A01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HINDCOPPER
+  yahoo_ticker: HINDCOPPER.NS
+  industry: Metals & Mining
+  isin: INE531E01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HINDPETRO
+  yahoo_ticker: HINDPETRO.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE094A01015
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HINDUNILVR
+  yahoo_ticker: HINDUNILVR.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE030A01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HINDZINC
+  yahoo_ticker: HINDZINC.NS
+  industry: Metals & Mining
+  isin: INE267A01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: HOMEFIRST
+  yahoo_ticker: HOMEFIRST.NS
+  industry: Financial Services
+  isin: INE481N01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HONASA
+  yahoo_ticker: HONASA.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE0J5401028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HONAUT
+  yahoo_ticker: HONAUT.NS
+  industry: Capital Goods
+  isin: INE671A01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HSCL
+  yahoo_ticker: HSCL.NS
+  industry: Chemicals
+  isin: INE019C01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HUDCO
+  yahoo_ticker: HUDCO.NS
+  industry: Financial Services
+  isin: INE031A01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: HYUNDAI
+  yahoo_ticker: HYUNDAI.NS
+  industry: Automobile and Auto Components
+  isin: INE0V6F01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ICICIAMC
+  yahoo_ticker: ICICIAMC.NS
+  industry: Financial Services
+  isin: INE346A01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ICICIBANK
+  yahoo_ticker: ICICIBANK.NS
+  industry: Financial Services
+  isin: INE090A01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ICICIGI
+  yahoo_ticker: ICICIGI.NS
+  industry: Financial Services
+  isin: INE765G01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ICICILIFE
+  yahoo_ticker: ICICILIFE.NS
+  industry: Financial Services
+  isin: INE726G01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IDBI
+  yahoo_ticker: IDBI.NS
+  industry: Financial Services
+  isin: INE008A01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IDEA
+  yahoo_ticker: IDEA.NS
+  industry: Telecommunication
+  isin: INE669E01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: IDFCFIRSTB
+  yahoo_ticker: IDFCFIRSTB.NS
+  industry: Financial Services
+  isin: INE092T01019
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: IEX
+  yahoo_ticker: IEX.NS
+  industry: Financial Services
+  isin: INE022Q01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IFCI
+  yahoo_ticker: IFCI.NS
+  industry: Financial Services
+  isin: INE039A01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IGIL
+  yahoo_ticker: IGIL.NS
+  industry: Services
+  isin: INE0Q9301021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IGL
+  yahoo_ticker: IGL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE203G01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IIFL
+  yahoo_ticker: IIFL.NS
+  industry: Financial Services
+  isin: INE530B01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IKS
+  yahoo_ticker: IKS.NS
+  industry: Information Technology
+  isin: INE115Q01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: INDHOTEL
+  yahoo_ticker: INDHOTEL.NS
+  industry: Consumer Services
+  isin: INE053A01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: INDIACEM
+  yahoo_ticker: INDIACEM.NS
+  industry: Construction Materials
+  isin: INE383A01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: INDIAMART
+  yahoo_ticker: INDIAMART.NS
+  industry: Consumer Services
+  isin: INE933S01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: INDIANB
+  yahoo_ticker: INDIANB.NS
+  industry: Financial Services
+  isin: INE562A01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: INDIGO
+  yahoo_ticker: INDIGO.NS
+  industry: Services
+  isin: INE646L01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: INDUSINDBK
+  yahoo_ticker: INDUSINDBK.NS
+  industry: Financial Services
+  isin: INE095A01012
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: INDUSTOWER
+  yahoo_ticker: INDUSTOWER.NS
+  industry: Telecommunication
+  isin: INE121J01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: INFY
+  yahoo_ticker: INFY.NS
+  industry: Information Technology
+  isin: INE009A01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: INOXINDIA
+  yahoo_ticker: INOXINDIA.NS
+  industry: Capital Goods
+  isin: INE616N01034
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: INOXWIND
+  yahoo_ticker: INOXWIND.NS
+  industry: Capital Goods
+  isin: INE066P01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: INTELLECT
+  yahoo_ticker: INTELLECT.NS
+  industry: Information Technology
+  isin: INE306R01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IOB
+  yahoo_ticker: IOB.NS
+  industry: Financial Services
+  isin: INE565A01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IOC
+  yahoo_ticker: IOC.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE242A01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: IPCALAB
+  yahoo_ticker: IPCALAB.NS
+  industry: Healthcare
+  isin: INE571A01038
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IRB
+  yahoo_ticker: IRB.NS
+  industry: Construction
+  isin: INE821I01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IRCON
+  yahoo_ticker: IRCON.NS
+  industry: Construction
+  isin: INE962Y01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: IRCTC
+  yahoo_ticker: IRCTC.NS
+  industry: Consumer Services
+  isin: INE335Y01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: IREDA
+  yahoo_ticker: IREDA.NS
+  industry: Financial Services
+  isin: INE202E01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: IRFC
+  yahoo_ticker: IRFC.NS
+  industry: Financial Services
+  isin: INE053F01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ITC
+  yahoo_ticker: ITC.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE154A01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ITCHOTELS
+  yahoo_ticker: ITCHOTELS.NS
+  industry: Consumer Services
+  isin: INE379A01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ITI
+  yahoo_ticker: ITI.NS
+  industry: Telecommunication
+  isin: INE248A01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: J&KBANK
+  yahoo_ticker: J&KBANK.NS
+  industry: Financial Services
+  isin: INE168A01041
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JAINREC
+  yahoo_ticker: JAINREC.NS
+  industry: Metals & Mining
+  isin: INE0YD401026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JBMA
+  yahoo_ticker: JBMA.NS
+  industry: Automobile and Auto Components
+  isin: INE927D01051
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JINDALSAW
+  yahoo_ticker: JINDALSAW.NS
+  industry: Capital Goods
+  isin: INE324A01032
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JINDALSTEL
+  yahoo_ticker: JINDALSTEL.NS
+  industry: Metals & Mining
+  isin: INE749A01030
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: JIOFIN
+  yahoo_ticker: JIOFIN.NS
+  industry: Financial Services
+  isin: INE758E01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: JKCEMENT
+  yahoo_ticker: JKCEMENT.NS
+  industry: Construction Materials
+  isin: INE823G01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JKTYRE
+  yahoo_ticker: JKTYRE.NS
+  industry: Automobile and Auto Components
+  isin: INE573A01042
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JMFINANCIL
+  yahoo_ticker: JMFINANCIL.NS
+  industry: Financial Services
+  isin: INE780C01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JPPOWER
+  yahoo_ticker: JPPOWER.NS
+  industry: Power
+  isin: INE351F01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JSL
+  yahoo_ticker: JSL.NS
+  industry: Metals & Mining
+  isin: INE220G01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JSWCEMENT
+  yahoo_ticker: JSWCEMENT.NS
+  industry: Construction Materials
+  isin: INE718I01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JSWENERGY
+  yahoo_ticker: JSWENERGY.NS
+  industry: Power
+  isin: INE121E01018
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: JSWINFRA
+  yahoo_ticker: JSWINFRA.NS
+  industry: Services
+  isin: INE880J01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JSWSTEEL
+  yahoo_ticker: JSWSTEEL.NS
+  industry: Metals & Mining
+  isin: INE019A01038
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: JUBLFOOD
+  yahoo_ticker: JUBLFOOD.NS
+  industry: Consumer Services
+  isin: INE797F01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: JUBLINGREA
+  yahoo_ticker: JUBLINGREA.NS
+  industry: Chemicals
+  isin: INE0BY001018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JWL
+  yahoo_ticker: JWL.NS
+  industry: Capital Goods
+  isin: INE209L01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: JYOTICNC
+  yahoo_ticker: JYOTICNC.NS
+  industry: Capital Goods
+  isin: INE980O01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KAJARIACER
+  yahoo_ticker: KAJARIACER.NS
+  industry: Consumer Durables
+  isin: INE217B01036
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KALYANKJIL
+  yahoo_ticker: KALYANKJIL.NS
+  industry: Consumer Durables
+  isin: INE303R01014
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: KARURVYSYA
+  yahoo_ticker: KARURVYSYA.NS
+  industry: Financial Services
+  isin: INE036D01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KAYNES
+  yahoo_ticker: KAYNES.NS
+  industry: Capital Goods
+  isin: INE918Z01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KEC
+  yahoo_ticker: KEC.NS
+  industry: Construction
+  isin: INE389H01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KEI
+  yahoo_ticker: KEI.NS
+  industry: Capital Goods
+  isin: INE878B01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: KFINTECH
+  yahoo_ticker: KFINTECH.NS
+  industry: Financial Services
+  isin: INE138Y01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KIMS
+  yahoo_ticker: KIMS.NS
+  industry: Healthcare
+  isin: INE967H01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KIRLOSBROS
+  yahoo_ticker: KIRLOSBROS.NS
+  industry: Capital Goods
+  isin: INE732A01036
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KIRLOSENG
+  yahoo_ticker: KIRLOSENG.NS
+  industry: Capital Goods
+  isin: INE146L01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KOTAKBANK
+  yahoo_ticker: KOTAKBANK.NS
+  industry: Financial Services
+  isin: INE237A01036
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: KPIL
+  yahoo_ticker: KPIL.NS
+  industry: Construction
+  isin: INE220B01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KPITTECH
+  yahoo_ticker: KPITTECH.NS
+  industry: Information Technology
+  isin: INE04I401011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KPRMILL
+  yahoo_ticker: KPRMILL.NS
+  industry: Textiles
+  isin: INE930H01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: KSB
+  yahoo_ticker: KSB.NS
+  industry: Capital Goods
+  isin: INE999A01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: LALPATHLAB
+  yahoo_ticker: LALPATHLAB.NS
+  industry: Healthcare
+  isin: INE600L01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: LAURUSLABS
+  yahoo_ticker: LAURUSLABS.NS
+  industry: Healthcare
+  isin: INE947Q01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LEMONTREE
+  yahoo_ticker: LEMONTREE.NS
+  industry: Consumer Services
+  isin: INE970X01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: LENSKART
+  yahoo_ticker: LENSKART.NS
+  industry: Consumer Services
+  isin: INE956O01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LGEINDIA
+  yahoo_ticker: LGEINDIA.NS
+  industry: Consumer Durables
+  isin: INE324D01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LICHSGFIN
+  yahoo_ticker: LICHSGFIN.NS
+  industry: Financial Services
+  isin: INE115A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LICI
+  yahoo_ticker: LICI.NS
+  industry: Financial Services
+  isin: INE0J1Y01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LINDEINDIA
+  yahoo_ticker: LINDEINDIA.NS
+  industry: Chemicals
+  isin: INE473A01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: LLOYDSME
+  yahoo_ticker: LLOYDSME.NS
+  industry: Metals & Mining
+  isin: INE281B01032
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: LODHA
+  yahoo_ticker: LODHA.NS
+  industry: Realty
+  isin: INE670K01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LT
+  yahoo_ticker: LT.NS
+  industry: Construction
+  isin: INE018A01030
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LTF
+  yahoo_ticker: LTF.NS
+  industry: Financial Services
+  isin: INE498L01015
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LTFOODS
+  yahoo_ticker: LTFOODS.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE818H01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: LTM
+  yahoo_ticker: LTM.NS
+  industry: Information Technology
+  isin: INE214T01019
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: LTTS
+  yahoo_ticker: LTTS.NS
+  industry: Information Technology
+  isin: INE010V01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: LUPIN
+  yahoo_ticker: LUPIN.NS
+  industry: Healthcare
+  isin: INE326A01037
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: M&M
+  yahoo_ticker: M&M.NS
+  industry: Automobile and Auto Components
+  isin: INE101A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: M&MFIN
+  yahoo_ticker: M&MFIN.NS
+  industry: Financial Services
+  isin: INE774D01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MAHABANK
+  yahoo_ticker: MAHABANK.NS
+  industry: Financial Services
+  isin: INE457A01014
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MANAPPURAM
+  yahoo_ticker: MANAPPURAM.NS
+  industry: Financial Services
+  isin: INE522D01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MANKIND
+  yahoo_ticker: MANKIND.NS
+  industry: Healthcare
+  isin: INE634S01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MARICO
+  yahoo_ticker: MARICO.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE196A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MARUTI
+  yahoo_ticker: MARUTI.NS
+  industry: Automobile and Auto Components
+  isin: INE585B01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MAXHEALTH
+  yahoo_ticker: MAXHEALTH.NS
+  industry: Healthcare
+  isin: INE027H01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MAZDOCK
+  yahoo_ticker: MAZDOCK.NS
+  industry: Capital Goods
+  isin: INE249Z01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MCX
+  yahoo_ticker: MCX.NS
+  industry: Financial Services
+  isin: INE745G01043
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MEDANTA
+  yahoo_ticker: MEDANTA.NS
+  industry: Healthcare
+  isin: INE474Q01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MEESHO
+  yahoo_ticker: MEESHO.NS
+  industry: Consumer Services
+  isin: INE0VDM01015
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MFSL
+  yahoo_ticker: MFSL.NS
+  industry: Financial Services
+  isin: INE180A01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MGL
+  yahoo_ticker: MGL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE002S01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MINDACORP
+  yahoo_ticker: MINDACORP.NS
+  industry: Automobile and Auto Components
+  isin: INE842C01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MMTC
+  yahoo_ticker: MMTC.NS
+  industry: Services
+  isin: INE123F01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MOTHERSON
+  yahoo_ticker: MOTHERSON.NS
+  industry: Automobile and Auto Components
+  isin: INE775A01035
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MOTILALOFS
+  yahoo_ticker: MOTILALOFS.NS
+  industry: Financial Services
+  isin: INE338I01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MPHASIS
+  yahoo_ticker: MPHASIS.NS
+  industry: Information Technology
+  isin: INE356A01018
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MRF
+  yahoo_ticker: MRF.NS
+  industry: Automobile and Auto Components
+  isin: INE883A01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: MRPL
+  yahoo_ticker: MRPL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE103A01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MSUMI
+  yahoo_ticker: MSUMI.NS
+  industry: Automobile and Auto Components
+  isin: INE0FS801015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MTARTECH
+  yahoo_ticker: MTARTECH.NS
+  industry: Capital Goods
+  isin: INE864I01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: MUTHOOTFIN
+  yahoo_ticker: MUTHOOTFIN.NS
+  industry: Financial Services
+  isin: INE414G01012
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NAM-INDIA
+  yahoo_ticker: NAM-INDIA.NS
+  industry: Financial Services
+  isin: INE298J01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NATCOPHARM
+  yahoo_ticker: NATCOPHARM.NS
+  industry: Healthcare
+  isin: INE987B01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NATIONALUM
+  yahoo_ticker: NATIONALUM.NS
+  industry: Metals & Mining
+  isin: INE139A01034
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NAUKRI
+  yahoo_ticker: NAUKRI.NS
+  industry: Consumer Services
+  isin: INE663F01032
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NAVA
+  yahoo_ticker: NAVA.NS
+  industry: Power
+  isin: INE725A01030
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NAVINFLUOR
+  yahoo_ticker: NAVINFLUOR.NS
+  industry: Chemicals
+  isin: INE048G01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NBCC
+  yahoo_ticker: NBCC.NS
+  industry: Construction
+  isin: INE095N01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NCC
+  yahoo_ticker: NCC.NS
+  industry: Construction
+  isin: INE868B01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NESTLEIND
+  yahoo_ticker: NESTLEIND.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE239A01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NETWEB
+  yahoo_ticker: NETWEB.NS
+  industry: Information Technology
+  isin: INE0NT901020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NEULANDLAB
+  yahoo_ticker: NEULANDLAB.NS
+  industry: Healthcare
+  isin: INE794A01010
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NH
+  yahoo_ticker: NH.NS
+  industry: Healthcare
+  isin: INE410P01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NHPC
+  yahoo_ticker: NHPC.NS
+  industry: Power
+  isin: INE848E01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NIACL
+  yahoo_ticker: NIACL.NS
+  industry: Financial Services
+  isin: INE470Y01017
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NLCINDIA
+  yahoo_ticker: NLCINDIA.NS
+  industry: Power
+  isin: INE589A01014
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NMDC
+  yahoo_ticker: NMDC.NS
+  industry: Metals & Mining
+  isin: INE584A01023
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NSLNISP
+  yahoo_ticker: NSLNISP.NS
+  industry: Metals & Mining
+  isin: INE0NNS01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NTPC
+  yahoo_ticker: NTPC.NS
+  industry: Power
+  isin: INE733E01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: NTPCGREEN
+  yahoo_ticker: NTPCGREEN.NS
+  industry: Power
+  isin: INE0ONG01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NUVAMA
+  yahoo_ticker: NUVAMA.NS
+  industry: Financial Services
+  isin: INE531F01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NUVOCO
+  yahoo_ticker: NUVOCO.NS
+  industry: Construction Materials
+  isin: INE118D01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: NYKAA
+  yahoo_ticker: NYKAA.NS
+  industry: Consumer Services
+  isin: INE388Y01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: OBEROIRLTY
+  yahoo_ticker: OBEROIRLTY.NS
+  industry: Realty
+  isin: INE093I01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: OFSS
+  yahoo_ticker: OFSS.NS
+  industry: Information Technology
+  isin: INE881D01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: OIL
+  yahoo_ticker: OIL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE274J01014
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: OLAELEC
+  yahoo_ticker: OLAELEC.NS
+  industry: Automobile and Auto Components
+  isin: INE0LXG01040
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: OLECTRA
+  yahoo_ticker: OLECTRA.NS
+  industry: Automobile and Auto Components
+  isin: INE260D01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ONESOURCE
+  yahoo_ticker: ONESOURCE.NS
+  industry: Healthcare
+  isin: INE013P01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ONGC
+  yahoo_ticker: ONGC.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE213A01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PAGEIND
+  yahoo_ticker: PAGEIND.NS
+  industry: Textiles
+  isin: INE761H01022
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PARADEEP
+  yahoo_ticker: PARADEEP.NS
+  industry: Chemicals
+  isin: INE088F01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PATANJALI
+  yahoo_ticker: PATANJALI.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE619A01035
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PAYTM
+  yahoo_ticker: PAYTM.NS
+  industry: Financial Services
+  isin: INE982J01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PCBL
+  yahoo_ticker: PCBL.NS
+  industry: Chemicals
+  isin: INE602A01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PERSISTENT
+  yahoo_ticker: PERSISTENT.NS
+  industry: Information Technology
+  isin: INE262H01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PETRONET
+  yahoo_ticker: PETRONET.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE347G01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PFC
+  yahoo_ticker: PFC.NS
+  industry: Financial Services
+  isin: INE134E01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PFOCUS
+  yahoo_ticker: PFOCUS.NS
+  industry: Media Entertainment & Publication
+  isin: INE367G01038
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PGEL
+  yahoo_ticker: PGEL.NS
+  industry: Consumer Durables
+  isin: INE457L01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PHOENIXLTD
+  yahoo_ticker: PHOENIXLTD.NS
+  industry: Realty
+  isin: INE211B01039
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PIDILITIND
+  yahoo_ticker: PIDILITIND.NS
+  industry: Chemicals
+  isin: INE318A01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PIIND
+  yahoo_ticker: PIIND.NS
+  industry: Chemicals
+  isin: INE603J01030
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PINELABS
+  yahoo_ticker: PINELABS.NS
+  industry: Financial Services
+  isin: INE15B701018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PIRAMALFIN
+  yahoo_ticker: PIRAMALFIN.NS
+  industry: Financial Services
+  isin: INE202B01038
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PNB
+  yahoo_ticker: PNB.NS
+  industry: Financial Services
+  isin: INE160A01022
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PNBHOUSING
+  yahoo_ticker: PNBHOUSING.NS
+  industry: Financial Services
+  isin: INE572E01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: POLICYBZR
+  yahoo_ticker: POLICYBZR.NS
+  industry: Financial Services
+  isin: INE417T01026
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: POLYCAB
+  yahoo_ticker: POLYCAB.NS
+  industry: Capital Goods
+  isin: INE455K01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: POLYMED
+  yahoo_ticker: POLYMED.NS
+  industry: Healthcare
+  isin: INE205C01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: POONAWALLA
+  yahoo_ticker: POONAWALLA.NS
+  industry: Financial Services
+  isin: INE511C01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: POWERGRID
+  yahoo_ticker: POWERGRID.NS
+  industry: Power
+  isin: INE752E01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: POWERINDIA
+  yahoo_ticker: POWERINDIA.NS
+  industry: Capital Goods
+  isin: INE07Y701011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PPLPHARMA
+  yahoo_ticker: PPLPHARMA.NS
+  industry: Healthcare
+  isin: INE0DK501011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PREMIERENE
+  yahoo_ticker: PREMIERENE.NS
+  industry: Capital Goods
+  isin: INE0BS701011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PRESTIGE
+  yahoo_ticker: PRESTIGE.NS
+  industry: Realty
+  isin: INE811K01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: PRIVISCL
+  yahoo_ticker: PRIVISCL.NS
+  industry: Chemicals
+  isin: INE959A01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PTCIL
+  yahoo_ticker: PTCIL.NS
+  industry: Capital Goods
+  isin: INE596F01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PVRINOX
+  yahoo_ticker: PVRINOX.NS
+  industry: Media Entertainment & Publication
+  isin: INE191H01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: PWL
+  yahoo_ticker: PWL.NS
+  industry: Consumer Services
+  isin: INE0LP301011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RADICO
+  yahoo_ticker: RADICO.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE944F01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: RAILTEL
+  yahoo_ticker: RAILTEL.NS
+  industry: Telecommunication
+  isin: INE0DD101019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RAINBOW
+  yahoo_ticker: RAINBOW.NS
+  industry: Healthcare
+  isin: INE961O01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RAMCOCEM
+  yahoo_ticker: RAMCOCEM.NS
+  industry: Construction Materials
+  isin: INE331A01037
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RBLBANK
+  yahoo_ticker: RBLBANK.NS
+  industry: Financial Services
+  isin: INE976G01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RECLTD
+  yahoo_ticker: RECLTD.NS
+  industry: Financial Services
+  isin: INE020B01018
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: REDINGTON
+  yahoo_ticker: REDINGTON.NS
+  industry: Services
+  isin: INE891D01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RELIANCE
+  yahoo_ticker: RELIANCE.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE002A01018
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: RHIM
+  yahoo_ticker: RHIM.NS
+  industry: Capital Goods
+  isin: INE743M01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RITES
+  yahoo_ticker: RITES.NS
+  industry: Construction
+  isin: INE320J01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RKFORGE
+  yahoo_ticker: RKFORGE.NS
+  industry: Automobile and Auto Components
+  isin: INE399G01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RPOWER
+  yahoo_ticker: RPOWER.NS
+  industry: Power
+  isin: INE614G01033
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RRKABEL
+  yahoo_ticker: RRKABEL.NS
+  industry: Capital Goods
+  isin: INE777K01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RUBICON
+  yahoo_ticker: RUBICON.NS
+  industry: Healthcare
+  isin: INE506V01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: RVNL
+  yahoo_ticker: RVNL.NS
+  industry: Construction
+  isin: INE415G01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SAGILITY
+  yahoo_ticker: SAGILITY.NS
+  industry: Information Technology
+  isin: INE0W2G01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SAIL
+  yahoo_ticker: SAIL.NS
+  industry: Metals & Mining
+  isin: INE114A01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SAILIFE
+  yahoo_ticker: SAILIFE.NS
+  industry: Healthcare
+  isin: INE570L01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SAMMAANCAP
+  yahoo_ticker: SAMMAANCAP.NS
+  industry: Financial Services
+  isin: INE148I01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SANSERA
+  yahoo_ticker: SANSERA.NS
+  industry: Automobile and Auto Components
+  isin: INE953O01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SARDAEN
+  yahoo_ticker: SARDAEN.NS
+  industry: Metals & Mining
+  isin: INE385C01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SBICARD
+  yahoo_ticker: SBICARD.NS
+  industry: Financial Services
+  isin: INE018E01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SBILIFE
+  yahoo_ticker: SBILIFE.NS
+  industry: Financial Services
+  isin: INE123W01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SBIN
+  yahoo_ticker: SBIN.NS
+  industry: Financial Services
+  isin: INE062A01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SCHAEFFLER
+  yahoo_ticker: SCHAEFFLER.NS
+  industry: Automobile and Auto Components
+  isin: INE513A01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SCHNEIDER
+  yahoo_ticker: SCHNEIDER.NS
+  industry: Capital Goods
+  isin: INE839M01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SCI
+  yahoo_ticker: SCI.NS
+  industry: Services
+  isin: INE109A01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SHREECEM
+  yahoo_ticker: SHREECEM.NS
+  industry: Construction Materials
+  isin: INE070A01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SHRIPISTON
+  yahoo_ticker: SHRIPISTON.NS
+  industry: Automobile and Auto Components
+  isin: INE526E01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SHRIRAMFIN
+  yahoo_ticker: SHRIRAMFIN.NS
+  industry: Financial Services
+  isin: INE721A01047
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SHYAMMETL
+  yahoo_ticker: SHYAMMETL.NS
+  industry: Capital Goods
+  isin: INE810G01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SIEMENS
+  yahoo_ticker: SIEMENS.NS
+  industry: Capital Goods
+  isin: INE003A01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SIGNATURE
+  yahoo_ticker: SIGNATURE.NS
+  industry: Realty
+  isin: INE903U01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SJVN
+  yahoo_ticker: SJVN.NS
+  industry: Power
+  isin: INE002L01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SOBHA
+  yahoo_ticker: SOBHA.NS
+  industry: Realty
+  isin: INE671H01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SOLARINDS
+  yahoo_ticker: SOLARINDS.NS
+  industry: Chemicals
+  isin: INE343H01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SONACOMS
+  yahoo_ticker: SONACOMS.NS
+  industry: Automobile and Auto Components
+  isin: INE073K01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SRF
+  yahoo_ticker: SRF.NS
+  industry: Chemicals
+  isin: INE647A01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: STARHEALTH
+  yahoo_ticker: STARHEALTH.NS
+  industry: Financial Services
+  isin: INE575P01011
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: STLTECH
+  yahoo_ticker: STLTECH.NS
+  industry: Telecommunication
+  isin: INE089C01029
+  series: BE
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SUMICHEM
+  yahoo_ticker: SUMICHEM.NS
+  industry: Chemicals
+  isin: INE258G01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SUNDARMFIN
+  yahoo_ticker: SUNDARMFIN.NS
+  industry: Financial Services
+  isin: INE660A01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SUNPHARMA
+  yahoo_ticker: SUNPHARMA.NS
+  industry: Healthcare
+  isin: INE044A01036
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SUNTV
+  yahoo_ticker: SUNTV.NS
+  industry: Media Entertainment & Publication
+  isin: INE424H01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SUPREMEIND
+  yahoo_ticker: SUPREMEIND.NS
+  industry: Capital Goods
+  isin: INE195A01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SUZLON
+  yahoo_ticker: SUZLON.NS
+  industry: Capital Goods
+  isin: INE040H01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SWANCORP
+  yahoo_ticker: SWANCORP.NS
+  industry: Chemicals
+  isin: INE665A01038
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SWIGGY
+  yahoo_ticker: SWIGGY.NS
+  industry: Consumer Services
+  isin: INE00H001014
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: SYNGENE
+  yahoo_ticker: SYNGENE.NS
+  industry: Healthcare
+  isin: INE398R01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: SYRMA
+  yahoo_ticker: SYRMA.NS
+  industry: Capital Goods
+  isin: INE0DYJ01015
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TARIL
+  yahoo_ticker: TARIL.NS
+  industry: Capital Goods
+  isin: INE763I01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TATACAP
+  yahoo_ticker: TATACAP.NS
+  industry: Financial Services
+  isin: INE976I01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TATACHEM
+  yahoo_ticker: TATACHEM.NS
+  industry: Chemicals
+  isin: INE092A01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TATACOMM
+  yahoo_ticker: TATACOMM.NS
+  industry: Telecommunication
+  isin: INE151A01013
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TATACONSUM
+  yahoo_ticker: TATACONSUM.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE192A01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TATAELXSI
+  yahoo_ticker: TATAELXSI.NS
+  industry: Information Technology
+  isin: INE670A01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TATAINVEST
+  yahoo_ticker: TATAINVEST.NS
+  industry: Financial Services
+  isin: INE672A01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TATAPOWER
+  yahoo_ticker: TATAPOWER.NS
+  industry: Power
+  isin: INE245A01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TATASTEEL
+  yahoo_ticker: TATASTEEL.NS
+  industry: Metals & Mining
+  isin: INE081A01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TATATECH
+  yahoo_ticker: TATATECH.NS
+  industry: Information Technology
+  isin: INE142M01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TBOTEK
+  yahoo_ticker: TBOTEK.NS
+  industry: Consumer Services
+  isin: INE673O01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TCS
+  yahoo_ticker: TCS.NS
+  industry: Information Technology
+  isin: INE467B01029
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TDPOWERSYS
+  yahoo_ticker: TDPOWERSYS.NS
+  industry: Capital Goods
+  isin: INE419M01035
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TECHM
+  yahoo_ticker: TECHM.NS
+  industry: Information Technology
+  isin: INE669C01036
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TECHNOE
+  yahoo_ticker: TECHNOE.NS
+  industry: Construction
+  isin: INE285K01026
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TEGA
+  yahoo_ticker: TEGA.NS
+  industry: Capital Goods
+  isin: INE011K01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TEJASNET
+  yahoo_ticker: TEJASNET.NS
+  industry: Telecommunication
+  isin: INE010J01012
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TENNIND
+  yahoo_ticker: TENNIND.NS
+  industry: Automobile and Auto Components
+  isin: INE19RI01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: THANGAMAYL
+  yahoo_ticker: THANGAMAYL.NS
+  industry: Consumer Durables
+  isin: INE085J01014
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: THERMAX
+  yahoo_ticker: THERMAX.NS
+  industry: Capital Goods
+  isin: INE152A01029
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TIINDIA
+  yahoo_ticker: TIINDIA.NS
+  industry: Automobile and Auto Components
+  isin: INE974X01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TIMKEN
+  yahoo_ticker: TIMKEN.NS
+  industry: Capital Goods
+  isin: INE325A01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TITAGARH
+  yahoo_ticker: TITAGARH.NS
+  industry: Capital Goods
+  isin: INE615H01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TITAN
+  yahoo_ticker: TITAN.NS
+  industry: Consumer Durables
+  isin: INE280A01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TMCV
+  yahoo_ticker: TMCV.NS
+  industry: Capital Goods
+  isin: INE1TAE01010
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TMPV
+  yahoo_ticker: TMPV.NS
+  industry: Automobile and Auto Components
+  isin: INE155A01022
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TORNTPHARM
+  yahoo_ticker: TORNTPHARM.NS
+  industry: Healthcare
+  isin: INE685A01028
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TORNTPOWER
+  yahoo_ticker: TORNTPOWER.NS
+  industry: Power
+  isin: INE813H01021
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TRENT
+  yahoo_ticker: TRENT.NS
+  industry: Consumer Services
+  isin: INE849A01020
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: TRIDENT
+  yahoo_ticker: TRIDENT.NS
+  industry: Textiles
+  isin: INE064C01022
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TRITURBINE
+  yahoo_ticker: TRITURBINE.NS
+  industry: Capital Goods
+  isin: INE152M01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TTML
+  yahoo_ticker: TTML.NS
+  industry: Telecommunication
+  isin: INE517B01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: TVSMOTOR
+  yahoo_ticker: TVSMOTOR.NS
+  industry: Automobile and Auto Components
+  isin: INE494B01023
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: UBL
+  yahoo_ticker: UBL.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE686F01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: UCOBANK
+  yahoo_ticker: UCOBANK.NS
+  industry: Financial Services
+  isin: INE691A01018
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ULTRACEMCO
+  yahoo_ticker: ULTRACEMCO.NS
+  industry: Construction Materials
+  isin: INE481G01011
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: UNIONBANK
+  yahoo_ticker: UNIONBANK.NS
+  industry: Financial Services
+  isin: INE692A01016
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: UNITDSPR
+  yahoo_ticker: UNITDSPR.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE854D01024
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: UNOMINDA
+  yahoo_ticker: UNOMINDA.NS
+  industry: Automobile and Auto Components
+  isin: INE405E01023
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: UPL
+  yahoo_ticker: UPL.NS
+  industry: Chemicals
+  isin: INE628A01036
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: URBANCO
+  yahoo_ticker: URBANCO.NS
+  industry: Consumer Services
+  isin: INE0CAZ01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: USHAMART
+  yahoo_ticker: USHAMART.NS
+  industry: Capital Goods
+  isin: INE228A01035
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: UTIAMC
+  yahoo_ticker: UTIAMC.NS
+  industry: Financial Services
+  isin: INE094J01016
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: VAML
+  yahoo_ticker: VAML.NS
+  industry: Metals & Mining
+  isin: INE1CDF01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: VBL
+  yahoo_ticker: VBL.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE200M01039
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: VEDL
+  yahoo_ticker: VEDL.NS
+  industry: Metals & Mining
+  isin: INE205A01025
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: VEDPOWER
+  yahoo_ticker: VEDPOWER.NS
+  industry: Power
+  isin: INE694L01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: VIJAYA
+  yahoo_ticker: VIJAYA.NS
+  industry: Healthcare
+  isin: INE043W01024
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: VISL
+  yahoo_ticker: VISL.NS
+  industry: Metals & Mining
+  isin: INE1CLE01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: VMM
+  yahoo_ticker: VMM.NS
+  industry: Consumer Services
+  isin: INE01EA01019
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: VOGL
+  yahoo_ticker: VOGL.NS
+  industry: Oil Gas & Consumable Fuels
+  isin: INE704J01044
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: VOLTAS
+  yahoo_ticker: VOLTAS.NS
+  industry: Consumer Durables
+  isin: INE226A01021
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: VTL
+  yahoo_ticker: VTL.NS
+  industry: Textiles
+  isin: INE825A01020
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: WAAREEENER
+  yahoo_ticker: WAAREEENER.NS
+  industry: Capital Goods
+  isin: INE377N01017
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: WELCORP
+  yahoo_ticker: WELCORP.NS
+  industry: Capital Goods
+  isin: INE191B01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: WELSPUNLIV
+  yahoo_ticker: WELSPUNLIV.NS
+  industry: Textiles
+  isin: INE192B01031
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: WHIRLPOOL
+  yahoo_ticker: WHIRLPOOL.NS
+  industry: Consumer Durables
+  isin: INE716A01013
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: WIPRO
+  yahoo_ticker: WIPRO.NS
+  industry: Information Technology
+  isin: INE075A01022
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: WOCKPHARMA
+  yahoo_ticker: WOCKPHARMA.NS
+  industry: Healthcare
+  isin: INE049B01025
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: YESBANK
+  yahoo_ticker: YESBANK.NS
+  industry: Financial Services
+  isin: INE528G01035
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ZEEL
+  yahoo_ticker: ZEEL.NS
+  industry: Media Entertainment & Publication
+  isin: INE256A01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ZENSARTECH
+  yahoo_ticker: ZENSARTECH.NS
+  industry: Information Technology
+  isin: INE520A01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ZENTEC
+  yahoo_ticker: ZENTEC.NS
+  industry: Capital Goods
+  isin: INE251B01027
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ZFCVINDIA
+  yahoo_ticker: ZFCVINDIA.NS
+  industry: Automobile and Auto Components
+  isin: INE342J01019
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22
+- symbol: ZYDUSLIFE
+  yahoo_ticker: ZYDUSLIFE.NS
+  industry: Healthcare
+  isin: INE010B01027
+  series: EQ
+  in_nifty200: true
+  source: existing_raw_v2
+- symbol: ZYDUSWELL
+  yahoo_ticker: ZYDUSWELL.NS
+  industry: Fast Moving Consumer Goods
+  isin: INE768C01028
+  series: EQ
+  in_nifty200: false
+  source: fetch_v22

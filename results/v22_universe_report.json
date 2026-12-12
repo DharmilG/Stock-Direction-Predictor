@@ -1,0 +1,198 @@
+{
+  "schema": "v22-universe-report-v1",
+  "generated_at": "2026-12-12T16:58:10.149199+00:00",
+  "universe": {
+    "requested": 500,
+    "existing_nifty200": 200,
+    "new_symbols": 300,
+    "non_eq_series": {
+      "BAGMANE": "RR",
+      "BIRET": "RR",
+      "EMBASSY": "RR",
+      "STLTECH": "BE"
+    }
+  },
+  "load": {
+    "existing": 200,
+    "fetched": 300,
+    "missing": [
+      "BAGMANE",
+      "BHARATCOAL",
+      "CLEANMAX",
+      "CMPDI",
+      "FRACTAL",
+      "VEDPOWER",
+      "VISL",
+      "VOGL"
+    ],
+    "loaded": 489
+  },
+  "calendar": {
+    "sessions": 1950,
+    "first": "2018-01-02",
+    "last": "2025-11-28",
+    "off_calendar_dropped": 604408,
+    "off_calendar_true": 1458,
+    "pre_2018_slice_dropped": 602950
+  },
+  "rows": {
+    "targets": 793070,
+    "features": 793070,
+    "eligible_rows": 456756
+  },
+  "per_year_eligible": {
+    "2020": {
+      "eligible_rows": 48323,
+      "eligible_symbols": 276,
+      "quarantined_h20": 21
+    },
+    "2021": {
+      "eligible_rows": 65109,
+      "eligible_symbols": 328,
+      "quarantined_h20": 43
+    },
+    "2022": {
+      "eligible_rows": 69654,
+      "eligible_symbols": 355,
+      "quarantined_h20": 26
+    },
+    "2023": {
+      "eligible_rows": 81681,
+      "eligible_symbols": 399,
+      "quarantined_h20": 33
+    },
+    "2024": {
+      "eligible_rows": 96931,
+      "eligible_symbols": 426,
+      "quarantined_h20": 0
+    },
+    "2025": {
+      "eligible_rows": 95058,
+      "eligible_symbols": 453,
+      "quarantined_h20": 0
+    }
+  },
+  "bhavcopy": {
+    "join_rows": 575460,
+    "join_frac": 0.7256106018384254,
+    "note": "share of feature rows carrying a Bhavcopy median turnover; rows without one fail the M1 gate by construction"
+  },
+  "corporate_action_outliers": {
+    "h5": {
+      "threshold_log_return": 0.8,
+      "rows": 790136,
+      "outliers": 33,
+      "frac": 4.161045052769617e-05
+    },
+    "h20": {
+      "threshold_log_return": 1.2,
+      "rows": 782875,
+      "outliers": 89,
+      "frac": 0.0001122221241504533
+    }
+  },
+  "leakage_violations": [
+    {
+      "check": "sessions on or after the holdout start in targets",
+      "violations": 0
+    },
+    {
+      "check": "sessions on or after the holdout start in features",
+      "violations": 0
+    },
+    {
+      "check": "off-calendar rows present in the built plane",
+      "violations": 0,
+      "note": "vendor rows on non-calendar dates inside the window are dropped by alignment, so none survive into the plane; rows before the 2018 slice are dropped by design and counted separately below",
+      "dropped_by_alignment": 1458
+    },
+    {
+      "check": "rows dropped before the 2018 plane slice (by design)",
+      "violations": 0,
+      "dropped": 602950
+    },
+    {
+      "check": "eligibility reads day t turnover (same-day leakage)",
+      "violations": 0,
+      "note": "window is strictly prior sessions by construction"
+    },
+    {
+      "check": "forward returns forward-filled in the tail",
+      "violations": 0,
+      "note": "M2 leaves the last 1+h sessions per symbol NaN"
+    }
+  ],
+  "leakage_total": 0,
+  "fetch": {
+    "ok": 292,
+    "failed": [
+      [
+        "BAGMANE",
+        "no rows returned"
+      ],
+      [
+        "BHARATCOAL",
+        "no rows returned"
+      ],
+      [
+        "CLEANMAX",
+        "no rows returned"
+      ],
+      [
+        "CMPDI",
+        "no rows returned"
+      ],
+      [
+        "FRACTAL",
+        "no rows returned"
+      ],
+      [
+        "VEDPOWER",
+        "no rows returned"
+      ],
+      [
+        "VISL",
+        "no rows returned"
+      ],
+      [
+        "VOGL",
+        "no rows returned"
+      ]
+    ],
+    "skipped_cached": 0
+  },
+  "justification_truncation": {
+    "tolerance": 1e-12,
+    "worst_abs_diff": 0.0,
+    "passes": true,
+    "cuts": [
+      {
+        "cutoff": "2018-01-02",
+        "rows": 346,
+        "max_abs_diff": NaN
+      },
+      {
+        "cutoff": "2020-01-02",
+        "rows": 175507,
+        "max_abs_diff": NaN
+      },
+      {
+        "cutoff": "2021-12-20",
+        "rows": 362921,
+        "max_abs_diff": NaN
+      },
+      {
+        "cutoff": "2023-12-07",
+        "rows": 568920,
+        "max_abs_diff": NaN
+      }
+    ],
+    "note": "every feature is recomputed on a strictly truncated frame; rows at or before the cutoff must be bit-identical, so any nonzero difference is a leak"
+  },
+  "outputs": {
+    "features_path": "data\\v22\\features_v22.parquet",
+    "targets_path": "data\\v22\\targets_v22.parquet",
+    "feature_rows": 793070,
+    "target_rows": 793070
+  }
+}
