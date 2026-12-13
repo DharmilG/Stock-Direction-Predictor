@@ -1,0 +1,62 @@
+{
+  "schema": "v23-fo-coverage-v1",
+  "generated_at": "2026-12-13T06:04:49.218074+00:00",
+  "range": {
+    "first": "2020-01-01",
+    "last": "2025-11-28",
+    "trading_days": 1464
+  },
+  "rows": 186194,
+  "symbols": 176,
+  "failed_days": [
+    "2021-03-30"
+  ],
+  "failed_count": 1,
+  "future_timestamp_violations": 0,
+  "coverage": {
+    "2020": {
+      "eligible_symbol_days": 32371,
+      "with_fo": 25313,
+      "coverage_frac": 0.7819653393469463,
+      "eligible_symbols": 155
+    },
+    "2021": {
+      "eligible_symbol_days": 37820,
+      "with_fo": 27863,
+      "coverage_frac": 0.7367265996827076,
+      "eligible_symbols": 163
+    },
+    "2022": {
+      "eligible_symbol_days": 39547,
+      "with_fo": 31334,
+      "coverage_frac": 0.7923230586390877,
+      "eligible_symbols": 172
+    },
+    "2023": {
+      "eligible_symbol_days": 41969,
+      "with_fo": 31360,
+      "coverage_frac": 0.7472181848507231,
+      "eligible_symbols": 176
+    },
+    "2024": {
+      "eligible_symbol_days": 43841,
+      "with_fo": 32428,
+      "coverage_frac": 0.7396729089208731,
+      "eligible_symbols": 182
+    },
+    "2025": {
+      "eligible_symbol_days": 41825,
+      "with_fo": 37772,
+      "coverage_frac": 0.9030962343096234,
+      "eligible_symbols": 189
+    },
+    "_total": {
+      "eligible_symbol_days": 237373,
+      "with_fo": 186070,
+      "coverage_frac": 0.7838717967081344
+    }
+  },
+  "outputs": {
+    "fo_path": "data\\v23\\fo_bhavcopy_nifty200.parquet"
+  }
+}

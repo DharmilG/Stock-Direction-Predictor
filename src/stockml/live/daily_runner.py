@@ -87,7 +87,7 @@ def load_or_train(sessions: pd.DatetimeIndex, force: bool = False) -> dict[str, 
 
 
 def run(force_stage: bool = False, as_of: str | None = None,
-        skip_ledger: bool = False) -> dict[str, Any]:
+        skip_ledger: bool = False, challenger_b: bool = False) -> dict[str, Any]:
     staged = F.stage_live_data(fetch=force_stage)
     sessions = calendar()
     decision = pd.Timestamp(as_of) if as_of else pd.Timestamp(staged["latest_session"])
@@ -205,6 +205,17 @@ def run(force_stage: bool = False, as_of: str | None = None,
                    "book_vol": (live.get("portfolio_tilt") or {}).get("annualised_vol_pct")},
         "touch_log_untouched": True,
     }
+    # Optional Variant B shadow challenger (v2.3 Part 1). Off by default: the
+    # M7.1 run above is unchanged byte-for-byte unless the flag is passed, and
+    # the challenger writes only its own files. A challenger failure is recorded
+    # rather than allowed to fail the primary Variant A run.
+    if challenger_b:
+        try:
+            from . import challenger_v22b as CH
+
+            out["challenger_b"] = CH.run_challenger(pd.Timestamp(decision), sessions)
+        except Exception as exc:                       # noqa: BLE001
+            out["challenger_b"] = {"error": str(exc)[:300]}
     atomic_write_json(ROOT / "results" / "live_last_run.json", out)
     return out
 
@@ -226,9 +237,12 @@ def main() -> None:
                     help="attempt a live incremental fetch before running")
     ap.add_argument("--skip-ledger", action="store_true",
                     help="score and health only; do not touch the ledger")
+    ap.add_argument("--challenger-b", action="store_true",
+                    help="also run the Variant B shadow challenger into its own "
+                         "separate files (never touches the Variant A ledger)")
     args = ap.parse_args()
     out = run(force_stage=args.force_stage, as_of=args.as_of,
-              skip_ledger=args.skip_ledger)
+              skip_ledger=args.skip_ledger, challenger_b=args.challenger_b)
     print(json.dumps({
         "decision_date": out["decision_date"],
         "next_5_sessions_window": out["next_5_sessions_window"],
@@ -245,6 +259,7 @@ def main() -> None:
         "ledger": out.get("ledger"),
         "reconciliation": out.get("reconciliation"),
         "shadow_metrics_status": out.get("shadow_metrics_status"),
+        "challenger_b": out.get("challenger_b"),
     }, indent=2, default=str))
 
 

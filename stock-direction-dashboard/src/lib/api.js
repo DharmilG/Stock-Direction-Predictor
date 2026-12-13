@@ -175,6 +175,7 @@ export const api = {
   liveV2Latest: ({ limit = 200 } = {}, options) =>
     getJson('/dashboard/v2/live/latest', { ...options, params: { limit } }),
   liveV2Summary5d: (options) => getJson('/dashboard/v2/live/summary-5d', options),
+  liveV2Challenger: (options) => getJson('/dashboard/v2/live/challenger', options),
   liveV2Portfolio: (options) => getJson('/dashboard/v2/live/portfolio', options),
   liveV2Shadow: (options) => getJson('/dashboard/v2/live/shadow-performance', options),
   liveV2Health: (options) => getJson('/dashboard/v2/live/health', options),

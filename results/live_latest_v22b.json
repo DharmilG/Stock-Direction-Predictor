@@ -1,0 +1,2068 @@
+{
+  "schema": "v22b-challenger-v1",
+  "generated_at": "2026-12-13T05:26:22.402837+00:00",
+  "variant": "B_n200_roll2.0_ortho_ema5",
+  "decision_date": "2026-12-04",
+  "eligible": 197,
+  "signal_counts": {
+    "FLAT": 157,
+    "UP": 20,
+    "DOWN": 20
+  },
+  "portfolio": {
+    "weights": {
+      "GODFRYPHLP": 0.07240387469865278,
+      "NLCINDIA": 0.09030756376898069,
+      "M&MFIN": 0.04662646421118241,
+      "CONCOR": 0.10000000099096995,
+      "IREDA": 0.027811501399564707,
+      "IRCTC": 0.10000000099096995,
+      "BAJAJHLDNG": 0.03401202091289216,
+      "GODREJPROP": 0.07886820848351254,
+      "IRFC": 0.041258069791337684,
+      "TATACAP": 0.05657314945034829,
+      "SBICARD": 0.04371879423467472,
+      "BLUESTARCO": 0.0771178347584726,
+      "VOLTAS": 0.06521754594617463,
+      "EXIDEIND": 0.0660849693712969,
+      "ATGL": 0.10000000099096995
+    },
+    "sector_totals": {
+      "Fast Moving Consumer Goods": 0.07240387469865278,
+      "Power": 0.09030756376898069,
+      "Financial Services": 0.25,
+      "Services": 0.10000000099096995,
+      "Consumer Services": 0.10000000099096995,
+      "Realty": 0.07886820848351254,
+      "Consumer Durables": 0.14233538070464724,
+      "Automobile and Auto Components": 0.0660849693712969,
+      "Oil Gas & Consumable Fuels": 0.10000000099096995
+    },
+    "members": [
+      "GODFRYPHLP",
+      "NLCINDIA",
+      "M&MFIN",
+      "CONCOR",
+      "IREDA",
+      "IRCTC",
+      "BAJAJHLDNG",
+      "GODREJPROP",
+      "IRFC",
+      "TATACAP",
+      "SBICARD",
+      "BLUESTARCO",
+      "VOLTAS",
+      "EXIDEIND",
+      "ATGL"
+    ],
+    "caps": {
+      "max_stock_weight": 0.1,
+      "max_sector_weight": 0.25,
+      "max_stock_weight_realised": 0.10000000099096995,
+      "max_sector_weight_realised": 0.25,
+      "converged": true
+    },
+    "uncapped_inverse_vol_weights": {
+      "GODFRYPHLP": 0.07635694572217107,
+      "NLCINDIA": 0.07635694572217107,
+      "M&MFIN": 0.05833669855308942,
+      "CONCOR": 0.07635694572217107,
+      "IREDA": 0.03479635869678756,
+      "IRCTC": 0.07635694572217107,
+      "BAJAJHLDNG": 0.04255413840067472,
+      "GODREJPROP": 0.07635694572217107,
+      "IRFC": 0.051620032121636926,
+      "TATACAP": 0.07078149333254259,
+      "SBICARD": 0.05469876739572929,
+      "BLUESTARCO": 0.07635694572217107,
+      "VOLTAS": 0.07635694572217107,
+      "EXIDEIND": 0.07635694572217107,
+      "ATGL": 0.07635694572217107
+    },
+    "uncapped_sector_totals": {
+      "Fast Moving Consumer Goods": 0.07635694572217107,
+      "Power": 0.07635694572217107,
+      "Financial Services": 0.31278748850046056,
+      "Services": 0.07635694572217107,
+      "Consumer Services": 0.07635694572217107,
+      "Realty": 0.07635694572217107,
+      "Consumer Durables": 0.15271389144434214,
+      "Automobile and Auto Components": 0.07635694572217107,
+      "Oil Gas & Consumable Fuels": 0.07635694572217107
+    },
+    "uncapped_max_sector_weight": 0.31278748850046056
+  },
+  "predictions": [
+    {
+      "date": 1796342400000,
+      "symbol": "GODFRYPHLP",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": 2.4513163934,
+      "rank_b": 1,
+      "percentile_b": 1.0,
+      "signal_b": "UP",
+      "target_weight_b": 0.0724038747
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NLCINDIA",
+      "sector": "Power",
+      "score_b": 2.3034888136,
+      "rank_b": 2,
+      "percentile_b": 0.9948979592,
+      "signal_b": "UP",
+      "target_weight_b": 0.0903075638
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "M&MFIN",
+      "sector": "Financial Services",
+      "score_b": 2.1966956996,
+      "rank_b": 3,
+      "percentile_b": 0.9897959184,
+      "signal_b": "UP",
+      "target_weight_b": 0.0466264642
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "CONCOR",
+      "sector": "Services",
+      "score_b": 2.1431327251,
+      "rank_b": 4,
+      "percentile_b": 0.9846938776,
+      "signal_b": "UP",
+      "target_weight_b": 0.100000001
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "IREDA",
+      "sector": "Financial Services",
+      "score_b": 1.9644486606,
+      "rank_b": 5,
+      "percentile_b": 0.9795918367,
+      "signal_b": "UP",
+      "target_weight_b": 0.0278115014
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "IRCTC",
+      "sector": "Consumer Services",
+      "score_b": 1.7918003233,
+      "rank_b": 6,
+      "percentile_b": 0.9744897959,
+      "signal_b": "UP",
+      "target_weight_b": 0.100000001
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BAJAJHLDNG",
+      "sector": "Financial Services",
+      "score_b": 1.6649273886,
+      "rank_b": 7,
+      "percentile_b": 0.9693877551,
+      "signal_b": "UP",
+      "target_weight_b": 0.0340120209
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GODREJPROP",
+      "sector": "Realty",
+      "score_b": 1.4869784399,
+      "rank_b": 8,
+      "percentile_b": 0.9642857143,
+      "signal_b": "UP",
+      "target_weight_b": 0.0788682085
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "IRFC",
+      "sector": "Financial Services",
+      "score_b": 1.481201792,
+      "rank_b": 9,
+      "percentile_b": 0.9591836735,
+      "signal_b": "UP",
+      "target_weight_b": 0.0412580698
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TATACAP",
+      "sector": "Financial Services",
+      "score_b": 1.4219987377,
+      "rank_b": 10,
+      "percentile_b": 0.9540816327,
+      "signal_b": "UP",
+      "target_weight_b": 0.0565731495
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SBICARD",
+      "sector": "Financial Services",
+      "score_b": 1.4118184436,
+      "rank_b": 11,
+      "percentile_b": 0.9489795918,
+      "signal_b": "UP",
+      "target_weight_b": 0.0437187942
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BLUESTARCO",
+      "sector": "Consumer Durables",
+      "score_b": 1.3264423038,
+      "rank_b": 12,
+      "percentile_b": 0.943877551,
+      "signal_b": "UP",
+      "target_weight_b": 0.0771178348
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "VOLTAS",
+      "sector": "Consumer Durables",
+      "score_b": 1.32554276,
+      "rank_b": 13,
+      "percentile_b": 0.9387755102,
+      "signal_b": "UP",
+      "target_weight_b": 0.0652175459
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "EXIDEIND",
+      "sector": "Automobile and Auto Components",
+      "score_b": 1.2939327004,
+      "rank_b": 14,
+      "percentile_b": 0.9336734694,
+      "signal_b": "UP",
+      "target_weight_b": 0.0660849694
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ATGL",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": 1.2260570798,
+      "rank_b": 15,
+      "percentile_b": 0.9285714286,
+      "signal_b": "UP",
+      "target_weight_b": 0.100000001
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HAVELLS",
+      "sector": "Consumer Durables",
+      "score_b": 1.2207828492,
+      "rank_b": 16,
+      "percentile_b": 0.9234693878,
+      "signal_b": "UP",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "RVNL",
+      "sector": "Construction",
+      "score_b": 1.1707437907,
+      "rank_b": 17,
+      "percentile_b": 0.9183673469,
+      "signal_b": "UP",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PRESTIGE",
+      "sector": "Realty",
+      "score_b": 1.1303833807,
+      "rank_b": 18,
+      "percentile_b": 0.9132653061,
+      "signal_b": "UP",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PHOENIXLTD",
+      "sector": "Realty",
+      "score_b": 1.0433175645,
+      "rank_b": 19,
+      "percentile_b": 0.9081632653,
+      "signal_b": "UP",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MOTILALOFS",
+      "sector": "Financial Services",
+      "score_b": 0.9811959151,
+      "rank_b": 20,
+      "percentile_b": 0.9030612245,
+      "signal_b": "UP",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "INDUSINDBK",
+      "sector": "Financial Services",
+      "score_b": 0.9406134279,
+      "rank_b": 21,
+      "percentile_b": 0.8979591837,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MUTHOOTFIN",
+      "sector": "Financial Services",
+      "score_b": 0.936318039,
+      "rank_b": 22,
+      "percentile_b": 0.8928571429,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BANKINDIA",
+      "sector": "Financial Services",
+      "score_b": 0.9304551177,
+      "rank_b": 23,
+      "percentile_b": 0.887755102,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "OBEROIRLTY",
+      "sector": "Realty",
+      "score_b": 0.9217826808,
+      "rank_b": 24,
+      "percentile_b": 0.8826530612,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "JUBLFOOD",
+      "sector": "Consumer Services",
+      "score_b": 0.9008896156,
+      "rank_b": 25,
+      "percentile_b": 0.8775510204,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LGEINDIA",
+      "sector": "Consumer Durables",
+      "score_b": 0.884959636,
+      "rank_b": 26,
+      "percentile_b": 0.8724489796,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LODHA",
+      "sector": "Realty",
+      "score_b": 0.879390847,
+      "rank_b": 27,
+      "percentile_b": 0.8673469388,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GLENMARK",
+      "sector": "Healthcare",
+      "score_b": 0.8640355811,
+      "rank_b": 28,
+      "percentile_b": 0.862244898,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "DABUR",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": 0.8414225792,
+      "rank_b": 29,
+      "percentile_b": 0.8571428571,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PREMIERENE",
+      "sector": "Capital Goods",
+      "score_b": 0.8316624706,
+      "rank_b": 30,
+      "percentile_b": 0.8520408163,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "VMM",
+      "sector": "Consumer Services",
+      "score_b": 0.7731986837,
+      "rank_b": 31,
+      "percentile_b": 0.8469387755,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "360ONE",
+      "sector": "Financial Services",
+      "score_b": 0.761403696,
+      "rank_b": 32,
+      "percentile_b": 0.8418367347,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MRF",
+      "sector": "Automobile and Auto Components",
+      "score_b": 0.742166269,
+      "rank_b": 33,
+      "percentile_b": 0.8367346939,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MFSL",
+      "sector": "Financial Services",
+      "score_b": 0.680943933,
+      "rank_b": 34,
+      "percentile_b": 0.8316326531,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MAZDOCK",
+      "sector": "Capital Goods",
+      "score_b": 0.6533761171,
+      "rank_b": 35,
+      "percentile_b": 0.8265306122,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PIDILITIND",
+      "sector": "Chemicals",
+      "score_b": 0.637499622,
+      "rank_b": 36,
+      "percentile_b": 0.8214285714,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "KALYANKJIL",
+      "sector": "Consumer Durables",
+      "score_b": 0.6248368408,
+      "rank_b": 37,
+      "percentile_b": 0.8163265306,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "INDIANB",
+      "sector": "Financial Services",
+      "score_b": 0.6228028317,
+      "rank_b": 38,
+      "percentile_b": 0.8112244898,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TATACOMM",
+      "sector": "Telecommunication",
+      "score_b": 0.6210157898,
+      "rank_b": 39,
+      "percentile_b": 0.806122449,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MAHABANK",
+      "sector": "Financial Services",
+      "score_b": 0.6197235952,
+      "rank_b": 40,
+      "percentile_b": 0.8010204082,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BOSCHLTD",
+      "sector": "Automobile and Auto Components",
+      "score_b": 0.5849729843,
+      "rank_b": 41,
+      "percentile_b": 0.7959183673,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TIINDIA",
+      "sector": "Automobile and Auto Components",
+      "score_b": 0.5631824799,
+      "rank_b": 42,
+      "percentile_b": 0.7908163265,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HDFCAMC",
+      "sector": "Financial Services",
+      "score_b": 0.544600169,
+      "rank_b": 43,
+      "percentile_b": 0.7857142857,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SUPREMEIND",
+      "sector": "Capital Goods",
+      "score_b": 0.5362060257,
+      "rank_b": 44,
+      "percentile_b": 0.7806122449,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "UNIONBANK",
+      "sector": "Financial Services",
+      "score_b": 0.5291719316,
+      "rank_b": 45,
+      "percentile_b": 0.7755102041,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "CHOLAFIN",
+      "sector": "Financial Services",
+      "score_b": 0.5145785112,
+      "rank_b": 46,
+      "percentile_b": 0.7704081633,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MCX",
+      "sector": "Financial Services",
+      "score_b": 0.5116940353,
+      "rank_b": 47,
+      "percentile_b": 0.7653061224,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BDL",
+      "sector": "Capital Goods",
+      "score_b": 0.5047546384,
+      "rank_b": 48,
+      "percentile_b": 0.7602040816,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ASHOKLEY",
+      "sector": "Capital Goods",
+      "score_b": 0.494054894,
+      "rank_b": 49,
+      "percentile_b": 0.7551020408,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BRITANNIA",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": 0.4881427826,
+      "rank_b": 50,
+      "percentile_b": 0.75,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "YESBANK",
+      "sector": "Financial Services",
+      "score_b": 0.4712825213,
+      "rank_b": 51,
+      "percentile_b": 0.7448979592,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LTF",
+      "sector": "Financial Services",
+      "score_b": 0.4547252316,
+      "rank_b": 52,
+      "percentile_b": 0.7397959184,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ENRIN",
+      "sector": "Capital Goods",
+      "score_b": 0.4529605786,
+      "rank_b": 53,
+      "percentile_b": 0.7346938776,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TATACONSUM",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": 0.4473513233,
+      "rank_b": 54,
+      "percentile_b": 0.7295918367,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MAXHEALTH",
+      "sector": "Healthcare",
+      "score_b": 0.4465074018,
+      "rank_b": 55,
+      "percentile_b": 0.7244897959,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PNB",
+      "sector": "Financial Services",
+      "score_b": 0.4192859449,
+      "rank_b": 56,
+      "percentile_b": 0.7193877551,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "COLPAL",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": 0.3855067954,
+      "rank_b": 57,
+      "percentile_b": 0.7142857143,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HYUNDAI",
+      "sector": "Automobile and Auto Components",
+      "score_b": 0.3854754077,
+      "rank_b": 58,
+      "percentile_b": 0.7091836735,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HINDCOPPER",
+      "sector": "Metals & Mining",
+      "score_b": 0.345194331,
+      "rank_b": 59,
+      "percentile_b": 0.7040816327,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ABCAPITAL",
+      "sector": "Financial Services",
+      "score_b": 0.3322891499,
+      "rank_b": 60,
+      "percentile_b": 0.6989795918,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BAJAJFINSV",
+      "sector": "Financial Services",
+      "score_b": 0.3256805781,
+      "rank_b": 61,
+      "percentile_b": 0.693877551,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TITAN",
+      "sector": "Consumer Durables",
+      "score_b": 0.3213993622,
+      "rank_b": 62,
+      "percentile_b": 0.6887755102,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "COCHINSHIP",
+      "sector": "Capital Goods",
+      "score_b": 0.3071547581,
+      "rank_b": 63,
+      "percentile_b": 0.6836734694,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "VEDL",
+      "sector": "Metals & Mining",
+      "score_b": 0.2924777059,
+      "rank_b": 64,
+      "percentile_b": 0.6785714286,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HDFCLIFE",
+      "sector": "Financial Services",
+      "score_b": 0.2603777449,
+      "rank_b": 65,
+      "percentile_b": 0.6734693878,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LICI",
+      "sector": "Financial Services",
+      "score_b": 0.2522534784,
+      "rank_b": 66,
+      "percentile_b": 0.6683673469,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TMCV",
+      "sector": "Capital Goods",
+      "score_b": 0.2459288037,
+      "rank_b": 67,
+      "percentile_b": 0.6632653061,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "KEI",
+      "sector": "Capital Goods",
+      "score_b": 0.2120165591,
+      "rank_b": 68,
+      "percentile_b": 0.6581632653,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ASTRAL",
+      "sector": "Capital Goods",
+      "score_b": 0.2107498948,
+      "rank_b": 69,
+      "percentile_b": 0.6530612245,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NMDC",
+      "sector": "Metals & Mining",
+      "score_b": 0.2065493799,
+      "rank_b": 70,
+      "percentile_b": 0.6479591837,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "WAAREEENER",
+      "sector": "Capital Goods",
+      "score_b": 0.2047080645,
+      "rank_b": 71,
+      "percentile_b": 0.6428571429,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "JSWENERGY",
+      "sector": "Power",
+      "score_b": 0.1939901816,
+      "rank_b": 72,
+      "percentile_b": 0.637755102,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LAURUSLABS",
+      "sector": "Healthcare",
+      "score_b": 0.1907366967,
+      "rank_b": 73,
+      "percentile_b": 0.6326530612,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "INDIGO",
+      "sector": "Services",
+      "score_b": 0.1678699619,
+      "rank_b": 74,
+      "percentile_b": 0.6275510204,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GODREJCP",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": 0.1571267657,
+      "rank_b": 75,
+      "percentile_b": 0.6224489796,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LICHSGFIN",
+      "sector": "Financial Services",
+      "score_b": 0.137753882,
+      "rank_b": 76,
+      "percentile_b": 0.6173469388,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "UNITDSPR",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": 0.125117158,
+      "rank_b": 77,
+      "percentile_b": 0.612244898,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "UPL",
+      "sector": "Chemicals",
+      "score_b": 0.1215914604,
+      "rank_b": 78,
+      "percentile_b": 0.6071428571,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HINDALCO",
+      "sector": "Metals & Mining",
+      "score_b": 0.1193818502,
+      "rank_b": 79,
+      "percentile_b": 0.6020408163,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MARUTI",
+      "sector": "Automobile and Auto Components",
+      "score_b": 0.1186270857,
+      "rank_b": 80,
+      "percentile_b": 0.5969387755,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BIOCON",
+      "sector": "Healthcare",
+      "score_b": 0.1049977305,
+      "rank_b": 81,
+      "percentile_b": 0.5918367347,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ADANIGREEN",
+      "sector": "Power",
+      "score_b": 0.1012808774,
+      "rank_b": 82,
+      "percentile_b": 0.5867346939,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "CANBK",
+      "sector": "Financial Services",
+      "score_b": 0.0872763599,
+      "rank_b": 83,
+      "percentile_b": 0.5816326531,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "POWERINDIA",
+      "sector": "Capital Goods",
+      "score_b": 0.0718512178,
+      "rank_b": 84,
+      "percentile_b": 0.5765306122,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TATAPOWER",
+      "sector": "Power",
+      "score_b": 0.0717276326,
+      "rank_b": 85,
+      "percentile_b": 0.5714285714,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "AUROPHARMA",
+      "sector": "Healthcare",
+      "score_b": 0.068461724,
+      "rank_b": 86,
+      "percentile_b": 0.5663265306,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "APOLLOHOSP",
+      "sector": "Healthcare",
+      "score_b": 0.0554272598,
+      "rank_b": 87,
+      "percentile_b": 0.5612244898,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TORNTPHARM",
+      "sector": "Healthcare",
+      "score_b": 0.0547756268,
+      "rank_b": 88,
+      "percentile_b": 0.556122449,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ASIANPAINT",
+      "sector": "Consumer Durables",
+      "score_b": 0.0446156449,
+      "rank_b": 89,
+      "percentile_b": 0.5510204082,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "DLF",
+      "sector": "Realty",
+      "score_b": 0.0358089314,
+      "rank_b": 90,
+      "percentile_b": 0.5459183673,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LENSKART",
+      "sector": "Consumer Services",
+      "score_b": 0.0281281304,
+      "rank_b": 91,
+      "percentile_b": 0.5408163265,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "IOC",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": 0.0144572347,
+      "rank_b": 92,
+      "percentile_b": 0.5357142857,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SBIN",
+      "sector": "Financial Services",
+      "score_b": 0.0103456344,
+      "rank_b": 93,
+      "percentile_b": 0.5306122449,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NYKAA",
+      "sector": "Consumer Services",
+      "score_b": 0.0069983741,
+      "rank_b": 94,
+      "percentile_b": 0.5255102041,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "JINDALSTEL",
+      "sector": "Metals & Mining",
+      "score_b": 0.0015971057,
+      "rank_b": 95,
+      "percentile_b": 0.5204081633,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LUPIN",
+      "sector": "Healthcare",
+      "score_b": -0.0057571885,
+      "rank_b": 96,
+      "percentile_b": 0.5153061224,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BANKBARODA",
+      "sector": "Financial Services",
+      "score_b": -0.0073328927,
+      "rank_b": 97,
+      "percentile_b": 0.5102040816,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BHARATFORG",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.0338957374,
+      "rank_b": 98,
+      "percentile_b": 0.5051020408,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "IDFCFIRSTB",
+      "sector": "Financial Services",
+      "score_b": -0.0388353561,
+      "rank_b": 99,
+      "percentile_b": 0.5,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ADANIPOWER",
+      "sector": "Power",
+      "score_b": -0.0410866104,
+      "rank_b": 100,
+      "percentile_b": 0.4948979592,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SRF",
+      "sector": "Chemicals",
+      "score_b": -0.0433369973,
+      "rank_b": 101,
+      "percentile_b": 0.4897959184,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MPHASIS",
+      "sector": "Information Technology",
+      "score_b": -0.0552391274,
+      "rank_b": 102,
+      "percentile_b": 0.4846938776,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BSE",
+      "sector": "Financial Services",
+      "score_b": -0.0640051843,
+      "rank_b": 103,
+      "percentile_b": 0.4795918367,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BAJFINANCE",
+      "sector": "Financial Services",
+      "score_b": -0.0811389255,
+      "rank_b": 104,
+      "percentile_b": 0.4744897959,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "AUBANK",
+      "sector": "Financial Services",
+      "score_b": -0.0963957714,
+      "rank_b": 105,
+      "percentile_b": 0.4693877551,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "AMBUJACEM",
+      "sector": "Construction Materials",
+      "score_b": -0.0994563176,
+      "rank_b": 106,
+      "percentile_b": 0.4642857143,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SHRIRAMFIN",
+      "sector": "Financial Services",
+      "score_b": -0.102035751,
+      "rank_b": 107,
+      "percentile_b": 0.4591836735,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SIEMENS",
+      "sector": "Capital Goods",
+      "score_b": -0.1044152024,
+      "rank_b": 108,
+      "percentile_b": 0.4540816327,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "DIVISLAB",
+      "sector": "Healthcare",
+      "score_b": -0.1102118525,
+      "rank_b": 109,
+      "percentile_b": 0.4489795918,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BAJAJ-AUTO",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.1135284559,
+      "rank_b": 110,
+      "percentile_b": 0.443877551,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "EICHERMOT",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.1461206273,
+      "rank_b": 111,
+      "percentile_b": 0.4387755102,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NAUKRI",
+      "sector": "Consumer Services",
+      "score_b": -0.1539138225,
+      "rank_b": 112,
+      "percentile_b": 0.4336734694,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NATIONALUM",
+      "sector": "Metals & Mining",
+      "score_b": -0.1678428446,
+      "rank_b": 113,
+      "percentile_b": 0.4285714286,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SAIL",
+      "sector": "Metals & Mining",
+      "score_b": -0.1720139564,
+      "rank_b": 114,
+      "percentile_b": 0.4234693878,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SUZLON",
+      "sector": "Capital Goods",
+      "score_b": -0.1762464828,
+      "rank_b": 115,
+      "percentile_b": 0.4183673469,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SUNPHARMA",
+      "sector": "Healthcare",
+      "score_b": -0.1897039575,
+      "rank_b": 116,
+      "percentile_b": 0.4132653061,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "OIL",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": -0.2074883648,
+      "rank_b": 117,
+      "percentile_b": 0.4081632653,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BPCL",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": -0.2293441689,
+      "rank_b": 118,
+      "percentile_b": 0.4030612245,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MARICO",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": -0.229480713,
+      "rank_b": 119,
+      "percentile_b": 0.3979591837,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "FORTIS",
+      "sector": "Healthcare",
+      "score_b": -0.234814369,
+      "rank_b": 120,
+      "percentile_b": 0.3928571429,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PATANJALI",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": -0.2540021465,
+      "rank_b": 121,
+      "percentile_b": 0.387755102,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "FEDERALBNK",
+      "sector": "Financial Services",
+      "score_b": -0.2543247539,
+      "rank_b": 122,
+      "percentile_b": 0.3826530612,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TMPV",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.2594678175,
+      "rank_b": 123,
+      "percentile_b": 0.3775510204,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "JSWSTEEL",
+      "sector": "Metals & Mining",
+      "score_b": -0.2754712435,
+      "rank_b": 124,
+      "percentile_b": 0.3724489796,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "CIPLA",
+      "sector": "Healthcare",
+      "score_b": -0.3271064838,
+      "rank_b": 125,
+      "percentile_b": 0.3673469388,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GMRAIRPORT",
+      "sector": "Services",
+      "score_b": -0.3415901493,
+      "rank_b": 126,
+      "percentile_b": 0.362244898,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ABB",
+      "sector": "Capital Goods",
+      "score_b": -0.3486816946,
+      "rank_b": 127,
+      "percentile_b": 0.3571428571,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "DIXON",
+      "sector": "Consumer Durables",
+      "score_b": -0.3530088403,
+      "rank_b": 128,
+      "percentile_b": 0.3520408163,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "JIOFIN",
+      "sector": "Financial Services",
+      "score_b": -0.3643242179,
+      "rank_b": 129,
+      "percentile_b": 0.3469387755,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ZYDUSLIFE",
+      "sector": "Healthcare",
+      "score_b": -0.3645781696,
+      "rank_b": 130,
+      "percentile_b": 0.3418367347,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HINDZINC",
+      "sector": "Metals & Mining",
+      "score_b": -0.367805301,
+      "rank_b": 131,
+      "percentile_b": 0.3367346939,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SWIGGY",
+      "sector": "Consumer Services",
+      "score_b": -0.3709728646,
+      "rank_b": 132,
+      "percentile_b": 0.3316326531,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SBILIFE",
+      "sector": "Financial Services",
+      "score_b": -0.4002464446,
+      "rank_b": 133,
+      "percentile_b": 0.3265306122,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GROWW",
+      "sector": "Financial Services",
+      "score_b": -0.4101068553,
+      "rank_b": 134,
+      "percentile_b": 0.3214285714,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "IDEA",
+      "sector": "Telecommunication",
+      "score_b": -0.4151911244,
+      "rank_b": 135,
+      "percentile_b": 0.3163265306,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "AXISBANK",
+      "sector": "Financial Services",
+      "score_b": -0.4443811347,
+      "rank_b": 136,
+      "percentile_b": 0.3112244898,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PFC",
+      "sector": "Financial Services",
+      "score_b": -0.4516775874,
+      "rank_b": 137,
+      "percentile_b": 0.306122449,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ONGC",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": -0.4572497682,
+      "rank_b": 138,
+      "percentile_b": 0.3010204082,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "RADICO",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": -0.4589682991,
+      "rank_b": 139,
+      "percentile_b": 0.2959183673,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ICICIGI",
+      "sector": "Financial Services",
+      "score_b": -0.4612844975,
+      "rank_b": 140,
+      "percentile_b": 0.2908163265,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TATASTEEL",
+      "sector": "Metals & Mining",
+      "score_b": -0.5002951945,
+      "rank_b": 141,
+      "percentile_b": 0.2857142857,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ITC",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": -0.5058945468,
+      "rank_b": 142,
+      "percentile_b": 0.2806122449,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NESTLEIND",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": -0.512835105,
+      "rank_b": 143,
+      "percentile_b": 0.2755102041,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "COFORGE",
+      "sector": "Information Technology",
+      "score_b": -0.5219943776,
+      "rank_b": 144,
+      "percentile_b": 0.2704081633,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ICICIBANK",
+      "sector": "Financial Services",
+      "score_b": -0.5302567029,
+      "rank_b": 145,
+      "percentile_b": 0.2653061224,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ADANIPORTS",
+      "sector": "Services",
+      "score_b": -0.536456586,
+      "rank_b": 146,
+      "percentile_b": 0.2602040816,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GRASIM",
+      "sector": "Construction Materials",
+      "score_b": -0.5390996026,
+      "rank_b": 147,
+      "percentile_b": 0.2551020408,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "INDHOTEL",
+      "sector": "Consumer Services",
+      "score_b": -0.5441754553,
+      "rank_b": 148,
+      "percentile_b": 0.25,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MOTHERSON",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.5509698775,
+      "rank_b": 149,
+      "percentile_b": 0.2448979592,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "DRREDDY",
+      "sector": "Healthcare",
+      "score_b": -0.5558380385,
+      "rank_b": 150,
+      "percentile_b": 0.2397959184,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TVSMOTOR",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.5800606977,
+      "rank_b": 151,
+      "percentile_b": 0.2346938776,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PAYTM",
+      "sector": "Financial Services",
+      "score_b": -0.5924775893,
+      "rank_b": 152,
+      "percentile_b": 0.2295918367,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "M&M",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.6049503579,
+      "rank_b": 153,
+      "percentile_b": 0.2244897959,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "APARINDS",
+      "sector": "Capital Goods",
+      "score_b": -0.6056085939,
+      "rank_b": 154,
+      "percentile_b": 0.2193877551,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ADANIENSOL",
+      "sector": "Power",
+      "score_b": -0.6094217446,
+      "rank_b": 155,
+      "percentile_b": 0.2142857143,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HINDUNILVR",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": -0.6244072034,
+      "rank_b": 156,
+      "percentile_b": 0.2091836735,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "CGPOWER",
+      "sector": "Capital Goods",
+      "score_b": -0.631007111,
+      "rank_b": 157,
+      "percentile_b": 0.2040816327,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HINDPETRO",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": -0.6343192742,
+      "rank_b": 158,
+      "percentile_b": 0.1989795918,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "POLYCAB",
+      "sector": "Capital Goods",
+      "score_b": -0.6420750712,
+      "rank_b": 159,
+      "percentile_b": 0.193877551,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HEROMOTOCO",
+      "sector": "Automobile and Auto Components",
+      "score_b": -0.6489650009,
+      "rank_b": 160,
+      "percentile_b": 0.1887755102,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "RECLTD",
+      "sector": "Financial Services",
+      "score_b": -0.6517648895,
+      "rank_b": 161,
+      "percentile_b": 0.1836734694,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BEL",
+      "sector": "Capital Goods",
+      "score_b": -0.6574234223,
+      "rank_b": 162,
+      "percentile_b": 0.1785714286,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PAGEIND",
+      "sector": "Textiles",
+      "score_b": -0.7096407094,
+      "rank_b": 163,
+      "percentile_b": 0.1734693878,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "WIPRO",
+      "sector": "Information Technology",
+      "score_b": -0.7159529979,
+      "rank_b": 164,
+      "percentile_b": 0.1683673469,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "INDUSTOWER",
+      "sector": "Telecommunication",
+      "score_b": -0.7165058094,
+      "rank_b": 165,
+      "percentile_b": 0.1632653061,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GAIL",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": -0.7503083958,
+      "rank_b": 166,
+      "percentile_b": 0.1581632653,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NHPC",
+      "sector": "Power",
+      "score_b": -0.7633289981,
+      "rank_b": 167,
+      "percentile_b": 0.1530612245,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "MANKIND",
+      "sector": "Healthcare",
+      "score_b": -0.7790463899,
+      "rank_b": 168,
+      "percentile_b": 0.1479591837,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ADANIENT",
+      "sector": "Metals & Mining",
+      "score_b": -0.7923945581,
+      "rank_b": 169,
+      "percentile_b": 0.1428571429,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "COALINDIA",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": -0.809990814,
+      "rank_b": 170,
+      "percentile_b": 0.137755102,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "RELIANCE",
+      "sector": "Oil Gas & Consumable Fuels",
+      "score_b": -0.8178966958,
+      "rank_b": 171,
+      "percentile_b": 0.1326530612,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HDFCBANK",
+      "sector": "Financial Services",
+      "score_b": -0.843199834,
+      "rank_b": 172,
+      "percentile_b": 0.1275510204,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "VBL",
+      "sector": "Fast Moving Consumer Goods",
+      "score_b": -0.8615195499,
+      "rank_b": 173,
+      "percentile_b": 0.1224489796,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BHEL",
+      "sector": "Capital Goods",
+      "score_b": -0.8735786291,
+      "rank_b": 174,
+      "percentile_b": 0.1173469388,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TRENT",
+      "sector": "Consumer Services",
+      "score_b": -0.8760474613,
+      "rank_b": 175,
+      "percentile_b": 0.112244898,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HCLTECH",
+      "sector": "Information Technology",
+      "score_b": -0.8917980657,
+      "rank_b": 176,
+      "percentile_b": 0.1071428571,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LTM",
+      "sector": "Information Technology",
+      "score_b": -0.9185094269,
+      "rank_b": 177,
+      "percentile_b": 0.1020408163,
+      "signal_b": "FLAT",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ULTRACEMCO",
+      "sector": "Construction Materials",
+      "score_b": -0.919732773,
+      "rank_b": 178,
+      "percentile_b": 0.0969387755,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "OFSS",
+      "sector": "Information Technology",
+      "score_b": -0.9695049369,
+      "rank_b": 179,
+      "percentile_b": 0.0918367347,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PIIND",
+      "sector": "Chemicals",
+      "score_b": -0.9699023399,
+      "rank_b": 180,
+      "percentile_b": 0.0867346939,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "HAL",
+      "sector": "Capital Goods",
+      "score_b": -0.9800057057,
+      "rank_b": 181,
+      "percentile_b": 0.0816326531,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "PERSISTENT",
+      "sector": "Information Technology",
+      "score_b": -1.1217640085,
+      "rank_b": 182,
+      "percentile_b": 0.0765306122,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "LT",
+      "sector": "Construction",
+      "score_b": -1.1318894209,
+      "rank_b": 183,
+      "percentile_b": 0.0714285714,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "CUMMINSIND",
+      "sector": "Capital Goods",
+      "score_b": -1.1629091078,
+      "rank_b": 184,
+      "percentile_b": 0.0663265306,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "BHARTIARTL",
+      "sector": "Telecommunication",
+      "score_b": -1.1799955794,
+      "rank_b": 185,
+      "percentile_b": 0.0612244898,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "DMART",
+      "sector": "Consumer Services",
+      "score_b": -1.2358317493,
+      "rank_b": 186,
+      "percentile_b": 0.056122449,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "GVT&D",
+      "sector": "Capital Goods",
+      "score_b": -1.2437742128,
+      "rank_b": 187,
+      "percentile_b": 0.0510204082,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TCS",
+      "sector": "Information Technology",
+      "score_b": -1.2683449634,
+      "rank_b": 188,
+      "percentile_b": 0.0459183673,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "SOLARINDS",
+      "sector": "Chemicals",
+      "score_b": -1.2746529753,
+      "rank_b": 189,
+      "percentile_b": 0.0408163265,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "KOTAKBANK",
+      "sector": "Financial Services",
+      "score_b": -1.2937618203,
+      "rank_b": 190,
+      "percentile_b": 0.0357142857,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "ETERNAL",
+      "sector": "Consumer Services",
+      "score_b": -1.3546769783,
+      "rank_b": 191,
+      "percentile_b": 0.0306122449,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "INFY",
+      "sector": "Information Technology",
+      "score_b": -1.4290257808,
+      "rank_b": 192,
+      "percentile_b": 0.0255102041,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "POWERGRID",
+      "sector": "Power",
+      "score_b": -1.431718778,
+      "rank_b": 193,
+      "percentile_b": 0.0204081633,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "POLICYBZR",
+      "sector": "Financial Services",
+      "score_b": -1.5972472957,
+      "rank_b": 194,
+      "percentile_b": 0.0153061224,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "APLAPOLLO",
+      "sector": "Capital Goods",
+      "score_b": -1.6278592139,
+      "rank_b": 195,
+      "percentile_b": 0.0102040816,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "NTPC",
+      "sector": "Power",
+      "score_b": -1.6996400423,
+      "rank_b": 196,
+      "percentile_b": 0.0051020408,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    },
+    {
+      "date": 1796342400000,
+      "symbol": "TECHM",
+      "sector": "Information Technology",
+      "score_b": -1.9775930051,
+      "rank_b": 197,
+      "percentile_b": 0.0,
+      "signal_b": "DOWN",
+      "target_weight_b": 0.0
+    }
+  ],
+  "note": "shadow challenger only; the M7.1 Variant A book is untouched"
+}

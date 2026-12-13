@@ -30,6 +30,8 @@ SHADOW_METRICS = ROOT / "results" / "live_shadow_metrics.json"
 HEALTH = ROOT / "results" / "live_health.json"
 HOLDOUT = ROOT / "results" / "v2_holdout_verdict.json"
 OOF_REPORT = ROOT / "results" / "v2_eval_report.json"
+CHALLENGER_JSON = ROOT / "results" / "live_latest_v22b.json"
+CHALLENGER_LEDGER = ROOT / "results" / "live_shadow_ledger_v22b.parquet"
 
 SUMMARY_METRIC_CONTRACT: dict[str, dict[str, str]] = {
     "score_5d": {
@@ -328,6 +330,54 @@ def live_summary_5d() -> dict[str, Any]:
     return _envelope(data, _artifacts(LATEST_JSON, HEALTH, SHADOW_METRICS),
                      as_of=payload.get("generated_at"),
                      warnings=(health or {}).get("warnings"))
+
+
+@router.get("/challenger")
+def live_challenger() -> dict[str, Any]:
+    """Variant B shadow challenger (v2.3 Part 1), compared with Variant A.
+
+    Read-only and separate from the frozen champion's artefacts: it reads only
+    the challenger's own latest predictions and ledger counts, plus Variant A's
+    published book for the overlap comparison.
+    """
+    payload = json_file(CHALLENGER_JSON)
+    if not payload:
+        return _envelope(
+            None, _artifacts(CHALLENGER_JSON, CHALLENGER_LEDGER),
+            warnings=["no challenger run yet: pass --challenger-b to the daily "
+                      "runner (Variant A artefacts are unaffected)"])
+    ledger_rows = 0
+    ledger = frame_file(CHALLENGER_LEDGER)
+    if ledger is not None:
+        ledger_rows = int(len(ledger))
+    champion_a = json_file(LATEST_JSON)
+    members_a = ((champion_a.get("portfolio") or {}).get("members") or [])
+    book_b = payload.get("portfolio") or {}
+    members_b = book_b.get("members") or [
+        r["symbol"] for r in (payload.get("predictions") or [])[:15]]
+    overlap = sorted(set(members_a) & set(members_b))
+    data = {
+        "variant": payload.get("variant"),
+        "decision_date": payload.get("decision_date"),
+        "eligible": payload.get("eligible"),
+        "signal_counts": payload.get("signal_counts"),
+        "top15": (payload.get("predictions") or [])[:15],
+        "weights": book_b.get("weights"),
+        "sector_totals": book_b.get("sector_totals"),
+        "caps": book_b.get("caps"),
+        "ledger_b_rows": ledger_rows,
+        "comparison_vs_a": {
+            "a_top15": members_a,
+            "b_top15": members_b,
+            "overlap": overlap,
+            "overlap_count": len(overlap),
+            "a_only": sorted(set(members_a) - set(members_b)),
+            "b_only": sorted(set(members_b) - set(members_a)),
+        },
+        "note": payload.get("note"),
+    }
+    return _envelope(data, _artifacts(CHALLENGER_JSON, CHALLENGER_LEDGER),
+                     as_of=payload.get("generated_at"))
 
 
 @router.get("/benchmarks")

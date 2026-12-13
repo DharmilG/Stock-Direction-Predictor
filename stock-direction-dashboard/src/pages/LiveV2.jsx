@@ -332,6 +332,57 @@ function PortfolioPanel({ portfolio }) {
 }
 
 // --------------------------------------------------------------------------- #
+// Variant B shadow challenger (v2.3 Part 1) - separate files, never Variant A
+// --------------------------------------------------------------------------- //
+function ChallengerPanel({ challenger }) {
+  const data = challenger?.data;
+  if (!data) {
+    return (
+      <Panel title="Variant B shadow challenger" eyebrow="v2.2b - rolling 2.0yr + sigma60-orthogonalised">
+        <Empty
+          title="No challenger run yet"
+          detail="Pass --challenger-b to the daily runner. Variant A artefacts are unaffected either way."
+        />
+      </Panel>
+    );
+  }
+  const cmp = data.comparison_vs_a ?? {};
+  const top = (data.top15 ?? []).slice(0, 15);
+  return (
+    <Panel
+      title="Variant B shadow challenger"
+      eyebrow="v2.2b - rolling 2.0yr + sigma60-orthogonalised + EMA5"
+      info={{
+        what: 'The v2.2 Variant B book scored on the same live cross-section as the frozen champion.',
+        reads: 'Written only by the opt-in --challenger-b run into its own ledger; nothing here can alter the Variant A book or its grading.',
+      }}
+      actions={<Badge tone="badge-dashed">CHALLENGER - {data.ledger_b_rows ?? 0} ledger rows</Badge>}
+    >
+      <StatGrid columns={4}>
+        <Stat label="Decision date" value={data.decision_date ?? '—'} />
+        <Stat label="Eligible" value={data.eligible ?? 0} />
+        <Stat label="Top-15 overlap with A" value={`${cmp.overlap_count ?? 0} / 15`} info={{ what: 'Names held by both books today.' }} />
+        <Stat label="B-only names" value={(cmp.b_only ?? []).join(', ') || '—'} info={{ what: 'In the challenger book but not in Variant A.' }} />
+      </StatGrid>
+      <div className="mt-4">
+        <Table
+          dense
+          rowKey={(row) => row.symbol}
+          columns={[
+            { key: 'rank_b', label: 'B #', mono: true, strong: true },
+            { key: 'symbol', label: 'Symbol', strong: true },
+            { key: 'sector', label: 'Sector' },
+            { key: 'score_b', label: 'B score', align: 'right', mono: true, render: (row) => row.score_b?.toFixed(4) },
+            { key: 'target_weight_b', label: 'Weight', align: 'right', mono: true, render: (row) => pct(row.target_weight_b) },
+          ]}
+          rows={top}
+          empty="No challenger book yet"
+        />
+      </div>
+    </Panel>
+  );
+}
+
 // shadow ledger and accuracy
 // --------------------------------------------------------------------------- //
 function AccuracyPanel({ shadow, summary }) {
@@ -545,6 +596,7 @@ export default function LiveV2() {
   const shadow = useResource((options) => api.liveV2Shadow(options), { pollMs: 60000 });
   const health = useResource((options) => api.liveV2Health(options), { pollMs: 60000 });
   const benchmarks = useResource((options) => api.liveV2Benchmarks(options), { pollMs: 60000 });
+  const challenger = useResource((options) => api.liveV2Challenger(options), { pollMs: 60000 });
 
   const rows = useMemo(() => {
     const all = latest.data?.predictions ?? [];
@@ -621,6 +673,7 @@ export default function LiveV2() {
 
       {view === 'accuracy' && (
         <>
+          <ChallengerPanel challenger={challenger} />
           <AccuracyPanel shadow={shadow} summary={summary} />
           <HealthPanel health={health} />
         </>

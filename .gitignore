@@ -44,3 +44,6 @@ session-*.md
 
 # Archived Track Q rungs keep the same commit-runtime-state policy as track_q/.
 !archive/track_q_qwen8b/**/*.parquet
+
+# v2.3 F&O archive checkpoints: 1,464 daily zips re-downloadable from NSE.
+data/v23/fo_raw/
