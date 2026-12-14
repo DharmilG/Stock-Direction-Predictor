@@ -1,15 +1,15 @@
 {
   "status": "WARN",
-  "as_of": "2026-12-07",
-  "generated_at": "2026-12-07T18:25:20.420643+00:00",
+  "as_of": "2026-12-14",
+  "generated_at": "2026-12-14T14:07:13.660510+00:00",
   "data_freshness": {
-    "decision_date": "2026-12-07",
-    "latest_ohlcv_session": "2026-12-07",
-    "latest_bhavcopy_session": "2026-12-07",
+    "decision_date": "2026-12-14",
+    "latest_ohlcv_session": "2026-12-14",
+    "latest_bhavcopy_session": "2026-12-14",
     "ohlcv_is_current": true,
     "bhavcopy_is_current": true,
-    "bhavcopy_rows_for_decision_date": 2803,
-    "bhavcopy_symbols_for_decision_date": 2803,
+    "bhavcopy_rows_for_decision_date": 2804,
+    "bhavcopy_symbols_for_decision_date": 2804,
     "universe_size": 200,
     "ohlcv_symbols_for_decision_date": 200,
     "missing_tickers": [],
@@ -20,250 +20,250 @@
       "amihud_20d": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.028899584610501038,
-        "shift_sigmas": -0.012496398328217913
+        "cross_sectional_psi": 0.03040880508211852,
+        "shift_sigmas": -0.021502008979808696
       },
       "atr_pct_14": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.2849513434606373,
-        "shift_sigmas": 0.25520029762890567
+        "cross_sectional_psi": 0.16256700600534324,
+        "shift_sigmas": 0.07807193370071003
       },
       "sigma_60": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.626314225502486,
-        "shift_sigmas": 0.7706797471269952
+        "cross_sectional_psi": 0.5588360112058149,
+        "shift_sigmas": 0.7282263871699607
       },
       "sigma_20_xs_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.037316023214952206
+        "cross_sectional_psi": 0.06116176620491731
       },
       "sigma_20_sec_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.028925519630123013
+        "cross_sectional_psi": 0.05011445852780001
       },
       "ret_252_20_vol": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.12955017591552073,
-        "shift_sigmas": -0.9791312760588987
+        "cross_sectional_psi": 0.04238105712998459,
+        "shift_sigmas": -0.5679469340484836
       },
       "ret_252_20_vol_xs_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.04971238743299279
+        "cross_sectional_psi": 0.013031865537212124
       },
       "ret_5d_vol_sec_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.014839990884461151
+        "cross_sectional_psi": 0.03979371594471922
       },
       "downside_vol_20": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.1572058727258711,
-        "shift_sigmas": 0.03389854639259759
+        "cross_sectional_psi": 0.18991679428631533,
+        "shift_sigmas": 0.01185929353912306
       },
       "max_dd_60d": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.13671480155482676,
-        "shift_sigmas": 0.38059466513934426
+        "cross_sectional_psi": 0.0876134490928532,
+        "shift_sigmas": 0.3832731052021301
       },
       "sigma_5": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.07592475270938769,
-        "shift_sigmas": -0.19891068908021872
+        "cross_sectional_psi": 0.09116108349028965,
+        "shift_sigmas": -0.47052281439347127
       },
       "deliv_per_z20": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.09741414449652049,
-        "shift_sigmas": -0.28598767537095987
+        "cross_sectional_psi": 0.06667476336763087,
+        "shift_sigmas": -0.25992535997350547
       },
       "ret_3d_vol": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.17687482381257913,
-        "shift_sigmas": 0.22735550449161002
+        "cross_sectional_psi": 0.12094375316807401,
+        "shift_sigmas": -0.44533169870736944
       },
       "ret_1d_vol": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.26221470854540646,
-        "shift_sigmas": 0.6452487274624079
+        "cross_sectional_psi": 0.12525635217437603,
+        "shift_sigmas": -0.13142937677656563
       },
       "ret_5d_vol": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.15758257379775953,
-        "shift_sigmas": -0.4454064047366974
+        "cross_sectional_psi": 0.11543342977509854,
+        "shift_sigmas": -0.1702837510547773
       },
       "ret_5d_vol_xs_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.05057266791154555
+        "cross_sectional_psi": 0.052637815371642555
       },
       "dist_from_sma_200": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.016021385533965638,
-        "shift_sigmas": -0.07884612036990962
+        "cross_sectional_psi": 0.05965037363665921,
+        "shift_sigmas": -0.13371112051464004
       },
       "vol_ratio_20_60": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.0835788380835227,
-        "shift_sigmas": -0.3000654855352831
+        "cross_sectional_psi": 0.25458148022610994,
+        "shift_sigmas": -0.7146938682483757
       },
       "intraday_clv": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.5354221047282326,
-        "shift_sigmas": 1.2900765214741665
+        "cross_sectional_psi": 0.20107483450420158,
+        "shift_sigmas": -0.3061396364101273
       },
       "log_turnover_z20": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.39159642847442144,
-        "shift_sigmas": -1.4824574159062807
+        "cross_sectional_psi": 0.16393447424757152,
+        "shift_sigmas": -0.8891828096695994
       },
       "dist_from_52w_high": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.042677454218901414,
-        "shift_sigmas": -0.2103572817237307
+        "cross_sectional_psi": 0.10159333083102186,
+        "shift_sigmas": -0.33266804111270243
       },
       "mean_clv_5d": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.026477802258158677,
-        "shift_sigmas": 0.16960647807678983
+        "cross_sectional_psi": 0.047349731417663264,
+        "shift_sigmas": -0.30733881318409945
       },
       "amihud_z60": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.7255276355948661,
-        "shift_sigmas": -1.757526434850835
+        "cross_sectional_psi": 0.7825047350338437,
+        "shift_sigmas": -1.690549776323722
       },
       "signed_deliv_shock_5d": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.10528853231686824,
-        "shift_sigmas": -0.5934628934663753
+        "cross_sectional_psi": 0.06669742562994344,
+        "shift_sigmas": -0.895343645650647
       },
       "ret_20d_vol": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.14593512435340716,
-        "shift_sigmas": 0.45468930850513495
+        "cross_sectional_psi": 0.09526188195470048,
+        "shift_sigmas": 0.011059209811633735
       },
       "ret_20d_vol_xs_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.06650347872043857
+        "cross_sectional_psi": 0.043744515546860006
       },
       "overnight_gap_z20": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.25976691995297446,
-        "shift_sigmas": 0.04778215746787119
+        "cross_sectional_psi": 0.3974998159627641,
+        "shift_sigmas": 0.46841874952192275
       },
       "ret_20d_vol_sec_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.025440498261775496
+        "cross_sectional_psi": 0.02149602463912976
       },
       "ret_60d_vol_sec_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.07258171923819268
+        "cross_sectional_psi": 0.04546693396460868
       },
       "dist_from_sma_50": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.3093012093554477,
-        "shift_sigmas": 1.1582444234799047
+        "cross_sectional_psi": 0.24337656224896603,
+        "shift_sigmas": 0.9703408588689295
       },
       "ret_60d_vol_xs_z": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.023267361105618375
+        "cross_sectional_psi": 0.03354769629184116
       },
       "ret_60d_vol": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.08444626678873683,
-        "shift_sigmas": -0.27226458035318213
+        "cross_sectional_psi": 0.09248045472423515,
+        "shift_sigmas": 0.38044494923005556
       },
       "signed_deliv_shock_1d": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.15571888393112387,
-        "shift_sigmas": -0.9233914008527887
+        "cross_sectional_psi": 0.05600102471569968,
+        "shift_sigmas": -0.3035268060422502
       },
       "deliv_per_level_20d": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.07026448481635941,
-        "shift_sigmas": -0.3408284862219695
+        "cross_sectional_psi": 0.08541916477524393,
+        "shift_sigmas": -0.3526992946224648
       },
       "vol_ratio_5_60": {
         "gate": "cross_sectional_psi",
         "session_level": false,
-        "cross_sectional_psi": 0.17519021989299713,
-        "shift_sigmas": -0.7723815514447248
+        "cross_sectional_psi": 0.281538857394117,
+        "shift_sigmas": -1.1800608179702066
       },
       "nifty_ret_20d": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": 1.2814797919870287,
+        "shift_sigmas": 0.6901389740556414,
         "cross_sectional_psi": null
       },
       "nifty_ret_60d": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": 2.019301940173517,
+        "shift_sigmas": 2.6833369558234264,
         "cross_sectional_psi": null
       },
       "nifty_vol_20d": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": 0.9975811867658383,
+        "shift_sigmas": 0.7783836266139169,
         "cross_sectional_psi": null
       },
       "india_vix_level": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": 0.3590358487812713,
+        "shift_sigmas": 0.3199495188857612,
         "cross_sectional_psi": null
       },
       "india_vix_chg_5d": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": -0.7014835396799941,
+        "shift_sigmas": -0.09605774255116568,
         "cross_sectional_psi": null
       },
       "india_vix_z60": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": 0.09725065006434755,
+        "shift_sigmas": -0.035285595073733016,
         "cross_sectional_psi": null
       },
       "mkt_breadth_50dma": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": 1.2596864846685099,
+        "shift_sigmas": 0.9984747378725388,
         "cross_sectional_psi": null
       },
       "xs_return_dispersion_5d": {
         "gate": "time_series_shift",
         "session_level": true,
-        "shift_sigmas": -0.7144552637384471,
+        "shift_sigmas": -0.6198089658678909,
         "cross_sectional_psi": null
       }
     },
@@ -271,13 +271,12 @@
     "shift_warn_threshold_sigmas": 4.0,
     "features_above_threshold": [
       "amihud_z60",
-      "atr_pct_14",
       "dist_from_sma_50",
       "intraday_clv",
-      "log_turnover_z20",
       "overnight_gap_z20",
-      "ret_1d_vol",
-      "sigma_60"
+      "sigma_60",
+      "vol_ratio_20_60",
+      "vol_ratio_5_60"
     ],
     "n_features_scored": 43,
     "n_cross_sectional_gated": 35,
@@ -285,88 +284,88 @@
     "worst_10_psi": [
       {
         "feature": "amihud_z60",
-        "psi": 0.7255276355948661
+        "psi": 0.7825047350338437
       },
       {
         "feature": "sigma_60",
-        "psi": 0.626314225502486
-      },
-      {
-        "feature": "intraday_clv",
-        "psi": 0.5354221047282326
-      },
-      {
-        "feature": "log_turnover_z20",
-        "psi": 0.39159642847442144
-      },
-      {
-        "feature": "dist_from_sma_50",
-        "psi": 0.3093012093554477
-      },
-      {
-        "feature": "atr_pct_14",
-        "psi": 0.2849513434606373
-      },
-      {
-        "feature": "ret_1d_vol",
-        "psi": 0.26221470854540646
+        "psi": 0.5588360112058149
       },
       {
         "feature": "overnight_gap_z20",
-        "psi": 0.25976691995297446
-      },
-      {
-        "feature": "ret_3d_vol",
-        "psi": 0.17687482381257913
+        "psi": 0.3974998159627641
       },
       {
         "feature": "vol_ratio_5_60",
-        "psi": 0.17519021989299713
+        "psi": 0.281538857394117
+      },
+      {
+        "feature": "vol_ratio_20_60",
+        "psi": 0.25458148022610994
+      },
+      {
+        "feature": "dist_from_sma_50",
+        "psi": 0.24337656224896603
+      },
+      {
+        "feature": "intraday_clv",
+        "psi": 0.20107483450420158
+      },
+      {
+        "feature": "downside_vol_20",
+        "psi": 0.18991679428631533
+      },
+      {
+        "feature": "log_turnover_z20",
+        "psi": 0.16393447424757152
+      },
+      {
+        "feature": "atr_pct_14",
+        "psi": 0.16256700600534324
       }
     ],
     "worst_5_shift": [
       {
         "feature": "nifty_ret_60d",
-        "shift_sigmas": 2.019301940173517
+        "shift_sigmas": 2.6833369558234264
       },
       {
         "feature": "amihud_z60",
-        "shift_sigmas": -1.757526434850835
+        "shift_sigmas": -1.690549776323722
       },
       {
-        "feature": "log_turnover_z20",
-        "shift_sigmas": -1.4824574159062807
+        "feature": "vol_ratio_5_60",
+        "shift_sigmas": -1.1800608179702066
       },
       {
-        "feature": "intraday_clv",
-        "shift_sigmas": 1.2900765214741665
+        "feature": "mkt_breadth_50dma",
+        "shift_sigmas": 0.9984747378725388
       },
       {
-        "feature": "nifty_ret_20d",
-        "shift_sigmas": 1.2814797919870287
+        "feature": "dist_from_sma_50",
+        "shift_sigmas": 0.9703408588689295
       }
     ],
-    "reference_window_sessions": 339,
-    "live_session": "2026-12-07",
+    "reference_window_sessions": 334,
+    "live_session": "2026-12-14",
     "note": "each feature is gated by the test that fits its shape: PSI for cross-sectional columns, and the cross-sectional mean's position in its own daily history for the session-level columns that have no cross-sectional distribution"
   },
   "portfolio_tilt": {
     "held": 15,
-    "portfolio_sigma_60": 0.012305755739473045,
-    "portfolio_sigma_60_independent": 0.006590322944734209,
-    "correlation_uplift": 1.8672462400807799,
-    "annualised_vol_pct": 19.53478162881085,
-    "annualised_vol_pct_independent": 10.461813342821753,
+    "portfolio_sigma_60": 0.011608019304437799,
+    "portfolio_sigma_60_independent": 0.006582682635144836,
+    "correlation_uplift": 1.763417735265372,
+    "annualised_vol_pct": 18.42715937614763,
+    "annualised_vol_pct_independent": 10.449684727353938,
     "vol_method": "covariance_sqrt_wSigmaW",
     "covariance_window_sessions": 60,
     "covariance_names": 15,
-    "portfolio_amihud_20d": 0.00013069839558909737,
-    "top_weight": 0.1000000006655399,
+    "portfolio_amihud_20d": 7.945665279607546e-05,
+    "top_weight": 0.10000000097787441,
     "sector_concentration": 0.25
   },
   "market_regime": {
-    "vix_level": 15.0600004196167,
-    "vix_20d_median": 16.135000228881836,
+    "vix_level": 14.967499732971191,
+    "vix_20d_median": 15.625,
     "regime": "NORMAL",
     "thresholds": {
       "high": 20.0,
@@ -376,13 +375,13 @@
     "shadow_rolling_20d_ic": null
   },
   "shadow_ledger": {
-    "ledger_rows": 394,
+    "ledger_rows": 591,
     "resolved_rows": 0,
-    "pending_rows": 394,
-    "status": "PENDING"
+    "pending_rows": 591,
+    "status": "MEASURED"
   },
   "warnings": [
-    "feature drift over its gate (PSI > 0.20 for cross-sectional columns, |shift| > 4 sigmas for session-level columns): amihud_z60, atr_pct_14, dist_from_sma_50, intraday_clv, log_turnover_z20, overnight_gap_z20, ret_1d_vol, sigma_60"
+    "feature drift over its gate (PSI > 0.20 for cross-sectional columns, |shift| > 4 sigmas for session-level columns): amihud_z60, dist_from_sma_50, intraday_clv, overnight_gap_z20, sigma_60, vol_ratio_20_60, vol_ratio_5_60"
   ],
   "blocking": false
 }

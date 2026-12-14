@@ -1,247 +1,247 @@
 {
   "schema": "m7-daily-run-v1",
-  "generated_at": "2026-12-07T18:25:20.423189+00:00",
+  "generated_at": "2026-12-14T14:07:13.669590+00:00",
   "mode": "SHADOW / PAPER RESEARCH MODE",
   "staging": {
     "status": "FETCHED",
-    "latest_session": "2026-12-07",
+    "latest_session": "2026-12-14",
     "symbols_staged": 200,
     "sessions_staged": 601,
     "ohlcv_rows": 116516,
     "bhavcopy_rows": 1337093,
-    "staged_at": "2026-12-07T18:23:42.886936+00:00",
+    "staged_at": "2026-12-14T14:05:12.542361+00:00",
     "note": "staged from the frozen NSE plane and extended with a live incremental fetch; no frozen file was written",
     "bhavcopy_fetch": {
       "status": "BHAVCOPY_FETCHED",
-      "fetched_rows": 19541,
+      "fetched_rows": 19569,
       "fetched_days": [
-        "2026-11-27",
-        "2026-11-30",
-        "2026-12-01",
-        "2026-12-02",
-        "2026-12-03",
         "2026-12-04",
-        "2026-12-07"
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-14"
       ],
-      "latest_session": "2026-12-07",
-      "bhavcopy_rows": 1339896,
+      "latest_session": "2026-12-14",
+      "bhavcopy_rows": 1353875,
       "path": "data\\v2\\live\\bhavcopy.parquet"
     },
-    "fetched_rows": 3800,
+    "fetched_rows": 4000,
     "fetched_symbols": 200,
     "fetch_failures": [],
     "index_fetch": {
       "status": "INDEX_FETCHED",
-      "index_latest_session": "2026-12-07"
+      "index_latest_session": "2026-12-14"
     }
   },
   "artifact": {
     "trained_now": false,
-    "reason": "artifact is 26 sessions old",
+    "reason": "artifact is 31 sessions old",
     "trained_through": "2026-10-28",
     "features": 43,
     "champion": "m4_mh_ridge_h5_ema5"
   },
-  "decision_date": "2026-12-07",
+  "decision_date": "2026-12-14",
   "next_5_sessions_window": [
-    "2026-12-08",
-    "2026-12-15"
+    "2026-12-15",
+    "2026-12-22"
   ],
   "eligible_symbols": 197,
   "top15": [
     {
       "rank": 1,
-      "symbol": "MAHABANK",
-      "sector": "Financial Services",
-      "champion_score": 1.716050114927958,
-      "target_weight": 0.047534708440794486,
+      "symbol": "LAURUSLABS",
+      "sector": "Healthcare",
+      "champion_score": 2.0499525343982805,
+      "target_weight": 0.027722857556788983,
       "top_driver": {
-        "feature": "ret_20d_vol_xs_z",
-        "contribution": 0.7097009569889416,
+        "feature": "sigma_20_xs_z",
+        "contribution": 1.4768171526839324,
         "direction": "bullish"
       }
     },
     {
       "rank": 2,
-      "symbol": "M&MFIN",
+      "symbol": "MAHABANK",
       "sector": "Financial Services",
-      "champion_score": 1.714871499618361,
-      "target_weight": 0.0674891918459453,
+      "champion_score": 2.013509000297449,
+      "target_weight": 0.06439531096996863,
       "top_driver": {
-        "feature": "max_dd_60d",
-        "contribution": 1.6373136983463223,
-        "direction": "bullish"
+        "feature": "ret_60d_vol_xs_z",
+        "contribution": -0.7761521864898955,
+        "direction": "bearish"
       }
     },
     {
       "rank": 3,
-      "symbol": "GLENMARK",
-      "sector": "Healthcare",
-      "champion_score": 1.5967351903629403,
-      "target_weight": 0.1,
+      "symbol": "BAJAJHLDNG",
+      "sector": "Financial Services",
+      "champion_score": 1.970927187951859,
+      "target_weight": 0.05800614548043962,
       "top_driver": {
-        "feature": "dist_from_sma_50",
-        "contribution": 0.8643709295924685,
+        "feature": "sigma_20_xs_z",
+        "contribution": 1.0012708768970926,
         "direction": "bullish"
       }
     },
     {
       "rank": 4,
-      "symbol": "MCX",
-      "sector": "Financial Services",
-      "champion_score": 1.5767550051183408,
-      "target_weight": 0.03570245933136672,
+      "symbol": "APARINDS",
+      "sector": "Capital Goods",
+      "champion_score": 1.8881666095389087,
+      "target_weight": 0.10000000097787441,
       "top_driver": {
-        "feature": "sigma_20_xs_z",
-        "contribution": 0.9469965126809458,
+        "feature": "max_dd_60d",
+        "contribution": 1.2392077670283077,
         "direction": "bullish"
       }
     },
     {
       "rank": 5,
-      "symbol": "LAURUSLABS",
+      "symbol": "DIVISLAB",
       "sector": "Healthcare",
-      "champion_score": 1.4985807668565396,
-      "target_weight": 0.07472583320113714,
+      "champion_score": 1.8191709212122746,
+      "target_weight": 0.04457709615208601,
       "top_driver": {
-        "feature": "sigma_20_xs_z",
-        "contribution": 1.5069797324298788,
-        "direction": "bullish"
+        "feature": "ret_60d_vol_xs_z",
+        "contribution": -1.3758422518392999,
+        "direction": "bearish"
       }
     },
     {
       "rank": 6,
-      "symbol": "APARINDS",
-      "sector": "Capital Goods",
-      "champion_score": 1.454389053431108,
-      "target_weight": 0.08397098806128359,
+      "symbol": "BOSCHLTD",
+      "sector": "Automobile and Auto Components",
+      "champion_score": 1.6499233096178358,
+      "target_weight": 0.10000000097787441,
       "top_driver": {
-        "feature": "sigma_20_xs_z",
-        "contribution": 1.3656536234901258,
+        "feature": "ret_20d_vol_xs_z",
+        "contribution": 0.9060869566655337,
         "direction": "bullish"
       }
     },
     {
       "rank": 7,
-      "symbol": "BAJAJHLDNG",
-      "sector": "Financial Services",
-      "champion_score": 1.4069962204715276,
-      "target_weight": 0.03661853036107191,
+      "symbol": "GLENMARK",
+      "sector": "Healthcare",
+      "champion_score": 1.5830144612072763,
+      "target_weight": 0.043972874271295995,
       "top_driver": {
-        "feature": "amihud_20d",
-        "contribution": 0.907536184260811,
-        "direction": "bullish"
-      }
-    },
-    {
-      "rank": 8,
-      "symbol": "POLICYBZR",
-      "sector": "Financial Services",
-      "champion_score": 1.356895231940245,
-      "target_weight": 0.031954607093715004,
-      "top_driver": {
-        "feature": "sigma_60",
-        "contribution": -2.632147000756171,
+        "feature": "ret_60d_vol_xs_z",
+        "contribution": -0.7702742250435174,
         "direction": "bearish"
       }
     },
     {
-      "rank": 9,
-      "symbol": "IREDA",
+      "rank": 8,
+      "symbol": "MCX",
       "sector": "Financial Services",
-      "champion_score": 1.3499960971260307,
-      "target_weight": 0.03070050292710657,
+      "champion_score": 1.4979048320002317,
+      "target_weight": 0.0606850451944483,
       "top_driver": {
         "feature": "sigma_20_xs_z",
-        "contribution": 1.462402361977821,
+        "contribution": 0.8611044326227325,
+        "direction": "bullish"
+      }
+    },
+    {
+      "rank": 9,
+      "symbol": "KALYANKJIL",
+      "sector": "Consumer Durables",
+      "champion_score": 1.3847421961530955,
+      "target_weight": 0.0780621644321644,
+      "top_driver": {
+        "feature": "sigma_20_xs_z",
+        "contribution": 1.1169862243354864,
         "direction": "bullish"
       }
     },
     {
       "rank": 10,
-      "symbol": "DIVISLAB",
-      "sector": "Healthcare",
-      "champion_score": 1.2744790418106002,
-      "target_weight": 0.07527416679886287,
+      "symbol": "BANKINDIA",
+      "sector": "Financial Services",
+      "champion_score": 1.3617490460626076,
+      "target_weight": 0.06691349835514343,
       "top_driver": {
-        "feature": "sigma_20_xs_z",
-        "contribution": 1.4711891444041556,
+        "feature": "dist_from_sma_50",
+        "contribution": 0.7714347196537533,
         "direction": "bullish"
       }
     },
     {
       "rank": 11,
-      "symbol": "CONCOR",
-      "sector": "Services",
-      "champion_score": 1.2059824790192823,
-      "target_weight": 0.10000000066553993,
+      "symbol": "MANKIND",
+      "sector": "Healthcare",
+      "champion_score": 1.2872366624909324,
+      "target_weight": 0.07859179340092999,
       "top_driver": {
         "feature": "ret_60d_vol_xs_z",
-        "contribution": 1.0869264139442445,
-        "direction": "bullish"
+        "contribution": -1.3892872795094793,
+        "direction": "bearish"
       }
     },
     {
       "rank": 12,
-      "symbol": "KALYANKJIL",
-      "sector": "Consumer Durables",
-      "champion_score": 1.1965010839582972,
-      "target_weight": 0.05936983985805832,
+      "symbol": "PRESTIGE",
+      "sector": "Realty",
+      "champion_score": 1.2819073214647903,
+      "target_weight": 0.07407510311391761,
       "top_driver": {
         "feature": "sigma_20_xs_z",
-        "contribution": 1.6343527901593473,
+        "contribution": 1.2941253441073508,
         "direction": "bullish"
       }
     },
     {
       "rank": 13,
-      "symbol": "KEI",
-      "sector": "Capital Goods",
-      "champion_score": 1.194814719817975,
-      "target_weight": 0.10000000066553993,
+      "symbol": "AUROPHARMA",
+      "sector": "Healthcare",
+      "champion_score": 1.221538418307361,
+      "target_weight": 0.055135378618899056,
       "top_driver": {
-        "feature": "max_dd_60d",
-        "contribution": 1.1270433244455926,
+        "feature": "ret_252_20_vol_xs_z",
+        "contribution": 0.7446439512235883,
         "direction": "bullish"
       }
     },
     {
       "rank": 14,
-      "symbol": "EXIDEIND",
-      "sector": "Automobile and Auto Components",
-      "champion_score": 1.191123401239025,
-      "target_weight": 0.08437565391585199,
+      "symbol": "SWIGGY",
+      "sector": "Consumer Services",
+      "champion_score": 1.2191212802019615,
+      "target_weight": 0.047862729520294564,
       "top_driver": {
         "feature": "sigma_20_xs_z",
-        "contribution": 0.8872830875255752,
+        "contribution": 2.539788974538436,
         "direction": "bullish"
       }
     },
     {
       "rank": 15,
-      "symbol": "PRESTIGE",
-      "sector": "Realty",
-      "champion_score": 1.1532261771468622,
-      "target_weight": 0.07228351683372634,
+      "symbol": "ABB",
+      "sector": "Capital Goods",
+      "champion_score": 1.2180067905150467,
+      "target_weight": 0.10000000097787441,
       "top_driver": {
-        "feature": "sigma_20_xs_z",
-        "contribution": 1.4047103405227694,
-        "direction": "bullish"
+        "feature": "max_dd_60d",
+        "contribution": -0.658728049875328,
+        "direction": "bearish"
       }
     }
   ],
   "top10_risers": [
     {
       "rank_5d": 1,
-      "symbol": "SUZLON",
-      "sector": "Capital Goods",
-      "last_close": 34.849998474121094,
-      "score_5d": 2.523646080483036,
+      "symbol": "PIIND",
+      "sector": "Chemicals",
+      "last_close": 1341.5,
+      "score_5d": 3.217568473241821,
       "alignment": "5D_ONLY_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "dist_from_sma_200",
-        "contribution": 1.1227553976426377,
+        "feature": "max_dd_60d",
+        "contribution": 1.6563131281172612,
         "direction": "bullish"
       }
     },
@@ -249,13 +249,13 @@
       "rank_5d": 2,
       "symbol": "MANKIND",
       "sector": "Healthcare",
-      "last_close": 2750.0,
-      "score_5d": 2.4869126075633687,
-      "alignment": "5D_ONLY_UP",
+      "last_close": 2805.0,
+      "score_5d": 2.7486071032740336,
+      "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": 1.1068632882533185,
+        "contribution": 1.3369171162532667,
         "direction": "bullish"
       }
     },
@@ -263,111 +263,111 @@
       "rank_5d": 3,
       "symbol": "APOLLOHOSP",
       "sector": "Healthcare",
-      "last_close": 9348.0,
-      "score_5d": 2.40401952517907,
+      "last_close": 9440.0,
+      "score_5d": 2.597671955176774,
       "alignment": "5D_ONLY_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": 1.1365994722171393,
+        "contribution": 1.3225698743562662,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 4,
-      "symbol": "MAHABANK",
-      "sector": "Financial Services",
-      "last_close": 98.9000015258789,
-      "score_5d": 1.9778544582349233,
+      "symbol": "LAURUSLABS",
+      "sector": "Healthcare",
+      "last_close": 2775.0,
+      "score_5d": 2.1243315677941994,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "dist_from_52w_high",
-        "contribution": 0.6483505313971221,
+        "feature": "ret_252_20_vol_xs_z",
+        "contribution": 0.7340057204704237,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 5,
-      "symbol": "PIIND",
-      "sector": "Chemicals",
-      "last_close": 1623.0,
-      "score_5d": 1.9512933798316214,
-      "alignment": "5D_ONLY_UP",
+      "symbol": "MAHABANK",
+      "sector": "Financial Services",
+      "last_close": 103.9800033569336,
+      "score_5d": 2.086957927823548,
+      "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "max_dd_60d",
-        "contribution": 1.0910785140531682,
+        "feature": "dist_from_52w_high",
+        "contribution": 0.8534183277705378,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 6,
-      "symbol": "UNITDSPR",
-      "sector": "Fast Moving Consumer Goods",
-      "last_close": 1477.0,
-      "score_5d": 1.9098356203988236,
-      "alignment": "5D_ONLY_UP",
+      "symbol": "DIVISLAB",
+      "sector": "Healthcare",
+      "last_close": 12895.0,
+      "score_5d": 1.7795569797279907,
+      "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": 1.085847178316259,
+        "contribution": 0.8182710325761544,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 7,
-      "symbol": "MCX",
-      "sector": "Financial Services",
-      "last_close": 4072.0,
-      "score_5d": 1.7316811427419467,
+      "symbol": "GLENMARK",
+      "sector": "Healthcare",
+      "last_close": 2953.89990234375,
+      "score_5d": 1.6491918584775405,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "ret_20d_vol_xs_z",
-        "contribution": 0.6160408937668396,
+        "contribution": 0.6523256224188798,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 8,
-      "symbol": "ABB",
-      "sector": "Capital Goods",
-      "last_close": 7435.0,
-      "score_5d": 1.6939017391655777,
-      "alignment": "5D_ONLY_UP",
+      "symbol": "AUROPHARMA",
+      "sector": "Healthcare",
+      "last_close": 1900.0,
+      "score_5d": 1.6328602104441543,
+      "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "dist_from_52w_high",
-        "contribution": 0.8441694136451681,
+        "feature": "ret_252_20_vol_xs_z",
+        "contribution": 0.5559239620834786,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 9,
-      "symbol": "PHOENIXLTD",
-      "sector": "Realty",
-      "last_close": 2200.0,
-      "score_5d": 1.6485533260229743,
+      "symbol": "IDEA",
+      "sector": "Telecommunication",
+      "last_close": 11.34000015258789,
+      "score_5d": 1.6308490425678295,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "amihud_z60",
-        "contribution": 0.3214548219750182,
-        "direction": "bullish"
+        "feature": "ret_20d_vol_xs_z",
+        "contribution": -0.8343142200428366,
+        "direction": "bearish"
       }
     },
     {
       "rank_5d": 10,
-      "symbol": "GLENMARK",
-      "sector": "Healthcare",
-      "last_close": 2977.0,
-      "score_5d": 1.588432491681288,
-      "alignment": "ALIGNED_UP",
+      "symbol": "TIINDIA",
+      "sector": "Automobile and Auto Components",
+      "last_close": 2140.199951171875,
+      "score_5d": 1.6197244959650998,
+      "alignment": "5D_ONLY_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "dist_from_52w_high",
-        "contribution": 0.8314599259437304,
+        "feature": "dist_from_sma_200",
+        "contribution": 1.223928062646713,
         "direction": "bullish"
       }
     }
@@ -375,29 +375,29 @@
   "top10_fallers": [
     {
       "rank_5d": 197,
-      "symbol": "ONGC",
-      "sector": "Oil Gas & Consumable Fuels",
-      "last_close": 225.97999572753906,
-      "score_5d": -3.5155169565485034,
+      "symbol": "HDFCLIFE",
+      "sector": "Financial Services",
+      "last_close": 602.2000122070312,
+      "score_5d": -2.680498387590595,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.8090562550587781,
+        "contribution": -0.6515512592701076,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 196,
-      "symbol": "WIPRO",
-      "sector": "Information Technology",
-      "last_close": 200.89999389648438,
-      "score_5d": -2.6701911958396285,
+      "symbol": "HINDPETRO",
+      "sector": "Oil Gas & Consumable Fuels",
+      "last_close": 389.95001220703125,
+      "score_5d": -2.443311313665789,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5940634845231404,
+        "feature": "dist_from_52w_high",
+        "contribution": -0.6363906328070473,
         "direction": "bearish"
       }
     },
@@ -405,309 +405,351 @@
       "rank_5d": 195,
       "symbol": "IOC",
       "sector": "Oil Gas & Consumable Fuels",
-      "last_close": 145.0,
-      "score_5d": -2.3969408150124036,
+      "last_close": 145.97999572753906,
+      "score_5d": -2.239590752162911,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5260970336599935,
+        "contribution": -0.5432662181719073,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 194,
-      "symbol": "LTM",
-      "sector": "Information Technology",
-      "last_close": 4470.5,
-      "score_5d": -2.3761897755229744,
+      "symbol": "WAAREEENER",
+      "sector": "Capital Goods",
+      "last_close": 2376.0,
+      "score_5d": -2.0816700888143904,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": -0.4829709430789418,
+        "contribution": -0.7341264050335052,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 193,
-      "symbol": "INFY",
-      "sector": "Information Technology",
-      "last_close": 1221.9000244140625,
-      "score_5d": -2.338660891357683,
+      "symbol": "BPCL",
+      "sector": "Oil Gas & Consumable Fuels",
+      "last_close": 300.6000061035156,
+      "score_5d": -1.9142066466363477,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5261886717566913,
+        "feature": "dist_from_52w_high",
+        "contribution": -0.6066210129621233,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 192,
-      "symbol": "PATANJALI",
-      "sector": "Fast Moving Consumer Goods",
-      "last_close": 400.79998779296875,
-      "score_5d": -2.025710539637781,
+      "symbol": "JSWENERGY",
+      "sector": "Power",
+      "last_close": 494.45001220703125,
+      "score_5d": -1.7963322167201998,
       "alignment": "5D_ONLY_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": -0.6230901704179143,
+        "contribution": -0.6123353075377415,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 191,
-      "symbol": "TATAPOWER",
-      "sector": "Power",
-      "last_close": 329.0,
-      "score_5d": -1.8731298921890143,
+      "symbol": "LICI",
+      "sector": "Financial Services",
+      "last_close": 412.0,
+      "score_5d": -1.7245787469321547,
       "alignment": "5D_ONLY_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "ret_20d_vol_xs_z",
-        "contribution": -0.690845384454192,
+        "feature": "sigma_20_xs_z",
+        "contribution": -0.6930650393527331,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 190,
-      "symbol": "INDUSTOWER",
-      "sector": "Telecommunication",
-      "last_close": 382.8500061035156,
-      "score_5d": -1.711088761504945,
+      "symbol": "BAJAJFINSV",
+      "sector": "Financial Services",
+      "last_close": 1890.9000244140625,
+      "score_5d": -1.694465131799859,
       "alignment": "5D_ONLY_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "dist_from_52w_high",
-        "contribution": -0.4602550997334772,
+        "feature": "ret_5d_vol_sec_z",
+        "contribution": -0.5061901932011905,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 189,
-      "symbol": "TCS",
-      "sector": "Information Technology",
-      "last_close": 2664.60009765625,
-      "score_5d": -1.6611763007531888,
-      "alignment": "ALIGNED_DOWN",
+      "symbol": "LTF",
+      "sector": "Financial Services",
+      "last_close": 269.0,
+      "score_5d": -1.6912880537405595,
+      "alignment": "5D_ONLY_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5096570257236736,
+        "feature": "dist_from_52w_high",
+        "contribution": -0.5192551029310002,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 188,
-      "symbol": "HCLTECH",
-      "sector": "Information Technology",
-      "last_close": 1512.0,
-      "score_5d": -1.610515230803795,
-      "alignment": "ALIGNED_DOWN",
+      "symbol": "HEROMOTOCO",
+      "sector": "Automobile and Auto Components",
+      "last_close": 5257.5,
+      "score_5d": -1.6304984703628072,
+      "alignment": "5D_ONLY_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.3817374801290475,
+        "feature": "deliv_per_z20",
+        "contribution": -0.6458637412141037,
         "direction": "bearish"
       }
     }
   ],
   "high_conviction_aligned": [
     {
-      "rank_5d": 4,
-      "symbol": "MAHABANK",
-      "sector": "Financial Services",
-      "last_close": 98.9000015258789,
-      "score_5d": 1.9778544582349233,
+      "rank_5d": 2,
+      "symbol": "MANKIND",
+      "sector": "Healthcare",
+      "last_close": 2805.0,
+      "score_5d": 2.7486071032740336,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": 0.6483505313971221,
+        "contribution": 1.3369171162532667,
+        "direction": "bullish"
+      }
+    },
+    {
+      "rank_5d": 4,
+      "symbol": "LAURUSLABS",
+      "sector": "Healthcare",
+      "last_close": 2775.0,
+      "score_5d": 2.1243315677941994,
+      "alignment": "ALIGNED_UP",
+      "signal_5d": "RISE",
+      "top_driver": {
+        "feature": "ret_252_20_vol_xs_z",
+        "contribution": 0.7340057204704237,
+        "direction": "bullish"
+      }
+    },
+    {
+      "rank_5d": 5,
+      "symbol": "MAHABANK",
+      "sector": "Financial Services",
+      "last_close": 103.9800033569336,
+      "score_5d": 2.086957927823548,
+      "alignment": "ALIGNED_UP",
+      "signal_5d": "RISE",
+      "top_driver": {
+        "feature": "dist_from_52w_high",
+        "contribution": 0.8534183277705378,
+        "direction": "bullish"
+      }
+    },
+    {
+      "rank_5d": 6,
+      "symbol": "DIVISLAB",
+      "sector": "Healthcare",
+      "last_close": 12895.0,
+      "score_5d": 1.7795569797279907,
+      "alignment": "ALIGNED_UP",
+      "signal_5d": "RISE",
+      "top_driver": {
+        "feature": "dist_from_52w_high",
+        "contribution": 0.8182710325761544,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 7,
-      "symbol": "MCX",
-      "sector": "Financial Services",
-      "last_close": 4072.0,
-      "score_5d": 1.7316811427419467,
+      "symbol": "GLENMARK",
+      "sector": "Healthcare",
+      "last_close": 2953.89990234375,
+      "score_5d": 1.6491918584775405,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "ret_20d_vol_xs_z",
-        "contribution": 0.6160408937668396,
+        "contribution": 0.6523256224188798,
+        "direction": "bullish"
+      }
+    },
+    {
+      "rank_5d": 8,
+      "symbol": "AUROPHARMA",
+      "sector": "Healthcare",
+      "last_close": 1900.0,
+      "score_5d": 1.6328602104441543,
+      "alignment": "ALIGNED_UP",
+      "signal_5d": "RISE",
+      "top_driver": {
+        "feature": "ret_252_20_vol_xs_z",
+        "contribution": 0.5559239620834786,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 9,
-      "symbol": "PHOENIXLTD",
-      "sector": "Realty",
-      "last_close": 2200.0,
-      "score_5d": 1.6485533260229743,
+      "symbol": "IDEA",
+      "sector": "Telecommunication",
+      "last_close": 11.34000015258789,
+      "score_5d": 1.6308490425678295,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "amihud_z60",
-        "contribution": 0.3214548219750182,
-        "direction": "bullish"
-      }
-    },
-    {
-      "rank_5d": 10,
-      "symbol": "GLENMARK",
-      "sector": "Healthcare",
-      "last_close": 2977.0,
-      "score_5d": 1.588432491681288,
-      "alignment": "ALIGNED_UP",
-      "signal_5d": "RISE",
-      "top_driver": {
-        "feature": "dist_from_52w_high",
-        "contribution": 0.8314599259437304,
-        "direction": "bullish"
+        "feature": "ret_20d_vol_xs_z",
+        "contribution": -0.8343142200428366,
+        "direction": "bearish"
       }
     },
     {
       "rank_5d": 11,
-      "symbol": "MOTILALOFS",
+      "symbol": "BANKINDIA",
       "sector": "Financial Services",
-      "last_close": 1223.9000244140625,
-      "score_5d": 1.5378448671829783,
+      "last_close": 173.11000061035156,
+      "score_5d": 1.6023098855751947,
+      "alignment": "ALIGNED_UP",
+      "signal_5d": "RISE",
+      "top_driver": {
+        "feature": "ret_20d_vol_xs_z",
+        "contribution": 0.562930329028514,
+        "direction": "bullish"
+      }
+    },
+    {
+      "rank_5d": 13,
+      "symbol": "ABB",
+      "sector": "Capital Goods",
+      "last_close": 7420.5,
+      "score_5d": 1.5602771741033206,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": 0.8228682675729541,
+        "contribution": 0.7038061190809137,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 14,
-      "symbol": "LAURUSLABS",
-      "sector": "Healthcare",
-      "last_close": 2752.0,
-      "score_5d": 1.4398078944902717,
+      "symbol": "KALYANKJIL",
+      "sector": "Consumer Durables",
+      "last_close": 689.0,
+      "score_5d": 1.397348695979454,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": 0.8595999980636428,
+        "contribution": 0.5305948926788364,
+        "direction": "bullish"
+      }
+    },
+    {
+      "rank_5d": 16,
+      "symbol": "BOSCHLTD",
+      "sector": "Automobile and Auto Components",
+      "last_close": 57700.0,
+      "score_5d": 1.3632957247103596,
+      "alignment": "ALIGNED_UP",
+      "signal_5d": "RISE",
+      "top_driver": {
+        "feature": "dist_from_52w_high",
+        "contribution": 0.941309481159577,
         "direction": "bullish"
       }
     },
     {
       "rank_5d": 20,
-      "symbol": "M&MFIN",
+      "symbol": "BAJAJHLDNG",
       "sector": "Financial Services",
-      "last_close": 276.79998779296875,
-      "score_5d": 1.2588905420247927,
+      "last_close": 12090.0,
+      "score_5d": 1.248998381497403,
       "alignment": "ALIGNED_UP",
       "signal_5d": "RISE",
       "top_driver": {
-        "feature": "max_dd_60d",
-        "contribution": 0.9611007877941726,
+        "feature": "dist_from_52w_high",
+        "contribution": 0.8207528614399107,
         "direction": "bullish"
       }
     },
     {
-      "rank_5d": 179,
-      "symbol": "HINDPETRO",
-      "sector": "Oil Gas & Consumable Fuels",
-      "last_close": 381.5,
-      "score_5d": -1.31304507840663,
+      "rank_5d": 178,
+      "symbol": "TATAPOWER",
+      "sector": "Power",
+      "last_close": 328.5,
+      "score_5d": -1.3993777191323797,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "deliv_per_z20",
-        "contribution": -0.43088989923750887,
+        "feature": "ret_20d_vol_xs_z",
+        "contribution": -0.5032609791654419,
         "direction": "bearish"
       }
     },
     {
-      "rank_5d": 181,
-      "symbol": "TRENT",
-      "sector": "Consumer Services",
-      "last_close": 3321.10009765625,
-      "score_5d": -1.3315765439363578,
+      "rank_5d": 179,
+      "symbol": "BRITANNIA",
+      "sector": "Fast Moving Consumer Goods",
+      "last_close": 4898.0,
+      "score_5d": -1.415988656045533,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": -0.4881428362659596,
+        "contribution": -0.42437541074483776,
         "direction": "bearish"
       }
     },
     {
-      "rank_5d": 184,
-      "symbol": "DMART",
-      "sector": "Consumer Services",
-      "last_close": 3512.0,
-      "score_5d": -1.3809545191060184,
+      "rank_5d": 182,
+      "symbol": "JIOFIN",
+      "sector": "Financial Services",
+      "last_close": 212.49000549316406,
+      "score_5d": -1.4826090998442945,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "deliv_per_z20",
-        "contribution": -0.3672211176103018,
-        "direction": "bearish"
-      }
-    },
-    {
-      "rank_5d": 188,
-      "symbol": "HCLTECH",
-      "sector": "Information Technology",
-      "last_close": 1512.0,
-      "score_5d": -1.610515230803795,
-      "alignment": "ALIGNED_DOWN",
-      "signal_5d": "FALL",
-      "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.3817374801290475,
-        "direction": "bearish"
-      }
-    },
-    {
-      "rank_5d": 189,
-      "symbol": "TCS",
-      "sector": "Information Technology",
-      "last_close": 2664.60009765625,
-      "score_5d": -1.6611763007531888,
-      "alignment": "ALIGNED_DOWN",
-      "signal_5d": "FALL",
-      "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5096570257236736,
+        "feature": "ret_20d_vol_xs_z",
+        "contribution": -0.6029807800059476,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 193,
-      "symbol": "INFY",
-      "sector": "Information Technology",
-      "last_close": 1221.9000244140625,
-      "score_5d": -2.338660891357683,
+      "symbol": "BPCL",
+      "sector": "Oil Gas & Consumable Fuels",
+      "last_close": 300.6000061035156,
+      "score_5d": -1.9142066466363477,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5261886717566913,
+        "feature": "dist_from_52w_high",
+        "contribution": -0.6066210129621233,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 194,
-      "symbol": "LTM",
-      "sector": "Information Technology",
-      "last_close": 4470.5,
-      "score_5d": -2.3761897755229744,
+      "symbol": "WAAREEENER",
+      "sector": "Capital Goods",
+      "last_close": 2376.0,
+      "score_5d": -2.0816700888143904,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "dist_from_52w_high",
-        "contribution": -0.4829709430789418,
+        "contribution": -0.7341264050335052,
         "direction": "bearish"
       }
     },
@@ -715,41 +757,41 @@
       "rank_5d": 195,
       "symbol": "IOC",
       "sector": "Oil Gas & Consumable Fuels",
-      "last_close": 145.0,
-      "score_5d": -2.3969408150124036,
+      "last_close": 145.97999572753906,
+      "score_5d": -2.239590752162911,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5260970336599935,
+        "contribution": -0.5432662181719073,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 196,
-      "symbol": "WIPRO",
-      "sector": "Information Technology",
-      "last_close": 200.89999389648438,
-      "score_5d": -2.6701911958396285,
+      "symbol": "HINDPETRO",
+      "sector": "Oil Gas & Consumable Fuels",
+      "last_close": 389.95001220703125,
+      "score_5d": -2.443311313665789,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
-        "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.5940634845231404,
+        "feature": "dist_from_52w_high",
+        "contribution": -0.6363906328070473,
         "direction": "bearish"
       }
     },
     {
       "rank_5d": 197,
-      "symbol": "ONGC",
-      "sector": "Oil Gas & Consumable Fuels",
-      "last_close": 225.97999572753906,
-      "score_5d": -3.5155169565485034,
+      "symbol": "HDFCLIFE",
+      "sector": "Financial Services",
+      "last_close": 602.2000122070312,
+      "score_5d": -2.680498387590595,
       "alignment": "ALIGNED_DOWN",
       "signal_5d": "FALL",
       "top_driver": {
         "feature": "ret_5d_vol_xs_z",
-        "contribution": -0.8090562550587781,
+        "contribution": -0.6515512592701076,
         "direction": "bearish"
       }
     }
@@ -759,8 +801,8 @@
     "RISE": 20,
     "FALL": 20,
     "NEUTRAL": 157,
-    "ALIGNED_UP": 7,
-    "ALIGNED_DOWN": 10
+    "ALIGNED_UP": 12,
+    "ALIGNED_DOWN": 8
   },
   "signal_counts": {
     "FLAT": 157,
@@ -769,113 +811,247 @@
   },
   "portfolio": {
     "weights": {
-      "MAHABANK": 0.047534708440794486,
-      "M&MFIN": 0.0674891918459453,
-      "GLENMARK": 0.1,
-      "MCX": 0.03570245933136672,
-      "LAURUSLABS": 0.07472583320113714,
-      "APARINDS": 0.08397098806128359,
-      "BAJAJHLDNG": 0.03661853036107191,
-      "POLICYBZR": 0.031954607093715004,
-      "IREDA": 0.03070050292710657,
-      "DIVISLAB": 0.07527416679886287,
-      "CONCOR": 0.10000000066553993,
-      "KALYANKJIL": 0.05936983985805832,
-      "KEI": 0.10000000066553993,
-      "EXIDEIND": 0.08437565391585199,
-      "PRESTIGE": 0.07228351683372634
+      "LAURUSLABS": 0.027722857556788983,
+      "MAHABANK": 0.06439531096996863,
+      "BAJAJHLDNG": 0.05800614548043962,
+      "APARINDS": 0.10000000097787441,
+      "DIVISLAB": 0.04457709615208601,
+      "BOSCHLTD": 0.10000000097787441,
+      "GLENMARK": 0.043972874271295995,
+      "MCX": 0.0606850451944483,
+      "KALYANKJIL": 0.0780621644321644,
+      "BANKINDIA": 0.06691349835514343,
+      "MANKIND": 0.07859179340092999,
+      "PRESTIGE": 0.07407510311391761,
+      "AUROPHARMA": 0.055135378618899056,
+      "SWIGGY": 0.047862729520294564,
+      "ABB": 0.10000000097787441
     },
     "sector_totals": {
-      "Financial Services": 0.24999999999999997,
       "Healthcare": 0.25,
-      "Capital Goods": 0.18397098872682352,
-      "Services": 0.10000000066553993,
-      "Consumer Durables": 0.05936983985805832,
-      "Automobile and Auto Components": 0.08437565391585199,
-      "Realty": 0.07228351683372634
+      "Financial Services": 0.25,
+      "Capital Goods": 0.20000000195574882,
+      "Automobile and Auto Components": 0.10000000097787441,
+      "Consumer Durables": 0.0780621644321644,
+      "Realty": 0.07407510311391761,
+      "Consumer Services": 0.047862729520294564
     },
     "members": [
+      "LAURUSLABS",
       "MAHABANK",
-      "M&MFIN",
+      "BAJAJHLDNG",
+      "APARINDS",
+      "DIVISLAB",
+      "BOSCHLTD",
       "GLENMARK",
       "MCX",
-      "LAURUSLABS",
-      "APARINDS",
-      "BAJAJHLDNG",
-      "POLICYBZR",
-      "IREDA",
-      "DIVISLAB",
-      "CONCOR",
       "KALYANKJIL",
-      "KEI",
-      "EXIDEIND",
-      "PRESTIGE"
+      "BANKINDIA",
+      "MANKIND",
+      "PRESTIGE",
+      "AUROPHARMA",
+      "SWIGGY",
+      "ABB"
     ],
     "caps": {
       "max_stock_weight": 0.1,
       "max_sector_weight": 0.25,
-      "max_stock_weight_realised": 0.10000000066553993,
+      "max_stock_weight_realised": 0.10000000097787441,
       "max_sector_weight_realised": 0.25,
       "converged": true
     },
     "uncapped_inverse_vol_weights": {
-      "MAHABANK": 0.0680335599741051,
-      "M&MFIN": 0.07387832928872018,
-      "GLENMARK": 0.07387832928872018,
-      "MCX": 0.0510987757749459,
-      "LAURUSLABS": 0.07387832928872018,
-      "APARINDS": 0.07387832928872018,
-      "BAJAJHLDNG": 0.05240989296455934,
-      "POLICYBZR": 0.045734701010462085,
-      "IREDA": 0.04393977738872578,
-      "DIVISLAB": 0.07387832928872018,
-      "CONCOR": 0.07387832928872018,
-      "KALYANKJIL": 0.07387832928872018,
-      "KEI": 0.07387832928872018,
-      "EXIDEIND": 0.07387832928872018,
-      "PRESTIGE": 0.07387832928872018
+      "LAURUSLABS": 0.03843150549171386,
+      "MAHABANK": 0.06990115672027605,
+      "BAJAJHLDNG": 0.06990115672027605,
+      "APARINDS": 0.06990115672027605,
+      "DIVISLAB": 0.06179611578872096,
+      "BOSCHLTD": 0.06990115672027605,
+      "GLENMARK": 0.060958498076252914,
+      "MCX": 0.06990115672027605,
+      "KALYANKJIL": 0.06990115672027605,
+      "BANKINDIA": 0.06990115672027605,
+      "MANKIND": 0.06990115672027605,
+      "PRESTIGE": 0.06990115672027605,
+      "AUROPHARMA": 0.06990115672027605,
+      "SWIGGY": 0.06990115672027605,
+      "ABB": 0.06990115672027605
     },
     "uncapped_sector_totals": {
-      "Financial Services": 0.3350950364015184,
-      "Healthcare": 0.22163498786616054,
-      "Capital Goods": 0.14775665857744036,
-      "Services": 0.07387832928872018,
-      "Consumer Durables": 0.07387832928872018,
-      "Automobile and Auto Components": 0.07387832928872018,
-      "Realty": 0.07387832928872018
+      "Healthcare": 0.30098843279723986,
+      "Financial Services": 0.2796046268811042,
+      "Capital Goods": 0.1398023134405521,
+      "Automobile and Auto Components": 0.06990115672027605,
+      "Consumer Durables": 0.06990115672027605,
+      "Realty": 0.06990115672027605,
+      "Consumer Services": 0.06990115672027605
     },
-    "uncapped_max_sector_weight": 0.3350950364015184
+    "uncapped_max_sector_weight": 0.30098843279723986
   },
   "ledger": {
-    "appended": 0,
-    "already_present": true,
-    "reason": "2026-12-07 is already in the ledger",
-    "ledger_rows": 394
+    "appended": 197,
+    "already_present": false,
+    "decision_date": "2026-12-14",
+    "entry_open_date": "2026-12-15",
+    "exit_open_date": "2027-01-12",
+    "exit_open_date_h5": "2026-12-22",
+    "dates_projected": true,
+    "calendar_end": "2026-12-14",
+    "backup": {
+      "backed_up": 197,
+      "backup_lines": 591,
+      "backup_path": "results\\live_shadow_ledger_backup.jsonl"
+    },
+    "ledger_rows": 591,
+    "distinct_decision_dates": 3
   },
   "reconciliation": {
-    "resolved_now": 0,
+    "resolved_now": 197,
     "by_horizon": {
       "h20": 0,
-      "h5": 0
+      "h5": 197
     },
-    "still_pending": 788,
+    "still_pending": 985,
     "pending_by_horizon": {
-      "h20": 394,
+      "h20": 591,
       "h5": 394
     },
-    "ledger_rows": 394,
+    "ledger_rows": 591,
     "resolved_total_h20": 0,
-    "resolved_total_h5": 0,
+    "resolved_total_h5": 197,
     "resolved_total": 0
   },
-  "shadow_metrics_status": "PENDING",
+  "shadow_metrics_status": "MEASURED",
   "health": {
     "status": "WARN",
     "warnings": [
-      "feature drift over its gate (PSI > 0.20 for cross-sectional columns, |shift| > 4 sigmas for session-level columns): amihud_z60, atr_pct_14, dist_from_sma_50, intraday_clv, log_turnover_z20, overnight_gap_z20, ret_1d_vol, sigma_60"
+      "feature drift over its gate (PSI > 0.20 for cross-sectional columns, |shift| > 4 sigmas for session-level columns): amihud_z60, dist_from_sma_50, intraday_clv, overnight_gap_z20, sigma_60, vol_ratio_20_60, vol_ratio_5_60"
     ],
     "blocking": false,
-    "book_vol": 19.53478162881085
+    "book_vol": 18.42715937614763
   },
-  "touch_log_untouched": true
+  "touch_log_untouched": true,
+  "challenger_b": {
+    "decision_date": "2026-12-14",
+    "eligible": 197,
+    "top15": [
+      {
+        "rank_b": 1,
+        "symbol": "BAJAJHLDNG",
+        "sector": "Financial Services",
+        "score_b": 2.707785713887873,
+        "target_weight_b": 0.043774643752193615
+      },
+      {
+        "rank_b": 2,
+        "symbol": "GODFRYPHLP",
+        "sector": "Fast Moving Consumer Goods",
+        "score_b": 2.361105819471252,
+        "target_weight_b": 0.04911053315087521
+      },
+      {
+        "rank_b": 3,
+        "symbol": "CONCOR",
+        "sector": "Services",
+        "score_b": 2.188582114604788,
+        "target_weight_b": 0.1000000003201772
+      },
+      {
+        "rank_b": 4,
+        "symbol": "IREDA",
+        "sector": "Financial Services",
+        "score_b": 1.8441797930665247,
+        "target_weight_b": 0.04115269647608759
+      },
+      {
+        "rank_b": 5,
+        "symbol": "NLCINDIA",
+        "sector": "Power",
+        "score_b": 1.8056961231512452,
+        "target_weight_b": 0.06989488323299878
+      },
+      {
+        "rank_b": 6,
+        "symbol": "M&MFIN",
+        "sector": "Financial Services",
+        "score_b": 1.5337667472191816,
+        "target_weight_b": 0.08395966469360053
+      },
+      {
+        "rank_b": 7,
+        "symbol": "ATGL",
+        "sector": "Oil Gas & Consumable Fuels",
+        "score_b": 1.5062764523357761,
+        "target_weight_b": 0.1000000003201772
+      },
+      {
+        "rank_b": 8,
+        "symbol": "SRF",
+        "sector": "Chemicals",
+        "score_b": 1.4890187476861474,
+        "target_weight_b": 0.08178777444034044
+      },
+      {
+        "rank_b": 9,
+        "symbol": "IRCTC",
+        "sector": "Consumer Services",
+        "score_b": 1.2853207818396712,
+        "target_weight_b": 0.1000000003201772
+      },
+      {
+        "rank_b": 10,
+        "symbol": "PHOENIXLTD",
+        "sector": "Realty",
+        "score_b": 1.2701432395510375,
+        "target_weight_b": 0.058281087639830725
+      },
+      {
+        "rank_b": 11,
+        "symbol": "BANKINDIA",
+        "sector": "Financial Services",
+        "score_b": 1.2359524000250994,
+        "target_weight_b": 0.05049662459811486
+      },
+      {
+        "rank_b": 12,
+        "symbol": "GODREJPROP",
+        "sector": "Realty",
+        "score_b": 1.2307973956635456,
+        "target_weight_b": 0.052174392587612195
+      },
+      {
+        "rank_b": 13,
+        "symbol": "OBEROIRLTY",
+        "sector": "Realty",
+        "score_b": 1.2182640902466937,
+        "target_weight_b": 0.06520927029957072
+      },
+      {
+        "rank_b": 14,
+        "symbol": "PRESTIGE",
+        "sector": "Realty",
+        "score_b": 1.2136266656852222,
+        "target_weight_b": 0.04007649612982334
+      },
+      {
+        "rank_b": 15,
+        "symbol": "VMM",
+        "sector": "Consumer Services",
+        "score_b": 1.211844203813294,
+        "target_weight_b": 0.06408193203842044
+      }
+    ],
+    "ledger_b": {
+      "appended": 197,
+      "already_present": false,
+      "decision_date": "2026-12-14",
+      "entry_open_date": "2026-12-15",
+      "exit_open_date": "2027-01-12",
+      "backup": {
+        "backed_up": 197,
+        "backup_lines": 394
+      },
+      "ledger_b_rows": 394
+    }
+  }
 }

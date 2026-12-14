@@ -1,15 +1,13 @@
 {
-  "status": "PENDING",
-  "rows": 394,
-  "pending": 394,
-  "ledger_rows": 394,
+  "status": "MEASURED",
+  "as_of": "2026-12-14",
+  "ledger_rows": 591,
   "resolved_rows": 0,
-  "pending_rows": 394,
-  "resolved_rows_h5": 0,
+  "pending_rows": 591,
+  "resolved_rows_h5": 197,
   "pending_rows_h5": 394,
-  "distinct_decision_dates": 2,
-  "resolved": 0,
-  "realised_h5": {
+  "distinct_decision_dates": 3,
+  "realised": {
     "n_dates": 0,
     "min_cross_section": 20,
     "dates_below_min_cross_section": [],
@@ -19,7 +17,37 @@
     "q5_minus_q1_bps_mean": null,
     "icir": null
   },
-  "per_day_h5": [],
-  "note": "no decision date has a fully traded horizon yet; the 5-day call grades six sessions after its decision date and the 20-day book twenty-one",
-  "generated_at": "2026-12-07T18:25:19.260273+00:00"
+  "realised_h5": {
+    "n_dates": 1,
+    "min_cross_section": 20,
+    "dates_below_min_cross_section": [],
+    "rank_ic_mean": 0.09425865408461494,
+    "rolling_20d_rank_ic": 0.09425865408461494,
+    "rolling_60d_rank_ic": 0.09425865408461494,
+    "q5_minus_q1_bps_mean": null,
+    "icir": null,
+    "directional_hit_rate": 0.5,
+    "rise_fall_counts": {
+      "RISE": 20,
+      "FALL": 20,
+      "NEUTRAL": 157
+    }
+  },
+  "paper_equity": {
+    "curve": [],
+    "note": "no resolved decision dates"
+  },
+  "per_day": [],
+  "per_day_h5": [
+    {
+      "date": "2026-12-14",
+      "n": 197,
+      "rank_ic": 0.09425865408461494
+    }
+  ],
+  "thin_dates": {
+    "h20": [],
+    "h5": []
+  },
+  "generated_at": "2026-12-14T14:07:11.304305+00:00"
 }

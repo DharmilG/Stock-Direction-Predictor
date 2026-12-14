@@ -1,0 +1,22 @@
+{
+  "schema": "v25-pit-fundamentals-v1",
+  "generated_at": "2026-12-14T14:51:05.194650+00:00",
+  "rows": 4291,
+  "symbols": 186,
+  "failures": [],
+  "period_range": [
+    "2018-12-31",
+    "2024-12-31"
+  ],
+  "field_non_null_frac": {
+    "revenue": 0.9734327662549522,
+    "operating_profit": 0.9734327662549522,
+    "net_profit": 0.9734327662549522,
+    "eps_basic": 0.973199720344908
+  },
+  "pit_violations_decision_before_period_end_plus_1": 0,
+  "source_limitation": "the NSE financial-results API in this environment contains no filing broadcast after 2025-01-23; the latest quarter available is period_end 2024-12-31. Sessions after ~2025-06 therefore carry that quarter as stale (is_stale_filing), which is flagged rather than hidden",
+  "outputs": {
+    "fundamentals_path": "data\\v25\\pit_fundamentals_nifty200.parquet"
+  }
+}
