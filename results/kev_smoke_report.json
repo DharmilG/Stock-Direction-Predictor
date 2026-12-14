@@ -1,0 +1,1170 @@
+{
+  "schema": "kev-smoke-v1",
+  "endpoint": {
+    "tags_http": 200,
+    "models": [
+      "kev-4b:latest",
+      "qwen3:8b"
+    ],
+    "kev_registered": true
+  },
+  "model": "kev-4b",
+  "n_requested": 25,
+  "n_scored": 25,
+  "n_failed": 0,
+  "failure_rate": 0.0,
+  "latency_ms_mean": 544.4036640028935,
+  "peak_vram_mb": 5597.0,
+  "questions": [
+    "earnings_or_guidance_surprise",
+    "catalyst_direction",
+    "materiality",
+    "governance_or_regulatory_risk",
+    "catalyst_type"
+  ],
+  "samples": [
+    {
+      "symbol": "ICICIBANK.NS",
+      "published_utc": "2020-01-01 03:25:00",
+      "subject": "Updates",
+      "latency_ms": 1042.0,
+      "earnings_surprise_level": 3.002265413489828,
+      "earnings_surprise_probs": {
+        "0": 0.003513879817745777,
+        "1": 0.008536774807957174,
+        "2": 0.974186301419171,
+        "3": 0.009696139976975082,
+        "4": 0.004066903978150906
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.01723690415097083,
+        "mildly_positive": 0.07107405109191242,
+        "neutral": 0.8710245926274597,
+        "mildly_negative": 0.030288314538362622,
+        "strongly_negative": 0.01037613759129449
+      },
+      "materiality_prob": 0.2440186050724651,
+      "governance_risk_prob": 0.2611952017008893,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.025549524021101055,
+        "order_or_contract_win": 0.012390527304381895,
+        "capex_or_expansion": 0.014312769139359782,
+        "ma_or_demerger": 0.031424924522114726,
+        "capital_action": 0.0978699265041768,
+        "regulatory_or_governance": 0.09372321697246362,
+        "routine_compliance": 0.7247291115364021
+      },
+      "usage": {
+        "input_tokens": 592,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TITAN.NS",
+      "published_utc": "2020-01-01 03:37:00",
+      "subject": "Credit Rating",
+      "latency_ms": 489.3,
+      "earnings_surprise_level": 3.460072503208951,
+      "earnings_surprise_probs": {
+        "0": 0.003511101303132736,
+        "1": 0.005269381955683793,
+        "2": 0.6619687856539102,
+        "3": 0.18613737440364542,
+        "4": 0.1431133566836278
+      },
+      "catalyst_direction": "mildly_positive",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.3957371926267454,
+        "mildly_positive": 0.473141227639449,
+        "neutral": 0.12753679006779867,
+        "mildly_negative": 0.0021912949693863016,
+        "strongly_negative": 0.0013934946966207094
+      },
+      "materiality_prob": 0.49724935900676637,
+      "governance_risk_prob": 0.11183925314138593,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.07039839872612048,
+        "order_or_contract_win": 0.058986711915501436,
+        "capex_or_expansion": 0.061442034712626596,
+        "ma_or_demerger": 0.08477176369479256,
+        "capital_action": 0.13182232658019744,
+        "regulatory_or_governance": 0.1072096922391837,
+        "routine_compliance": 0.4853690721315779
+      },
+      "usage": {
+        "input_tokens": 562,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "MARUTI.NS",
+      "published_utc": "2020-01-01 05:32:00",
+      "subject": "Press Release",
+      "latency_ms": 500.7,
+      "earnings_surprise_level": 3.0859642965177465,
+      "earnings_surprise_probs": {
+        "0": 0.01319070669976722,
+        "1": 0.04012487673965474,
+        "2": 0.847161919284723,
+        "3": 0.046574407894774066,
+        "4": 0.052948089381080934
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.10351192487904146,
+        "mildly_positive": 0.18586942306020154,
+        "neutral": 0.6540362162882529,
+        "mildly_negative": 0.035076185030161404,
+        "strongly_negative": 0.021506250742342605
+      },
+      "materiality_prob": 0.6688612854738393,
+      "governance_risk_prob": 0.2438188751369142,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.25712186482389543,
+        "order_or_contract_win": 0.07296938667981438,
+        "capex_or_expansion": 0.03201437290564452,
+        "ma_or_demerger": 0.030209699405642845,
+        "capital_action": 0.02334671629560511,
+        "regulatory_or_governance": 0.05992164554737144,
+        "routine_compliance": 0.5244163143420263
+      },
+      "usage": {
+        "input_tokens": 602,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TCS.NS",
+      "published_utc": "2020-01-01 06:30:00",
+      "subject": "Press Release",
+      "latency_ms": 508.1,
+      "earnings_surprise_level": 3.01368459363309,
+      "earnings_surprise_probs": {
+        "0": 0.0024392902155885294,
+        "1": 0.004592451891265518,
+        "2": 0.9757329359227936,
+        "3": 0.011315017985171885,
+        "4": 0.005920303985180289
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.04933246008645934,
+        "mildly_positive": 0.2693601848853718,
+        "neutral": 0.6586200360556341,
+        "mildly_negative": 0.015751205880046006,
+        "strongly_negative": 0.006936113092488843
+      },
+      "materiality_prob": 0.1872847761332373,
+      "governance_risk_prob": 0.12774735020424996,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.02466256561437778,
+        "order_or_contract_win": 0.3121115398311044,
+        "capex_or_expansion": 0.05638288398501463,
+        "ma_or_demerger": 0.051277824305218656,
+        "capital_action": 0.016008136509006902,
+        "regulatory_or_governance": 0.04596420743562045,
+        "routine_compliance": 0.4935928423196573
+      },
+      "usage": {
+        "input_tokens": 627,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "HINDUNILVR.NS",
+      "published_utc": "2020-01-01 07:18:00",
+      "subject": "Change in Director(s)",
+      "latency_ms": 531.6,
+      "earnings_surprise_level": 2.998121445301512,
+      "earnings_surprise_probs": {
+        "0": 0.0018368120938548874,
+        "1": 0.00483704869741015,
+        "2": 0.9885068798953712,
+        "3": 0.0030064004400957357,
+        "4": 0.0018128588732680255
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.013459036055259561,
+        "mildly_positive": 0.020181764976872487,
+        "neutral": 0.8555106367320866,
+        "mildly_negative": 0.08089350783022002,
+        "strongly_negative": 0.029955054405561544
+      },
+      "materiality_prob": 0.6086718983004696,
+      "governance_risk_prob": 0.49874262096927674,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.01092498351654079,
+        "order_or_contract_win": 0.013466178085505535,
+        "capex_or_expansion": 0.012385901792126492,
+        "ma_or_demerger": 0.11697827845412397,
+        "capital_action": 0.023540662619653693,
+        "regulatory_or_governance": 0.29892633403127394,
+        "routine_compliance": 0.5237776615007755
+      },
+      "usage": {
+        "input_tokens": 512,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "all_scored": [
+    {
+      "symbol": "ICICIBANK.NS",
+      "published_utc": "2020-01-01 03:25:00",
+      "subject": "Updates",
+      "latency_ms": 1042.0,
+      "earnings_surprise_level": 3.002265413489828,
+      "earnings_surprise_probs": {
+        "0": 0.003513879817745777,
+        "1": 0.008536774807957174,
+        "2": 0.974186301419171,
+        "3": 0.009696139976975082,
+        "4": 0.004066903978150906
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.01723690415097083,
+        "mildly_positive": 0.07107405109191242,
+        "neutral": 0.8710245926274597,
+        "mildly_negative": 0.030288314538362622,
+        "strongly_negative": 0.01037613759129449
+      },
+      "materiality_prob": 0.2440186050724651,
+      "governance_risk_prob": 0.2611952017008893,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.025549524021101055,
+        "order_or_contract_win": 0.012390527304381895,
+        "capex_or_expansion": 0.014312769139359782,
+        "ma_or_demerger": 0.031424924522114726,
+        "capital_action": 0.0978699265041768,
+        "regulatory_or_governance": 0.09372321697246362,
+        "routine_compliance": 0.7247291115364021
+      },
+      "usage": {
+        "input_tokens": 592,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TITAN.NS",
+      "published_utc": "2020-01-01 03:37:00",
+      "subject": "Credit Rating",
+      "latency_ms": 489.3,
+      "earnings_surprise_level": 3.460072503208951,
+      "earnings_surprise_probs": {
+        "0": 0.003511101303132736,
+        "1": 0.005269381955683793,
+        "2": 0.6619687856539102,
+        "3": 0.18613737440364542,
+        "4": 0.1431133566836278
+      },
+      "catalyst_direction": "mildly_positive",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.3957371926267454,
+        "mildly_positive": 0.473141227639449,
+        "neutral": 0.12753679006779867,
+        "mildly_negative": 0.0021912949693863016,
+        "strongly_negative": 0.0013934946966207094
+      },
+      "materiality_prob": 0.49724935900676637,
+      "governance_risk_prob": 0.11183925314138593,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.07039839872612048,
+        "order_or_contract_win": 0.058986711915501436,
+        "capex_or_expansion": 0.061442034712626596,
+        "ma_or_demerger": 0.08477176369479256,
+        "capital_action": 0.13182232658019744,
+        "regulatory_or_governance": 0.1072096922391837,
+        "routine_compliance": 0.4853690721315779
+      },
+      "usage": {
+        "input_tokens": 562,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "MARUTI.NS",
+      "published_utc": "2020-01-01 05:32:00",
+      "subject": "Press Release",
+      "latency_ms": 500.7,
+      "earnings_surprise_level": 3.0859642965177465,
+      "earnings_surprise_probs": {
+        "0": 0.01319070669976722,
+        "1": 0.04012487673965474,
+        "2": 0.847161919284723,
+        "3": 0.046574407894774066,
+        "4": 0.052948089381080934
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.10351192487904146,
+        "mildly_positive": 0.18586942306020154,
+        "neutral": 0.6540362162882529,
+        "mildly_negative": 0.035076185030161404,
+        "strongly_negative": 0.021506250742342605
+      },
+      "materiality_prob": 0.6688612854738393,
+      "governance_risk_prob": 0.2438188751369142,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.25712186482389543,
+        "order_or_contract_win": 0.07296938667981438,
+        "capex_or_expansion": 0.03201437290564452,
+        "ma_or_demerger": 0.030209699405642845,
+        "capital_action": 0.02334671629560511,
+        "regulatory_or_governance": 0.05992164554737144,
+        "routine_compliance": 0.5244163143420263
+      },
+      "usage": {
+        "input_tokens": 602,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TCS.NS",
+      "published_utc": "2020-01-01 06:30:00",
+      "subject": "Press Release",
+      "latency_ms": 508.1,
+      "earnings_surprise_level": 3.01368459363309,
+      "earnings_surprise_probs": {
+        "0": 0.0024392902155885294,
+        "1": 0.004592451891265518,
+        "2": 0.9757329359227936,
+        "3": 0.011315017985171885,
+        "4": 0.005920303985180289
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.04933246008645934,
+        "mildly_positive": 0.2693601848853718,
+        "neutral": 0.6586200360556341,
+        "mildly_negative": 0.015751205880046006,
+        "strongly_negative": 0.006936113092488843
+      },
+      "materiality_prob": 0.1872847761332373,
+      "governance_risk_prob": 0.12774735020424996,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.02466256561437778,
+        "order_or_contract_win": 0.3121115398311044,
+        "capex_or_expansion": 0.05638288398501463,
+        "ma_or_demerger": 0.051277824305218656,
+        "capital_action": 0.016008136509006902,
+        "regulatory_or_governance": 0.04596420743562045,
+        "routine_compliance": 0.4935928423196573
+      },
+      "usage": {
+        "input_tokens": 627,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "HINDUNILVR.NS",
+      "published_utc": "2020-01-01 07:18:00",
+      "subject": "Change in Director(s)",
+      "latency_ms": 531.6,
+      "earnings_surprise_level": 2.998121445301512,
+      "earnings_surprise_probs": {
+        "0": 0.0018368120938548874,
+        "1": 0.00483704869741015,
+        "2": 0.9885068798953712,
+        "3": 0.0030064004400957357,
+        "4": 0.0018128588732680255
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.013459036055259561,
+        "mildly_positive": 0.020181764976872487,
+        "neutral": 0.8555106367320866,
+        "mildly_negative": 0.08089350783022002,
+        "strongly_negative": 0.029955054405561544
+      },
+      "materiality_prob": 0.6086718983004696,
+      "governance_risk_prob": 0.49874262096927674,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.01092498351654079,
+        "order_or_contract_win": 0.013466178085505535,
+        "capex_or_expansion": 0.012385901792126492,
+        "ma_or_demerger": 0.11697827845412397,
+        "capital_action": 0.023540662619653693,
+        "regulatory_or_governance": 0.29892633403127394,
+        "routine_compliance": 0.5237776615007755
+      },
+      "usage": {
+        "input_tokens": 512,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "ASIANPAINT.NS",
+      "published_utc": "2020-01-01 08:11:00",
+      "subject": "Updates",
+      "latency_ms": 570.4,
+      "earnings_surprise_level": 3.0005176634463915,
+      "earnings_surprise_probs": {
+        "0": 0.0013278141853517336,
+        "1": 0.0018429766180183189,
+        "2": 0.9932301351132421,
+        "3": 0.0021818797316628556,
+        "4": 0.0014171943517251482
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.010998565780683289,
+        "mildly_positive": 0.0314751301801759,
+        "neutral": 0.9199300295450625,
+        "mildly_negative": 0.025696532874022317,
+        "strongly_negative": 0.011899741620055781
+      },
+      "materiality_prob": 0.42179557924613426,
+      "governance_risk_prob": 0.26103708284166194,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.010505821957495507,
+        "order_or_contract_win": 0.01033138059525956,
+        "capex_or_expansion": 0.008357312621863986,
+        "ma_or_demerger": 0.033252011345073745,
+        "capital_action": 0.033149583380203296,
+        "regulatory_or_governance": 0.15125033179036432,
+        "routine_compliance": 0.7531535583097395
+      },
+      "usage": {
+        "input_tokens": 1107,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "SHRIRAMFIN.NS",
+      "published_utc": "2020-01-01 09:26:00",
+      "subject": "Updates",
+      "latency_ms": 695.3,
+      "earnings_surprise_level": 3.0090612377977317,
+      "earnings_surprise_probs": {
+        "0": 0.001440811387193107,
+        "1": 0.005173706762898371,
+        "2": 0.9805642432108179,
+        "3": 0.008525909943164435,
+        "4": 0.004295328695926061
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.012184743797182129,
+        "mildly_positive": 0.06977388844702236,
+        "neutral": 0.903434144085893,
+        "mildly_negative": 0.011003539080167336,
+        "strongly_negative": 0.003603684589735075
+      },
+      "materiality_prob": 0.22532934680029476,
+      "governance_risk_prob": 0.2801547627487306,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.010258003653415622,
+        "order_or_contract_win": 0.006915568799476563,
+        "capex_or_expansion": 0.004631501974653586,
+        "ma_or_demerger": 0.011044738739741424,
+        "capital_action": 0.09816905592830437,
+        "regulatory_or_governance": 0.05563606310520756,
+        "routine_compliance": 0.8133450677992009
+      },
+      "usage": {
+        "input_tokens": 1052,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "POWERGRID.NS",
+      "published_utc": "2020-01-01 09:28:00",
+      "subject": "Registrar & Share Transfer Agent Update",
+      "latency_ms": 534.6,
+      "earnings_surprise_level": 3.005531579509773,
+      "earnings_surprise_probs": {
+        "0": 0.0026221032124354735,
+        "1": 0.005607910116543418,
+        "2": 0.9792494613313065,
+        "3": 0.008657354628242148,
+        "4": 0.003863170711472499
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.020639932130979408,
+        "mildly_positive": 0.10891765827603564,
+        "neutral": 0.8277873479158117,
+        "mildly_negative": 0.030088717975176368,
+        "strongly_negative": 0.012566343701996982
+      },
+      "materiality_prob": 0.2871120802801364,
+      "governance_risk_prob": 0.24143908139616815,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.02422453138423898,
+        "order_or_contract_win": 0.03526277372455945,
+        "capex_or_expansion": 0.023573865386436056,
+        "ma_or_demerger": 0.07434713986114234,
+        "capital_action": 0.12573744429683664,
+        "regulatory_or_governance": 0.09931008493893262,
+        "routine_compliance": 0.6175441604078539
+      },
+      "usage": {
+        "input_tokens": 497,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "EICHERMOT.NS",
+      "published_utc": "2020-01-01 11:07:00",
+      "subject": "Monthly Business Updates",
+      "latency_ms": 528.1,
+      "earnings_surprise_level": 3.0307705746539666,
+      "earnings_surprise_probs": {
+        "0": 0.011243291509822072,
+        "1": 0.023011222532978527,
+        "2": 0.9140252417494772,
+        "3": 0.027172108208855374,
+        "4": 0.02454813599886685
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.02192770929250507,
+        "mildly_positive": 0.06594572391750506,
+        "neutral": 0.8652613214580979,
+        "mildly_negative": 0.031073698918216354,
+        "strongly_negative": 0.015791546413675847
+      },
+      "materiality_prob": 0.37162249806063097,
+      "governance_risk_prob": 0.19240755111373695,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.14577949327055692,
+        "order_or_contract_win": 0.05740923375677808,
+        "capex_or_expansion": 0.04006242227793357,
+        "ma_or_demerger": 0.02812285617113091,
+        "capital_action": 0.021750172594671293,
+        "regulatory_or_governance": 0.058670908114466264,
+        "routine_compliance": 0.648204913814463
+      },
+      "usage": {
+        "input_tokens": 517,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TMPV.NS",
+      "published_utc": "2020-01-01 13:28:00",
+      "subject": "Press Release",
+      "latency_ms": 522.3,
+      "earnings_surprise_level": 3.0576534706734155,
+      "earnings_surprise_probs": {
+        "0": 0.017673613092737836,
+        "1": 0.044950281522858404,
+        "2": 0.8467246893049789,
+        "3": 0.04335185377709934,
+        "4": 0.04729956230232535
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.09284895785462181,
+        "mildly_positive": 0.1524288044235026,
+        "neutral": 0.6676703828592969,
+        "mildly_negative": 0.05501145316866884,
+        "strongly_negative": 0.03204040169390982
+      },
+      "materiality_prob": 0.6656519922341353,
+      "governance_risk_prob": 0.23935383102465538,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.24435034067982017,
+        "order_or_contract_win": 0.09125379487832967,
+        "capex_or_expansion": 0.03543986459034452,
+        "ma_or_demerger": 0.034495770207363295,
+        "capital_action": 0.022217329771682767,
+        "regulatory_or_governance": 0.05413041662567619,
+        "routine_compliance": 0.5181124832467834
+      },
+      "usage": {
+        "input_tokens": 607,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "COALINDIA.NS",
+      "published_utc": "2020-01-01 15:56:00",
+      "subject": "Updates",
+      "latency_ms": 514.6,
+      "earnings_surprise_level": 3.043543218110171,
+      "earnings_surprise_probs": {
+        "0": 0.008869481606050032,
+        "1": 0.01774588164432217,
+        "2": 0.9198578595017698,
+        "3": 0.028025491529122745,
+        "4": 0.025501285718735226
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.0466952447611162,
+        "mildly_positive": 0.11871227451240984,
+        "neutral": 0.7845968514623238,
+        "mildly_negative": 0.03101881981163464,
+        "strongly_negative": 0.018976809452515436
+      },
+      "materiality_prob": 0.6199420240249777,
+      "governance_risk_prob": 0.1970590092420017,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.23406709966682088,
+        "order_or_contract_win": 0.06612840770782916,
+        "capex_or_expansion": 0.03941137811228002,
+        "ma_or_demerger": 0.024990576979020785,
+        "capital_action": 0.01919957369551437,
+        "regulatory_or_governance": 0.05979208669698078,
+        "routine_compliance": 0.556410877141554
+      },
+      "usage": {
+        "input_tokens": 647,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "APOLLOHOSP.NS",
+      "published_utc": "2020-01-02 03:35:00",
+      "subject": "Updates",
+      "latency_ms": 514.3,
+      "earnings_surprise_level": 2.9994866321239018,
+      "earnings_surprise_probs": {
+        "0": 0.004571929014368757,
+        "1": 0.007595293152006632,
+        "2": 0.9769017393090105,
+        "3": 0.005636293744582929,
+        "4": 0.005294744780031282
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.028772268508775442,
+        "mildly_positive": 0.07052222618629826,
+        "neutral": 0.7585821809186173,
+        "mildly_negative": 0.09461649995505148,
+        "strongly_negative": 0.04750682443125752
+      },
+      "materiality_prob": 0.39392065939533655,
+      "governance_risk_prob": 0.5946104291654493,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.028826455053083188,
+        "order_or_contract_win": 0.049919062111637526,
+        "capex_or_expansion": 0.06555218168540289,
+        "ma_or_demerger": 0.1556095157625368,
+        "capital_action": 0.05961812581166084,
+        "regulatory_or_governance": 0.16128320394766643,
+        "routine_compliance": 0.4791914556280123
+      },
+      "usage": {
+        "input_tokens": 597,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "BAJAJ-AUTO.NS",
+      "published_utc": "2020-01-02 04:17:00",
+      "subject": "Press Release",
+      "latency_ms": 525.5,
+      "earnings_surprise_level": 3.0868983724164627,
+      "earnings_surprise_probs": {
+        "0": 0.01143165700349637,
+        "1": 0.03757121137783595,
+        "2": 0.8555575948730149,
+        "3": 0.043546175690014156,
+        "4": 0.051893361055638645
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.0939346831351106,
+        "mildly_positive": 0.16869357398750387,
+        "neutral": 0.6646897386508448,
+        "mildly_negative": 0.045448285129798746,
+        "strongly_negative": 0.02723371909674219
+      },
+      "materiality_prob": 0.6565998083790107,
+      "governance_risk_prob": 0.28044755764953594,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.25330749077802517,
+        "order_or_contract_win": 0.09271022159212894,
+        "capex_or_expansion": 0.03591081141608507,
+        "ma_or_demerger": 0.029866117774537394,
+        "capital_action": 0.023975444515617516,
+        "regulatory_or_governance": 0.05989001254685969,
+        "routine_compliance": 0.5043399013767463
+      },
+      "usage": {
+        "input_tokens": 602,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "EICHERMOT.NS",
+      "published_utc": "2020-01-02 06:11:00",
+      "subject": "Monthly Business Updates",
+      "latency_ms": 527.0,
+      "earnings_surprise_level": 3.0307705746539666,
+      "earnings_surprise_probs": {
+        "0": 0.011243291509822072,
+        "1": 0.023011222532978527,
+        "2": 0.9140252417494772,
+        "3": 0.027172108208855374,
+        "4": 0.02454813599886685
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.02192770929250507,
+        "mildly_positive": 0.06594572391750506,
+        "neutral": 0.8652613214580979,
+        "mildly_negative": 0.031073698918216354,
+        "strongly_negative": 0.015791546413675847
+      },
+      "materiality_prob": 0.37162249806063097,
+      "governance_risk_prob": 0.19240755111373695,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.14577949327055692,
+        "order_or_contract_win": 0.05740923375677808,
+        "capex_or_expansion": 0.04006242227793357,
+        "ma_or_demerger": 0.02812285617113091,
+        "capital_action": 0.021750172594671293,
+        "regulatory_or_governance": 0.058670908114466264,
+        "routine_compliance": 0.648204913814463
+      },
+      "usage": {
+        "input_tokens": 517,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TCS.NS",
+      "published_utc": "2020-01-02 06:34:00",
+      "subject": "Press Release",
+      "latency_ms": 488.6,
+      "earnings_surprise_level": 3.015479015429362,
+      "earnings_surprise_probs": {
+        "0": 0.002947329046053975,
+        "1": 0.006121030504151125,
+        "2": 0.9710579040033279,
+        "3": 0.012252768867312249,
+        "4": 0.007620967579154495
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.05220996886165497,
+        "mildly_positive": 0.2600809685131667,
+        "neutral": 0.6615013102185197,
+        "mildly_negative": 0.017786338062702512,
+        "strongly_negative": 0.008421414343956223
+      },
+      "materiality_prob": 0.18944239973389576,
+      "governance_risk_prob": 0.16855517602151357,
+      "catalyst_type": "order_or_contract_win",
+      "catalyst_type_probs": {
+        "earnings_results": 0.02021566612555993,
+        "order_or_contract_win": 0.47419667900193047,
+        "capex_or_expansion": 0.07456749500813441,
+        "ma_or_demerger": 0.026651072386162072,
+        "capital_action": 0.013134634839462719,
+        "regulatory_or_governance": 0.031948866747860245,
+        "routine_compliance": 0.3592855858908901
+      },
+      "usage": {
+        "input_tokens": 637,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "SBIN.NS",
+      "published_utc": "2020-01-02 06:48:00",
+      "subject": "Updates",
+      "latency_ms": 485.0,
+      "earnings_surprise_level": 2.9978929389207223,
+      "earnings_surprise_probs": {
+        "0": 0.005179769499892863,
+        "1": 0.010064685866742572,
+        "2": 0.9724829046394217,
+        "3": 0.006228116200635583,
+        "4": 0.006044523793307399
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.022801829309552844,
+        "mildly_positive": 0.06601879138208847,
+        "neutral": 0.7779017889920958,
+        "mildly_negative": 0.08843953967930006,
+        "strongly_negative": 0.044838050636962855
+      },
+      "materiality_prob": 0.4780877691824271,
+      "governance_risk_prob": 0.607385924149877,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.03672811382294037,
+        "order_or_contract_win": 0.037226309266087346,
+        "capex_or_expansion": 0.024361841148926488,
+        "ma_or_demerger": 0.08361155208278993,
+        "capital_action": 0.04722690013827979,
+        "regulatory_or_governance": 0.21786766758639808,
+        "routine_compliance": 0.552977615954578
+      },
+      "usage": {
+        "input_tokens": 572,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "SHRIRAMFIN.NS",
+      "published_utc": "2020-01-02 10:00:00",
+      "subject": "Updates",
+      "latency_ms": 554.6,
+      "earnings_surprise_level": 3.007919721926108,
+      "earnings_surprise_probs": {
+        "0": 0.0016376681021935263,
+        "1": 0.005745883211025985,
+        "2": 0.9800458675577873,
+        "3": 0.008200220916465738,
+        "4": 0.004370360212527557
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.01481878284180479,
+        "mildly_positive": 0.08596627785321342,
+        "neutral": 0.8802092318031512,
+        "mildly_negative": 0.014214366349889365,
+        "strongly_negative": 0.004791341151941272
+      },
+      "materiality_prob": 0.24608339083596725,
+      "governance_risk_prob": 0.3496251379189608,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.010356413087100258,
+        "order_or_contract_win": 0.00704221155396008,
+        "capex_or_expansion": 0.005207154433775302,
+        "ma_or_demerger": 0.012119081262814434,
+        "capital_action": 0.12556227563713956,
+        "regulatory_or_governance": 0.06634584968797735,
+        "routine_compliance": 0.773367014337233
+      },
+      "usage": {
+        "input_tokens": 827,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TCS.NS",
+      "published_utc": "2020-01-02 10:48:00",
+      "subject": "Press Release",
+      "latency_ms": 533.8,
+      "earnings_surprise_level": 3.053389738456555,
+      "earnings_surprise_probs": {
+        "0": 0.001797880891921053,
+        "1": 0.0034397791942332627,
+        "2": 0.9468400750166384,
+        "3": 0.03541925035978399,
+        "4": 0.012503014537423335
+      },
+      "catalyst_direction": "mildly_positive",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.10464512716894356,
+        "mildly_positive": 0.6874666253024179,
+        "neutral": 0.20303977173414675,
+        "mildly_negative": 0.0030950881908876782,
+        "strongly_negative": 0.0017533876036041282
+      },
+      "materiality_prob": 0.34595734652910654,
+      "governance_risk_prob": 0.1130583623662253,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.03552538271893257,
+        "order_or_contract_win": 0.3672912047583438,
+        "capex_or_expansion": 0.062298334647342524,
+        "ma_or_demerger": 0.03126630434977535,
+        "capital_action": 0.01709426976488563,
+        "regulatory_or_governance": 0.05489040952357385,
+        "routine_compliance": 0.4316340942371463
+      },
+      "usage": {
+        "input_tokens": 657,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "ICICIBANK.NS",
+      "published_utc": "2020-01-02 11:34:00",
+      "subject": "Allotment of ESOP/ESPS",
+      "latency_ms": 499.8,
+      "earnings_surprise_level": 3.011687499662795,
+      "earnings_surprise_probs": {
+        "0": 0.0028786775807792733,
+        "1": 0.0076895503679304715,
+        "2": 0.970984035953598,
+        "3": 0.011761067003101356,
+        "4": 0.006686669094591093
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.03741010534787005,
+        "mildly_positive": 0.2401192365423844,
+        "neutral": 0.6818510986147548,
+        "mildly_negative": 0.029412010631865076,
+        "strongly_negative": 0.011207548863125636
+      },
+      "materiality_prob": 0.316786901068435,
+      "governance_risk_prob": 0.25668782264498174,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.018909662213183513,
+        "order_or_contract_win": 0.01701357556130218,
+        "capex_or_expansion": 0.012395418695796731,
+        "ma_or_demerger": 0.06437985576299048,
+        "capital_action": 0.26257940457905965,
+        "regulatory_or_governance": 0.1147556627171054,
+        "routine_compliance": 0.5099664204705621
+      },
+      "usage": {
+        "input_tokens": 527,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "ITC.NS",
+      "published_utc": "2020-01-02 12:28:00",
+      "subject": "Updates",
+      "latency_ms": 503.7,
+      "earnings_surprise_level": 2.9986052021088097,
+      "earnings_surprise_probs": {
+        "0": 0.004146099287130822,
+        "1": 0.006975084781107289,
+        "2": 0.9791067868322415,
+        "3": 0.005671572734861866,
+        "4": 0.0041004563646584264
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.014714355571911687,
+        "mildly_positive": 0.04932784615724662,
+        "neutral": 0.8661549736612856,
+        "mildly_negative": 0.045289509857270684,
+        "strongly_negative": 0.024513314752285277
+      },
+      "materiality_prob": 0.382510404636147,
+      "governance_risk_prob": 0.328700483257065,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.10539970214641517,
+        "order_or_contract_win": 0.01429642178875762,
+        "capex_or_expansion": 0.00895055701859981,
+        "ma_or_demerger": 0.022742325908350302,
+        "capital_action": 0.03139280250409399,
+        "regulatory_or_governance": 0.10180707947003027,
+        "routine_compliance": 0.7154111111637529
+      },
+      "usage": {
+        "input_tokens": 622,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "RELIANCE.NS",
+      "published_utc": "2020-01-02 13:18:00",
+      "subject": "Allotment of ESOP/ESPS",
+      "latency_ms": 499.7,
+      "earnings_surprise_level": 3.016179359954679,
+      "earnings_surprise_probs": {
+        "0": 0.0026090748981408354,
+        "1": 0.008674574447154918,
+        "2": 0.966562100897882,
+        "3": 0.014236415315528116,
+        "4": 0.00791783444129399
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.04065448900699682,
+        "mildly_positive": 0.2578982344773649,
+        "neutral": 0.665908920267673,
+        "mildly_negative": 0.02470244112242485,
+        "strongly_negative": 0.010835915125540491
+      },
+      "materiality_prob": 0.3014270334949713,
+      "governance_risk_prob": 0.24575174743520947,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.023187946255324367,
+        "order_or_contract_win": 0.01938582895397301,
+        "capex_or_expansion": 0.011859927800275965,
+        "ma_or_demerger": 0.05699731145296169,
+        "capital_action": 0.2601420759193588,
+        "regulatory_or_governance": 0.11010835039636531,
+        "routine_compliance": 0.5183185592217409
+      },
+      "usage": {
+        "input_tokens": 527,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "SHRIRAMFIN.NS",
+      "published_utc": "2020-01-02 13:21:00",
+      "subject": "Updates",
+      "latency_ms": 502.6,
+      "earnings_surprise_level": 3.0004575316173616,
+      "earnings_surprise_probs": {
+        "0": 0.002755791118281402,
+        "1": 0.009028090741234245,
+        "2": 0.9768939474511565,
+        "3": 0.00764713678349654,
+        "4": 0.003675033905831123
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.024413639276702398,
+        "mildly_positive": 0.10601605607635504,
+        "neutral": 0.7924128910405736,
+        "mildly_negative": 0.054807406067384226,
+        "strongly_negative": 0.02235000753898479
+      },
+      "materiality_prob": 0.26204088149434496,
+      "governance_risk_prob": 0.5594843234975464,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.010864826589360358,
+        "order_or_contract_win": 0.01659894793190318,
+        "capex_or_expansion": 0.013922063454036099,
+        "ma_or_demerger": 0.04932473352858702,
+        "capital_action": 0.07460836624926373,
+        "regulatory_or_governance": 0.13472856124294752,
+        "routine_compliance": 0.6999525010039022
+      },
+      "usage": {
+        "input_tokens": 607,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "DRREDDY.NS",
+      "published_utc": "2020-01-03 06:45:00",
+      "subject": "Shareholders meeting",
+      "latency_ms": 525.5,
+      "earnings_surprise_level": 3.001810843226683,
+      "earnings_surprise_probs": {
+        "0": 0.0026681883377289613,
+        "1": 0.003583733626589777,
+        "2": 0.9862752831263089,
+        "3": 0.004214636290014277,
+        "4": 0.0032581586193581426
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.03303467935056079,
+        "mildly_positive": 0.1280346877695204,
+        "neutral": 0.7549610898530186,
+        "mildly_negative": 0.05651069511246303,
+        "strongly_negative": 0.027458847914437253
+      },
+      "materiality_prob": 0.5656129250511419,
+      "governance_risk_prob": 0.3693783859690915,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.05481612159161658,
+        "order_or_contract_win": 0.016759754027440163,
+        "capex_or_expansion": 0.012379350808868725,
+        "ma_or_demerger": 0.09374927086222276,
+        "capital_action": 0.07749563186863868,
+        "regulatory_or_governance": 0.20654073358324332,
+        "routine_compliance": 0.5382591372579698
+      },
+      "usage": {
+        "input_tokens": 667,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "INDIGO.NS",
+      "published_utc": "2020-01-03 07:24:00",
+      "subject": "Shareholders meeting",
+      "latency_ms": 513.1,
+      "earnings_surprise_level": 3.0001254465342453,
+      "earnings_surprise_probs": {
+        "0": 0.003706000696075494,
+        "1": 0.0060312248223900015,
+        "2": 0.9806097165693916,
+        "3": 0.00573744307549967,
+        "4": 0.0039156148366433175
+      },
+      "catalyst_direction": "neutral",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.0323377896290434,
+        "mildly_positive": 0.10506426143608398,
+        "neutral": 0.745130897784909,
+        "mildly_negative": 0.08439464416918645,
+        "strongly_negative": 0.033072406980777146
+      },
+      "materiality_prob": 0.5631565598951795,
+      "governance_risk_prob": 0.3436284478600355,
+      "catalyst_type": "routine_compliance",
+      "catalyst_type_probs": {
+        "earnings_results": 0.03625603381545947,
+        "order_or_contract_win": 0.023472500241618854,
+        "capex_or_expansion": 0.028323300543822667,
+        "ma_or_demerger": 0.12306853840193939,
+        "capital_action": 0.09767244928716343,
+        "regulatory_or_governance": 0.18724417616584352,
+        "routine_compliance": 0.5039630015441527
+      },
+      "usage": {
+        "input_tokens": 557,
+        "output_tokens": 0
+      }
+    },
+    {
+      "symbol": "TCS.NS",
+      "published_utc": "2020-01-03 10:03:00",
+      "subject": "Press Release",
+      "latency_ms": 499.5,
+      "earnings_surprise_level": 3.0296446284794905,
+      "earnings_surprise_probs": {
+        "0": 0.001980410182444435,
+        "1": 0.004909077152069088,
+        "2": 0.9621498425161698,
+        "3": 0.02340681430218446,
+        "4": 0.0075538558471320875
+      },
+      "catalyst_direction": "mildly_positive",
+      "catalyst_direction_probs": {
+        "strongly_positive": 0.04890110166265268,
+        "mildly_positive": 0.6166506418897172,
+        "neutral": 0.32607001348503495,
+        "mildly_negative": 0.005548310920530197,
+        "strongly_negative": 0.0028299320420651177
+      },
+      "materiality_prob": 0.2236221352052332,
+      "governance_risk_prob": 0.11000437894613747,
+      "catalyst_type": "order_or_contract_win",
+      "catalyst_type_probs": {
+        "earnings_results": 0.016606745999668188,
+        "order_or_contract_win": 0.6078022086265877,
+        "capex_or_expansion": 0.04418077942089304,
+        "ma_or_demerger": 0.01849523804671208,
+        "capital_action": 0.007297125921629022,
+        "regulatory_or_governance": 0.026737325116453162,
+        "routine_compliance": 0.2788805768680567
+      },
+      "usage": {
+        "input_tokens": 637,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "failures": []
+}
