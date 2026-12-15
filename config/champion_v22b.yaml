@@ -1,0 +1,72 @@
+# Alpha Engine v2 - CHAMPION v2.2b / VARIANT B (frozen at M8 promotion)
+#
+# Variant B is the undisputed champion of Research Waves v2.1-v2.5: NIFTY 200,
+# rolling 2.0-year lookback (504 sessions), daily sigma_60 orthogonalisation,
+# 5-day EMA, the frozen 43-feature M3 survivor set. It cleared all five
+# institutional gates G1-G5 on the pre-holdout OOF plane ("results/
+# v22_nifty500_report.json", Variant B_n200_roll2.0), and every orthogonal
+# pillar tested against it under Gate G6 was rejected on magnitude:
+# NIFTY 500 expansion (v2.2), F&O positioning (v2.3), Kev-4B event sleeve
+# (v2.4) and the PIT valuation sleeve (v2.5) stay OUT of the production stack.
+#
+# Evidence (pre-holdout OOF, Newey-West maxlags = h):
+#   candidate              IC       NW t   neutral IC   K15 Sharpe  K15 CAGR
+#   B_n200_roll2.0         0.04952  3.49   0.03455      1.79        +41.16%
+#   A_baseline_n200        0.03558  2.21   0.02322      1.55        +39.80%
+#
+# Promotion (M8): Variant B becomes the PRIMARY live engine. Variant A is
+# frozen forever in config/champion_v2.yaml and keeps running as the legacy
+# shadow so the Dec 2026 forward record continues unbroken; it is never
+# retuned, re-sealed or overwritten. The 2026 post-holdout diagnostic of
+# Variant B ("results/v22b_post_holdout_diag.json") is explicitly
+# NON-VIRGIN: the era was already spent by Variant A's M6.7 sealed run, it
+# changes no frozen definition, and it authorises no further tuning.
+
+champion:
+  name: score_b_n200_roll2.0_ortho_ema5
+  variant: B_n200_roll2.0_ortho_ema5
+  promoted_at_phase: M8
+  universe: nifty200
+  feature_set: m4_43
+  features_file: config/features_v2_selected.yaml
+  feature_count: 43
+  horizon: 20
+  lookback_sessions: 504
+  lookback_years: 2.0
+  signal: "0.70 * z(score_ridge_h20) + 0.30 * z(score_ens_3m_h5)"
+  orthogonalisation: "per-date OLS residual of the blended score on sigma_60"
+  smoothing: "5-day EMA per symbol, strictly backward"
+
+  execution:
+    mode: netted_tranches
+    top_k: 15
+    sizing: "inverse-vol, 10% single-stock cap, 25% single-sector cap (M7 alternating projection)"
+    portfolio_inr: 1000000
+    cost_round_trip_delivery_bps: 31.5
+    slippage: "5 + 10*sqrt(order_notional/adv_20d), capped at 25 bps"
+
+  gates_on_oof:
+    G1: PASS
+    G2: PASS
+    G3: PASS
+    G4: PASS
+    G5: PASS
+
+  rejected_pillars_not_in_stack:
+    - nifty500_expansion
+    - fo_positioning_v23
+    - kev_event_sleeve_v24
+    - pit_valuation_sleeve_v25
+
+  legacy:
+    variant_a:
+      config: config/champion_v2.yaml
+      name: score_mh_ridge_h5_m4_ema5
+      status: "frozen legacy shadow; ledger keeps updating, definitions never change"
+
+post_holdout_diagnostic:
+  status: POST_HOLDOUT_DIAGNOSTIC_NON_VIRGIN
+  span: ["2025-12-01", "2026-11-03"]
+  protocol: "M6.7 four-fold quarterly walk-forward (63-session folds, h+5 purge on both boundaries, 0 boundary-overlap violations required)"
+  touch_purpose: variant_b_post_holdout_diagnostic
+  artifact: results/v22b_post_holdout_diag.json

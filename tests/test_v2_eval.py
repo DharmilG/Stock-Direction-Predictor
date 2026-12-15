@@ -516,5 +516,5 @@ def test_report_bundle_is_written_and_sealed():
         for row in rows:
             assert np.isfinite(row["net_cagr"]) or row.get("equity_blow_up")
     touches = ROOT / "results" / "holdout_touches.jsonl"
-    # 22 pre-holdout entries plus exactly one official M6.7 holdout touch
-    assert sum(1 for _ in touches.open("r", encoding="utf-8")) == 23
+    # 22 pre-holdout entries + exactly one M6.7 touch + one transparent M8 diagnostic touch
+    assert sum(1 for _ in touches.open("r", encoding="utf-8")) == 24

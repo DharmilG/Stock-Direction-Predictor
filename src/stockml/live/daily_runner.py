@@ -87,7 +87,8 @@ def load_or_train(sessions: pd.DatetimeIndex, force: bool = False) -> dict[str, 
 
 
 def run(force_stage: bool = False, as_of: str | None = None,
-        skip_ledger: bool = False, challenger_b: bool = False) -> dict[str, Any]:
+        skip_ledger: bool = False, challenger_b: bool = True,
+        with_kev_context: bool = True) -> dict[str, Any]:
     staged = F.stage_live_data(fetch=force_stage)
     sessions = calendar()
     decision = pd.Timestamp(as_of) if as_of else pd.Timestamp(staged["latest_session"])
@@ -205,15 +206,19 @@ def run(force_stage: bool = False, as_of: str | None = None,
                    "book_vol": (live.get("portfolio_tilt") or {}).get("annualised_vol_pct")},
         "touch_log_untouched": True,
     }
-    # Optional Variant B shadow challenger (v2.3 Part 1). Off by default: the
-    # M7.1 run above is unchanged byte-for-byte unless the flag is passed, and
-    # the challenger writes only its own files. A challenger failure is recorded
-    # rather than allowed to fail the primary Variant A run.
-    if challenger_b:
+    # Variant B primary engine (M8 promotion; opt out with --no-challenger-b).
+    # The Variant A pass above has already written its artefacts unchanged;
+    # Variant B writes only its own files, reconciles its own ledger at both
+    # horizons, and attaches read-only justification context. A Variant B
+    # failure is recorded rather than allowed to fail the completed A pass.
+    if challenger_b and not skip_ledger:
         try:
             from . import challenger_v22b as CH
 
-            out["challenger_b"] = CH.run_challenger(pd.Timestamp(decision), sessions)
+            out["challenger_b"] = CH.run_challenger(
+                pd.Timestamp(decision), sessions,
+                with_kev_context=with_kev_context)
+            out["primary_engine"] = "variant_b"
         except Exception as exc:                       # noqa: BLE001
             out["challenger_b"] = {"error": str(exc)[:300]}
     atomic_write_json(ROOT / "results" / "live_last_run.json", out)
@@ -237,12 +242,20 @@ def main() -> None:
                     help="attempt a live incremental fetch before running")
     ap.add_argument("--skip-ledger", action="store_true",
                     help="score and health only; do not touch the ledger")
-    ap.add_argument("--challenger-b", action="store_true",
-                    help="also run the Variant B shadow challenger into its own "
-                         "separate files (never touches the Variant A ledger)")
+    ap.add_argument("--challenger-b", action=argparse.BooleanOptionalAction,
+                    default=True,
+                    help="run Variant B (M8 primary engine) into its own "
+                         "separate files (default on; use --no-challenger-b "
+                         "for a Variant A only run)")
+    ap.add_argument("--with-kev-context", action=argparse.BooleanOptionalAction,
+                    default=True,
+                    help="attach read-only Kev-4B catalyst pills for the "
+                         "highlighted names (default on, graceful offline "
+                         "fallback; use --no-with-kev-context to skip)")
     args = ap.parse_args()
     out = run(force_stage=args.force_stage, as_of=args.as_of,
-              skip_ledger=args.skip_ledger, challenger_b=args.challenger_b)
+              skip_ledger=args.skip_ledger, challenger_b=args.challenger_b,
+              with_kev_context=args.with_kev_context)
     print(json.dumps({
         "decision_date": out["decision_date"],
         "next_5_sessions_window": out["next_5_sessions_window"],

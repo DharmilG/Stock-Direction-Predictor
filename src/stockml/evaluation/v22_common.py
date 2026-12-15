@@ -31,7 +31,7 @@ FEATURES_V22 = ROOT / "data" / "v22" / "features_v22.parquet"
 TARGETS_V22 = ROOT / "data" / "v22" / "targets_v22.parquet"
 TOUCH_LOG = ROOT / "results" / "holdout_touches.jsonl"
 AS_OF = WF.OOF_END
-TOUCH_LOG_LINES = 23
+TOUCH_LOG_LINES = 24                    # 23 sealed + 1 transparent M8 diagnostic (variant_b_post_holdout_diagnostic)
 
 
 def load_plane_v22(h: int, symbols: list[str] | None = None) -> dict[str, Any]:

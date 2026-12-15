@@ -438,7 +438,7 @@ def test_health_blocks_when_the_bhavcopy_is_missing(monkeypatch, tmp_path):
 
 def test_health_reports_the_frozen_touch_log():
     lines = TOUCH.read_text(encoding="utf-8").strip().split("\n")
-    assert len(lines) == 23
+    assert len(lines) == 24  # 23 sealed + 1 transparent M8 diagnostic
     phases = [json.loads(x).get("phase") for x in lines]
     assert phases.count("M6.7") == 1
 

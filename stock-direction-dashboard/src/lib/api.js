@@ -172,12 +172,15 @@ export const api = {
 
   // M7 live shadow engine. Read-only: every one of these answers from the
   // artefacts the daily runner wrote, so the page cannot start a run.
-  liveV2Latest: ({ limit = 200 } = {}, options) =>
-    getJson('/dashboard/v2/live/latest', { ...options, params: { limit } }),
-  liveV2Summary5d: (options) => getJson('/dashboard/v2/live/summary-5d', options),
+  liveV2Latest: ({ limit = 200, variant = 'a' } = {}, options) =>
+    getJson('/dashboard/v2/live/latest', { ...options, params: { limit, variant } }),
+  liveV2Summary5d: (variant = 'a', options) =>
+    getJson('/dashboard/v2/live/summary-5d', { ...options, params: { variant } }),
   liveV2Challenger: (options) => getJson('/dashboard/v2/live/challenger', options),
-  liveV2Portfolio: (options) => getJson('/dashboard/v2/live/portfolio', options),
-  liveV2Shadow: (options) => getJson('/dashboard/v2/live/shadow-performance', options),
+  liveV2Portfolio: (variant = 'a', options) =>
+    getJson('/dashboard/v2/live/portfolio', { ...options, params: { variant } }),
+  liveV2Shadow: (variant = 'a', options) =>
+    getJson('/dashboard/v2/live/shadow-performance', { ...options, params: { variant } }),
   liveV2Health: (options) => getJson('/dashboard/v2/live/health', options),
   liveV2Benchmarks: (options) => getJson('/dashboard/v2/live/benchmarks', options),
   liveV2Stock: (symbol, options) =>

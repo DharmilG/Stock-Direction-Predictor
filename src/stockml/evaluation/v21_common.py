@@ -30,7 +30,7 @@ TOUCH_LOG = ROOT / "results" / "holdout_touches.jsonl"
 
 # v2.1 works strictly inside the pre-holdout plane
 AS_OF = WF.OOF_END
-TOUCH_LOG_LINES = 23                    # sealed; must never change
+TOUCH_LOG_LINES = 24                    # 23 sealed + 1 transparent M8 diagnostic (variant_b_post_holdout_diagnostic)
 
 
 def selected_features() -> list[str]:

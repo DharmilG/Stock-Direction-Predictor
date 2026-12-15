@@ -66,9 +66,12 @@ function ShadowBanner() {
       <div>
         <p className="text-[.9375rem] font-semibold">PAPER / SHADOW RESEARCH MODE — no orders are sent, no capital is at risk.</p>
         <p className="mt-1 text-[.8125rem] leading-relaxed text-[var(--ink-2)]">
-          Every number here is produced by the frozen champion <Mono>m4_mh_ridge_h5_ema5</Mono> on resolved NSE data. The target
-          weights are a paper book, not an instruction. The forward ledger records what the champion decided and reconciles each
-          decision only after its horizon has actually traded.
+          The primary engine is <Mono>Variant B — Champion (Rolling 2yr + Vol-Neutral)</Mono>;
+          <Mono> Variant A — Legacy Expanding</Mono> keeps running beside it as a frozen legacy shadow so the
+          December forward record continues unbroken. The target weights are a paper book, not an instruction.
+          Each ledger records what its engine decided and reconciles each decision only after its horizon has
+          actually traded. Flow-tag and Kev catalyst pills are read-only context overlays — they never alter
+          a score, a rank or a weight.
         </p>
       </div>
     </div>
@@ -94,6 +97,60 @@ function pct(value, digits = 2) {
 function inr(value) {
   if (value == null || Number.isNaN(value)) return '—';
   return `₹${Number(value).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
+}
+
+const FLOW_META = {
+  JUSTIFIED_UP: { tone: 'badge-solid', label: 'justified up' },
+  JUSTIFIED_DOWN: { tone: 'badge-alert', label: 'justified down' },
+  UNJUSTIFIED_SPIKE: { tone: 'badge-dashed', label: 'unjustified spike' },
+  UNJUSTIFIED_DIP: { tone: 'badge-mid', label: 'unjustified dip' },
+  NEUTRAL: { tone: 'badge-ghost', label: 'neutral flow' },
+};
+
+function FlowTagPill({ tag }) {
+  const meta = FLOW_META[tag] ?? FLOW_META.NEUTRAL;
+  return (
+    <Badge
+      tone={meta.tone}
+      title={`Read-only context overlay (v2.1 flow justification): ${tag}. It does not alter the score, rank or weights.`}
+    >
+      {meta.label}
+    </Badge>
+  );
+}
+
+function CatalystPill({ ctx }) {
+  if (!ctx) {
+    return (
+      <Badge tone="badge-ghost" title="Read-only context overlay (kev-4b): no catalyst data for this name in the last 5 sessions. Does not alter the score or rank.">
+        no catalyst data
+      </Badge>
+    );
+  }
+  if (ctx.status === 'KEV_OFFLINE') {
+    return (
+      <Badge tone="badge-dashed" title={`Read-only context overlay (kev-4b): local model offline${ctx.headline ? ` — latest filing: ${ctx.headline}` : ''}. Does not alter the score or rank.`}>
+        Kev offline
+      </Badge>
+    );
+  }
+  if (ctx.status === 'NO_RECENT_FILING') {
+    return (
+      <Badge tone="badge-ghost" title="Read-only context overlay (kev-4b): no filing decided in the last 5 sessions. Does not alter the score or rank.">
+        no recent filing
+      </Badge>
+    );
+  }
+  const dir = String(ctx.direction ?? 'neutral');
+  const arrow = dir.includes('positive') ? '▲' : dir.includes('negative') ? '▼' : '●';
+  const label = `${arrow} ${dir.replace(/_/g, ' ')}`;
+  const tip = [
+    'Read-only context overlay (kev-4b) — does not alter the score or rank.',
+    ctx.headline ? `Latest filing: ${ctx.headline}` : '',
+    ctx.catalyst_type ? `Type: ${String(ctx.catalyst_type).replace(/_/g, ' ')}` : '',
+    ctx.materiality != null ? `Materiality: ${Number(ctx.materiality).toFixed(2)}` : '',
+  ].filter(Boolean).join('\n');
+  return <Badge tone="badge-mid" title={tip}>{label}</Badge>;
 }
 
 function DriverText({ driver }) {
@@ -189,6 +246,8 @@ function OutlookSummary({ summary }) {
                   return <Badge tone={meta.tone}>{meta.label}</Badge>;
                 },
               },
+              { key: 'flow_tag', label: 'Flow context', render: (row) => <FlowTagPill tag={row.flow_tag} /> },
+              { key: 'catalyst_context', label: 'Recent catalyst (Kev)', render: (row) => <CatalystPill ctx={row.catalyst_context} /> },
               { key: 'top_driver', label: 'Top driver', render: (row) => <DriverText driver={row.top_driver} /> },
             ]}
             rows={(data.top_risers ?? []).slice(0, 15)}
@@ -221,6 +280,8 @@ function OutlookSummary({ summary }) {
                   return <Badge tone={meta.tone}>{meta.label}</Badge>;
                 },
               },
+              { key: 'flow_tag', label: 'Flow context', render: (row) => <FlowTagPill tag={row.flow_tag} /> },
+              { key: 'catalyst_context', label: 'Recent catalyst (Kev)', render: (row) => <CatalystPill ctx={row.catalyst_context} /> },
               { key: 'top_driver', label: 'Top driver', render: (row) => <DriverText driver={row.top_driver} /> },
             ]}
             rows={(data.top_fallers ?? []).slice(0, 15)}
@@ -320,6 +381,8 @@ function PortfolioPanel({ portfolio }) {
               { key: 'symbol', label: 'Symbol', strong: true },
               { key: 'sector', label: 'Sector' },
               { key: 'target_portfolio_weight', label: 'Weight', align: 'right', mono: true, render: (row) => pct(row.target_portfolio_weight) },
+              { key: 'flow_tag', label: 'Flow context', render: (row) => <FlowTagPill tag={row.flow_tag} /> },
+              { key: 'catalyst_context', label: 'Recent catalyst (Kev)', render: (row) => <CatalystPill ctx={row.catalyst_context} /> },
               { key: 'drivers', label: 'Top driver', render: (row) => <DriverText driver={(row.drivers ?? [])[0]} /> },
             ]}
             rows={[...detail].sort((a, b) => a.rank - b.rank)}
@@ -340,8 +403,8 @@ function ChallengerPanel({ challenger }) {
     return (
       <Panel title="Variant B shadow challenger" eyebrow="v2.2b - rolling 2.0yr + sigma60-orthogonalised">
         <Empty
-          title="No challenger run yet"
-          detail="Pass --challenger-b to the daily runner. Variant A artefacts are unaffected either way."
+          title="No Variant B run yet"
+          detail="Run the daily runner — Variant B is the primary engine since M8 and runs by default. Variant A artefacts are unaffected either way."
         />
       </Panel>
     );
@@ -385,6 +448,37 @@ function ChallengerPanel({ challenger }) {
 
 // shadow ledger and accuracy
 // --------------------------------------------------------------------------- //
+function DualAccuracy({ shadowA, shadowB, summaryA, summaryB }) {
+  const blocks = [
+    { label: 'Variant B — Champion (primary)', shadow: shadowB, summary: summaryB },
+    { label: 'Variant A — Legacy Expanding (frozen shadow)', shadow: shadowA, summary: summaryA },
+  ];
+  return (
+    <div className="mb-4 grid gap-4 lg:grid-cols-2">
+      {blocks.map(({ label, shadow, summary }) => {
+        const m = shadow?.data;
+        const acc = summary?.data?.shadow_5d_accuracy ?? {};
+        return (
+          <Panel key={label} title={label} eyebrow="Live forward shadow accuracy" flush>
+            {m ? (
+              <StatGrid columns={3}>
+                <Stat label="5d resolved / pending" value={`${m.resolved_rows_h5 ?? 0} / ${m.pending_rows_h5 ?? 0}`} info={{ what: 'Rows whose 5-session horizon has fully traded vs still pending.' }} />
+                <Stat label="5d hit rate" value={acc.status === 'MEASURED' && acc.directional_hit_rate != null ? acc.directional_hit_rate.toFixed(2) : '—'} info={{ what: 'Share of RISE/FALL calls matching the realised direction on resolved rows.' }} />
+                <Stat label="5d Rank IC" value={acc.rank_ic_mean == null ? '—' : acc.rank_ic_mean.toFixed(4)} info={{ what: 'Mean daily Rank IC of the 5-day score on resolved exit dates.' }} />
+                <Stat label="20d resolved / pending" value={`${m.resolved_rows ?? 0} / ${m.pending_rows ?? 0}`} info={{ what: 'Rows whose 20-session horizon has fully traded vs still pending.' }} />
+                <Stat label="20d rolling IC" value={m.realised?.rolling_20d_rank_ic == null ? '—' : m.realised.rolling_20d_rank_ic.toFixed(4)} info={{ what: 'Mean daily Rank IC over the last 20 resolved 20d exit dates.' }} />
+                <Stat label="Decision dates" value={m.distinct_decision_dates ?? 0} info={{ what: 'Distinct decision dates in this engine\u2019s forward ledger.' }} />
+              </StatGrid>
+            ) : (
+              <div className="px-3 py-2 text-[.8125rem] text-[var(--ink-2)]">No shadow metrics yet for this engine.</div>
+            )}
+          </Panel>
+        );
+      })}
+    </div>
+  );
+}
+
 function AccuracyPanel({ shadow, summary }) {
   const metrics = shadow?.data;
   const acc = summary?.data?.shadow_5d_accuracy ?? {};
@@ -584,16 +678,26 @@ function BenchmarksPanel({ benchmarks }) {
   );
 }
 
+const VARIANTS = [
+  { value: 'b', label: 'Variant B — Champion (Rolling 2yr + Vol-Neutral)' },
+  { value: 'a', label: 'Variant A — Legacy Expanding' },
+];
+
 export default function LiveV2() {
   const [view, setView] = useState('summary5d');
+  const [variant, setVariant] = useState('b');
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(null);
 
-  const latest = useResource((options) => api.liveV2Latest({ limit: 200 }, options), { pollMs: 60000 });
-  const summary = useResource((options) => api.liveV2Summary5d(options), { pollMs: 60000 });
-  const portfolio = useResource((options) => api.liveV2Portfolio(options), { pollMs: 60000 });
-  const shadow = useResource((options) => api.liveV2Shadow(options), { pollMs: 60000 });
+  const latest = useResource((options) => api.liveV2Latest({ limit: 200, variant }, options), { pollMs: 60000 });
+  const summary = useResource((options) => api.liveV2Summary5d(variant, options), { pollMs: 60000 });
+  const summaryA = useResource((options) => api.liveV2Summary5d('a', options), { pollMs: 60000 });
+  const summaryB = useResource((options) => api.liveV2Summary5d('b', options), { pollMs: 60000 });
+  const portfolio = useResource((options) => api.liveV2Portfolio(variant, options), { pollMs: 60000 });
+  const shadow = useResource((options) => api.liveV2Shadow(variant, options), { pollMs: 60000 });
+  const shadowA = useResource((options) => api.liveV2Shadow('a', options), { pollMs: 60000 });
+  const shadowB = useResource((options) => api.liveV2Shadow('b', options), { pollMs: 60000 });
   const health = useResource((options) => api.liveV2Health(options), { pollMs: 60000 });
   const benchmarks = useResource((options) => api.liveV2Benchmarks(options), { pollMs: 60000 });
   const challenger = useResource((options) => api.liveV2Challenger(options), { pollMs: 60000 });
@@ -612,11 +716,16 @@ export default function LiveV2() {
   const refreshAll = useCallback(() => {
     latest.refresh();
     summary.refresh();
+    summaryA.refresh();
+    summaryB.refresh();
     portfolio.refresh();
     shadow.refresh();
+    shadowA.refresh();
+    shadowB.refresh();
     health.refresh();
     benchmarks.refresh();
-  }, [latest, summary, portfolio, shadow, health, benchmarks]);
+    challenger.refresh();
+  }, [latest, summary, summaryA, summaryB, portfolio, shadow, shadowA, shadowB, health, benchmarks, challenger]);
 
   return (
     <>
@@ -642,6 +751,23 @@ export default function LiveV2() {
           <ErrorNote error={latest.error} label="Live predictions unavailable" onRetry={latest.refresh} />
         </div>
       )}
+
+      <div className="mb-3 flex flex-wrap items-center gap-2" role="group" aria-label="Live engine">
+        {VARIANTS.map((option) => (
+          <Button
+            key={option.value}
+            size="sm"
+            variant={variant === option.value ? 'primary' : 'quiet'}
+            onClick={() => { setVariant(option.value); setSelected(null); }}
+            title={option.label}
+          >
+            {option.label}
+          </Button>
+        ))}
+        <span className="text-[.75rem] text-[var(--ink-2)]">
+          B is the M8 primary engine; A is the frozen legacy shadow. Both ledgers keep updating.
+        </span>
+      </div>
 
       <div className="mb-5 flex flex-wrap items-center gap-2">
         {VIEWS.map((option) => (
@@ -673,6 +799,7 @@ export default function LiveV2() {
 
       {view === 'accuracy' && (
         <>
+          <DualAccuracy shadowA={shadowA} shadowB={shadowB} summaryA={summaryA} summaryB={summaryB} />
           <ChallengerPanel challenger={challenger} />
           <AccuracyPanel shadow={shadow} summary={summary} />
           <HealthPanel health={health} />

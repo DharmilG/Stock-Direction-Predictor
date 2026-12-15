@@ -32,6 +32,7 @@ HOLDOUT = ROOT / "results" / "v2_holdout_verdict.json"
 OOF_REPORT = ROOT / "results" / "v2_eval_report.json"
 CHALLENGER_JSON = ROOT / "results" / "live_latest_v22b.json"
 CHALLENGER_LEDGER = ROOT / "results" / "live_shadow_ledger_v22b.parquet"
+SHADOW_METRICS_B = ROOT / "results" / "live_shadow_metrics_v22b.json"
 
 SUMMARY_METRIC_CONTRACT: dict[str, dict[str, str]] = {
     "score_5d": {
@@ -49,6 +50,14 @@ SUMMARY_METRIC_CONTRACT: dict[str, dict[str, str]] = {
     "shadow_5d_accuracy": {
         "denominator": "RISE/FALL calls matched against realised y_excess_h5 / resolved rows only",
         "decision": "Whether the 5-day call is actually working on resolved forward data.",
+    },
+    "flow_tag": {
+        "denominator": "v2.1 flow-justification rule on the decision date (5d move vs delivery confirmation)",
+        "decision": "READ-ONLY context overlay: whether the recent move was flow-justified. Never alters score or rank.",
+    },
+    "catalyst_context": {
+        "denominator": "latest NSE filing decided in the last 5 sessions, scored by local kev-4b when online",
+        "decision": "READ-ONLY context overlay (kev-4b pill). KEV_OFFLINE / NO_RECENT_FILING are explicit fallbacks; never alters score or rank.",
     },
 }
 METRIC_CONTRACT: dict[str, dict[str, str]] = {
@@ -96,9 +105,90 @@ def _artifacts(*paths: Path) -> list[str]:
     return [str(p.relative_to(ROOT)) if p.is_absolute() else str(p) for p in paths]
 
 
+def _normalise_variant(variant: str) -> str:
+    v = str(variant or "a").lower()
+    if v in ("b", "v22b", "variant_b", "champion"):
+        return "b"
+    return "a"
+
+
+def _b_row(row: dict[str, Any]) -> dict[str, Any]:
+    """Map one Variant B prediction row onto the page's shared row shape."""
+    return {
+        "symbol": row.get("symbol"),
+        "sector": row.get("sector"),
+        "champion_score": row.get("score_b"),
+        "score_b": row.get("score_b"),
+        "rank": row.get("rank_b"),
+        "rank_b": row.get("rank_b"),
+        "percentile": row.get("percentile_b"),
+        "signal": row.get("signal_b"),
+        "signal_b": row.get("signal_b"),
+        "target_portfolio_weight": row.get("target_weight_b"),
+        "target_weight_b": row.get("target_weight_b"),
+        "score_5d": row.get("score_5d_b"),
+        "score_5d_b": row.get("score_5d_b"),
+        "rank_5d": row.get("rank_5d_b"),
+        "rank_5d_b": row.get("rank_5d_b"),
+        "percentile_5d": row.get("percentile_5d_b"),
+        "signal_5d": row.get("signal_5d_b"),
+        "signal_5d_b": row.get("signal_5d_b"),
+        "alignment": row.get("alignment_b"),
+        "alignment_b": row.get("alignment_b"),
+        "flow_tag": row.get("flow_tag") or "NEUTRAL",
+        "catalyst_context": row.get("catalyst_context"),
+        "drivers": row.get("drivers") or [],
+        "h5_top_drivers": row.get("h5_top_drivers") or [],
+        "last_close": row.get("close"),
+    }
+
+
+def _attach_context(rows: list[dict[str, Any]],
+                    payload_b: dict[str, Any]) -> list[dict[str, Any]]:
+    ctx = (payload_b.get("justification_context") or {}).get("by_symbol") or {}
+    for r in rows:
+        entry = ctx.get(r.get("symbol")) or {}
+        r.setdefault("flow_tag", entry.get("flow_tag") or "NEUTRAL")
+        if r.get("catalyst_context") is None:
+            r["catalyst_context"] = entry.get("catalyst_context")
+    return rows
+
+
 @router.get("/latest")
-def live_latest(limit: int = 200) -> dict[str, Any]:
-    """Today's scored cross-section: rank, signal, weight, top drivers."""
+def live_latest(limit: int = 200, variant: str = "a") -> dict[str, Any]:
+    """Today's scored cross-section: rank, signal, weight, top drivers.
+
+    `variant=b` (M8 primary) serves Variant B's cross-section mapped onto the
+    same row shape, including its read-only flow_tag / catalyst_context
+    pills; the default stays Variant A for backward compatibility.
+    """
+    if _normalise_variant(variant) == "b":
+        payload_b = json_file(CHALLENGER_JSON)
+        if not payload_b:
+            return _envelope(None, _artifacts(CHALLENGER_JSON),
+                             warnings=["no Variant B live run yet: run "
+                                       "`python -m stockml.live.daily_runner`"])
+        rows_b = [_b_row(r) for r in (payload_b.get("predictions") or [])]
+        if limit and len(rows_b) > limit:
+            rows_b = rows_b[:limit]
+        cap_b = (payload_b.get("portfolio") or {}).get("caps") or {}
+        data_b = {
+            "variant": "b",
+            "decision_date": payload_b.get("decision_date"),
+            "generated_at": payload_b.get("generated_at"),
+            "champion": payload_b.get("variant"),
+            "champion_sha256": None,
+            "trained_through": None,
+            "eligible_symbols": payload_b.get("eligible"),
+            "signal_counts": {**(payload_b.get("signal_counts") or {}),
+                              "eligible": payload_b.get("eligible")},
+            "summary_counts": payload_b.get("summary_counts"),
+            "portfolio_caps": cap_b,
+            "predictions": rows_b,
+            "rows_returned": len(rows_b),
+        }
+        return _envelope(data_b, _artifacts(CHALLENGER_JSON),
+                         as_of=payload_b.get("generated_at"))
     payload = json_file(LATEST_JSON)
     if not payload:
         return _envelope(None, _artifacts(LATEST_JSON),
@@ -132,8 +222,28 @@ def live_latest(limit: int = 200) -> dict[str, Any]:
 
 
 @router.get("/portfolio")
-def live_portfolio() -> dict[str, Any]:
+def live_portfolio(variant: str = "a") -> dict[str, Any]:
     """The target book: weights, sector totals, and the caps that shaped them."""
+    if _normalise_variant(variant) == "b":
+        payload_b = json_file(CHALLENGER_JSON)
+        if not payload_b:
+            return _envelope(None, _artifacts(CHALLENGER_JSON),
+                             warnings=["no Variant B live run yet"])
+        book_b = payload_b.get("portfolio") or {}
+        members_b = [_b_row(r) for r in (payload_b.get("predictions") or [])[:15]]
+        return _envelope({
+            "variant": "b",
+            "decision_date": payload_b.get("decision_date"),
+            "members": book_b.get("members"),
+            "weights": book_b.get("weights"),
+            "sector_totals": book_b.get("sector_totals"),
+            "caps": book_b.get("caps"),
+            "uncapped_inverse_vol_max_sector_weight": None,
+            "member_detail": members_b,
+            "sizing_note": ("M7 alternating-projection caps (10% stock / 25% "
+                            "sector) on Variant B's top-15; flow_tag and "
+                            "catalyst_context are read-only overlays"),
+        }, _artifacts(CHALLENGER_JSON))
     payload = json_file(LATEST_JSON)
     if not payload:
         return _envelope(None, _artifacts(LATEST_JSON),
@@ -154,7 +264,8 @@ def live_portfolio() -> dict[str, Any]:
         "sector_totals": book.get("sector_totals"),
         "caps": book.get("caps"),
         "uncapped_inverse_vol_max_sector_weight": book.get("uncapped_max_sector_weight"),
-        "member_detail": members,
+        "member_detail": _attach_context(
+            members, json_file(CHALLENGER_JSON) or {}),
         "sizing_note": ("weights start from the frozen inverse-vol book and are then "
                         "capped by stockml.live.portfolio_live, because the frozen "
                         "sizer's sector cap is not applied"),
@@ -163,8 +274,31 @@ def live_portfolio() -> dict[str, Any]:
 
 
 @router.get("/shadow-performance")
-def live_shadow_performance() -> dict[str, Any]:
+def live_shadow_performance(variant: str = "a") -> dict[str, Any]:
     """The forward shadow ledger: resolved IC, spread, and the paper curve."""
+    if _normalise_variant(variant) == "b":
+        metrics_b = json_file(SHADOW_METRICS_B)
+        if not metrics_b:
+            return _envelope(None, _artifacts(SHADOW_METRICS_B),
+                             warnings=["no Variant B shadow metrics yet"])
+        return _envelope({
+            "variant": "b",
+            "status": metrics_b.get("status"),
+            "ledger_rows": metrics_b.get("ledger_rows"),
+            "resolved_rows": metrics_b.get("resolved_rows"),
+            "pending_rows": metrics_b.get("pending_rows"),
+            "resolved_rows_h5": metrics_b.get("resolved_rows_h5"),
+            "pending_rows_h5": metrics_b.get("pending_rows_h5"),
+            "distinct_decision_dates": metrics_b.get("distinct_decision_dates"),
+            "realised": metrics_b.get("realised"),
+            "realised_h5": metrics_b.get("realised_h5"),
+            "paper_equity": (metrics_b.get("paper_equity") or {}).get("curve"),
+            "paper_cagr": (metrics_b.get("paper_equity") or {}).get("net_cagr"),
+            "paper_bench_cagr": (metrics_b.get("paper_equity") or {}).get("bench_ew200_cagr"),
+            "per_day": metrics_b.get("per_day"),
+            "per_day_h5": metrics_b.get("per_day_h5"),
+            "note": metrics_b.get("note"),
+        }, _artifacts(SHADOW_METRICS_B, CHALLENGER_LEDGER))
     metrics = json_file(SHADOW_METRICS)
     if not metrics:
         return _envelope(None, _artifacts(SHADOW_METRICS),
@@ -243,17 +377,97 @@ def _summary_row(row: dict[str, Any]) -> dict[str, Any]:
         "signal_20d": row.get("signal"),
         "top_driver": top,
         "top_drivers": drivers,
+        "flow_tag": row.get("flow_tag") or "NEUTRAL",
+        "catalyst_context": row.get("catalyst_context"),
     }
 
 
 @router.get("/summary-5d")
-def live_summary_5d() -> dict[str, Any]:
+def live_summary_5d(variant: str = "a") -> dict[str, Any]:
     """The 5-day rise/fall outlook and its agreement with the 20-day book.
 
     The 5-day leg is the frozen `ens_3m_h5` on its own, ranked cross-sectionally,
     with no smoothing: the champion's 5-day EMA is an execution choice for the
     20-day book, and the short call is the unsmoothed, faster quantity.
+    `variant=b` serves the same shape from Variant B (M8 primary), with its
+    rolling-2yr orthogonalised scores and read-only context pills.
     """
+    if _normalise_variant(variant) == "b":
+        payload_b = json_file(CHALLENGER_JSON)
+        health_b = json_file(HEALTH)
+        metrics_b = json_file(SHADOW_METRICS_B)
+        if not payload_b:
+            return _envelope(None, _artifacts(CHALLENGER_JSON, SHADOW_METRICS_B),
+                             warnings=["no Variant B live run yet: run "
+                                       "`python -m stockml.live.daily_runner`"])
+        rows_b = [_b_row(r) for r in (payload_b.get("predictions") or [])]
+        risers_b = sorted([r for r in rows_b if r.get("signal_5d") == "RISE"],
+                          key=lambda r: r.get("rank_5d") or 10 ** 9)
+        fallers_b = sorted([r for r in rows_b if r.get("signal_5d") == "FALL"],
+                           key=lambda r: r.get("rank_5d") or 10 ** 9, reverse=True)
+        aligned_up_b = sorted(
+            [r for r in rows_b if r.get("alignment") == "ALIGNED_UP"],
+            key=lambda r: r.get("rank_5d") or 10 ** 9)
+        aligned_down_b = sorted(
+            [r for r in rows_b if r.get("alignment") == "ALIGNED_DOWN"],
+            key=lambda r: r.get("rank_5d") or 10 ** 9, reverse=True)
+        realised5_b = (metrics_b or {}).get("realised_h5") or {}
+        resolved5_b = (metrics_b or {}).get("resolved_rows_h5") or 0
+        if resolved5_b and realised5_b.get("n_dates"):
+            accuracy_b = {
+                "status": "MEASURED", "resolved_rows": resolved5_b,
+                "n_dates": realised5_b["n_dates"],
+                "directional_hit_rate": realised5_b.get("directional_hit_rate"),
+                "rank_ic_mean": realised5_b.get("rank_ic_mean"),
+                "rolling_20d_rank_ic": realised5_b.get("rolling_20d_rank_ic"),
+                "rise_fall_counts": realised5_b.get("rise_fall_counts"),
+            }
+        else:
+            accuracy_b = {
+                "status": "PENDING", "resolved_rows": resolved5_b,
+                "pending_rows": (metrics_b or {}).get("pending_rows_h5") or 0,
+                "directional_hit_rate": None, "rank_ic_mean": None,
+                "note": "Variant B's 5-day call grades six sessions after "
+                        "its decision date; pre-M8 rows resolved their "
+                        "returns but did not store the 5-day leg, so the "
+                        "first gradeable B 5d IC comes from the first "
+                        "post-M8 decision date",
+            }
+        data_b5 = {
+            "variant": "b",
+            "decision_date": payload_b.get("decision_date"),
+            "next_5_sessions_window": None,
+            "mode": payload_b.get("mode") or MODE,
+            "champion": payload_b.get("variant"),
+            "market_regime": {
+                "vix_level": ((health_b or {}).get("market_regime") or {}).get("vix_level"),
+                "regime": ((health_b or {}).get("market_regime") or {}).get("regime"),
+                "drift_status": (health_b or {}).get("status"),
+                "drift_features_over_gate": len(
+                    ((health_b or {}).get("feature_drift") or {})
+                    .get("features_above_threshold") or []),
+                "book_annualised_vol_pct": ((health_b or {}).get("portfolio_tilt") or {}).get("annualised_vol_pct"),
+                "book_vol_method": ((health_b or {}).get("portfolio_tilt") or {}).get("vol_method"),
+            },
+            "summary_counts": payload_b.get("summary_counts"),
+            "top_risers": risers_b[:15],
+            "top_fallers": fallers_b[:15],
+            "aligned_high_conviction": {
+                "ALIGNED_UP": aligned_up_b,
+                "ALIGNED_DOWN": aligned_down_b,
+            },
+            "shadow_5d_accuracy": accuracy_b,
+            "interpretation": (
+                "Variant B (M8 primary): the 5-day leg is Variant B's "
+                "ens_3m_h5 under its rolling 2.0yr lookback, ranked "
+                "cross-sectionally with no smoothing; the 20-day book is "
+                "sigma_60-orthogonalised and EMA5-smoothed. Flow-tag and "
+                "Kev catalyst pills are read-only context overlays - they "
+                "never alter the score or the rank."),
+        }
+        return _envelope(data_b5, _artifacts(CHALLENGER_JSON, SHADOW_METRICS_B),
+                         as_of=payload_b.get("generated_at"),
+                         warnings=(health_b or {}).get("warnings"))
     payload = json_file(LATEST_JSON)
     health = json_file(HEALTH)
     metrics = json_file(SHADOW_METRICS)
@@ -327,6 +541,13 @@ def live_summary_5d() -> dict[str, Any]:
             "cost-efficient portfolio; use this view to anticipate and to monitor, not "
             "as a trading instruction."),
     }
+    _payload_b = json_file(CHALLENGER_JSON)
+    if _payload_b:
+        for _key in ("top_risers", "top_fallers"):
+            data[_key] = _attach_context(data.get(_key) or [], _payload_b)
+        for _key in ("ALIGNED_UP", "ALIGNED_DOWN"):
+            data["aligned_high_conviction"][_key] = _attach_context(
+                data["aligned_high_conviction"].get(_key) or [], _payload_b)
     return _envelope(data, _artifacts(LATEST_JSON, HEALTH, SHADOW_METRICS),
                      as_of=payload.get("generated_at"),
                      warnings=(health or {}).get("warnings"))

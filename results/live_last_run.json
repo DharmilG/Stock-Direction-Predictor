@@ -1,6 +1,6 @@
 {
   "schema": "m7-daily-run-v1",
-  "generated_at": "2026-12-14T14:07:13.669590+00:00",
+  "generated_at": "2026-12-14T17:47:31.190480+00:00",
   "mode": "SHADOW / PAPER RESEARCH MODE",
   "staging": {
     "status": "FETCHED",
@@ -9,7 +9,7 @@
     "sessions_staged": 601,
     "ohlcv_rows": 116516,
     "bhavcopy_rows": 1337093,
-    "staged_at": "2026-12-14T14:05:12.542361+00:00",
+    "staged_at": "2026-12-14T17:45:44.750800+00:00",
     "note": "staged from the frozen NSE plane and extended with a live incremental fetch; no frozen file was written",
     "bhavcopy_fetch": {
       "status": "BHAVCOPY_FETCHED",
@@ -889,27 +889,16 @@
     "uncapped_max_sector_weight": 0.30098843279723986
   },
   "ledger": {
-    "appended": 197,
-    "already_present": false,
-    "decision_date": "2026-12-14",
-    "entry_open_date": "2026-12-15",
-    "exit_open_date": "2027-01-12",
-    "exit_open_date_h5": "2026-12-22",
-    "dates_projected": true,
-    "calendar_end": "2026-12-14",
-    "backup": {
-      "backed_up": 197,
-      "backup_lines": 591,
-      "backup_path": "results\\live_shadow_ledger_backup.jsonl"
-    },
-    "ledger_rows": 591,
-    "distinct_decision_dates": 3
+    "appended": 0,
+    "already_present": true,
+    "reason": "2026-12-14 is already in the ledger",
+    "ledger_rows": 591
   },
   "reconciliation": {
-    "resolved_now": 197,
+    "resolved_now": 0,
     "by_horizon": {
       "h20": 0,
-      "h5": 197
+      "h5": 0
     },
     "still_pending": 985,
     "pending_by_horizon": {
@@ -1042,16 +1031,24 @@
       }
     ],
     "ledger_b": {
-      "appended": 197,
-      "already_present": false,
-      "decision_date": "2026-12-14",
-      "entry_open_date": "2026-12-15",
-      "exit_open_date": "2027-01-12",
-      "backup": {
-        "backed_up": 197,
-        "backup_lines": 394
-      },
+      "appended": 0,
+      "already_present": true,
       "ledger_b_rows": 394
-    }
-  }
+    },
+    "reconciliation_b": {
+      "resolved_now": 197,
+      "by_horizon": {
+        "h20": 0,
+        "h5": 197
+      },
+      "ledger_b_rows": 394,
+      "resolved_total_h20": 0,
+      "resolved_total_h5": 197,
+      "pending_rows_h5": 197,
+      "pending_rows": 394
+    },
+    "shadow_b_status": "PENDING",
+    "context_symbols": 37
+  },
+  "primary_engine": "variant_b"
 }

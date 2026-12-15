@@ -1,6 +1,6 @@
 {
   "schema": "m7-live-predictions-v1",
-  "generated_at": "2026-12-14T14:07:10.658600+00:00",
+  "generated_at": "2026-12-14T17:47:28.630103+00:00",
   "decision_date": "2026-12-14",
   "champion": "m4_mh_ridge_h5_ema5",
   "champion_sha256": "71d88d99e4a48d0f3e45a75a4847d78d621e77b6401bd3d4efdb345c4b7b5d45",

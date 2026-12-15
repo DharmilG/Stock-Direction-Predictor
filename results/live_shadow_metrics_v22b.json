@@ -1,0 +1,27 @@
+{
+  "status": "PENDING",
+  "as_of": "2026-12-14",
+  "generated_at": "2026-12-14T17:49:22.296270+00:00",
+  "ledger_rows": 394,
+  "resolved_rows": 0,
+  "resolved_rows_h5": 197,
+  "pending_rows": 394,
+  "pending_rows_h5": 197,
+  "distinct_decision_dates": 2,
+  "realised": {
+    "n_dates": 0,
+    "rank_ic_mean": null,
+    "rolling_20d_rank_ic": null
+  },
+  "realised_h5": {
+    "directional_hit_rate": null,
+    "rise_fall_counts": {
+      "RISE": 0,
+      "FALL": 0,
+      "NEUTRAL": 0
+    }
+  },
+  "per_day": [],
+  "per_day_h5": [],
+  "note": "Variant B grades six sessions after its decision date at h=5 and twenty-one at h=20; unresolved rows are pending, never dropped silently; rows appended before M8 did not store the 5-day leg, so their h5 returns resolve but no 5d Rank IC can be graded for them - the first graded B 5d IC comes from the first post-M8 decision date"
+}

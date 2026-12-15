@@ -410,7 +410,7 @@ def test_live_tests_do_not_pollute_the_real_backup():
 
 def test_guardrails_hold():
     lines = TOUCH.read_text(encoding="utf-8").strip().split("\n")
-    assert len(lines) == 23
+    assert len(lines) == 24  # 23 sealed + 1 transparent M8 diagnostic
     import hashlib
 
     from stockml.live.train_live_artifact import CHAMPION

@@ -25,7 +25,7 @@ FUND_PATH = ROOT / "data" / "v25" / "pit_fundamentals_nifty200.parquet"
 
 def test_touch_log_is_sealed():
     lines = TOUCH.read_text(encoding="utf-8").strip().split("\n")
-    assert len(lines) == 23
+    assert len(lines) == 24  # 23 sealed + 1 transparent M8 diagnostic
     assert [json.loads(x).get("phase") for x in lines].count("M6.7") == 1
 
 
