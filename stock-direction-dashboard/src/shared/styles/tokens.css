@@ -1,0 +1,41 @@
+@font-face {
+  font-family: "Geist Sans";
+  src: url("../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Vercel Geist tokens (DESIGN.md contract) */
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --surface-subtle: #fafafa;
+  --surface-hover: #f5f5f5;
+  --border: #ebebeb;
+  --border-strong: #d4d4d4;
+  --text-primary: #171717;
+  --text-secondary: #4d4d4d;
+  --text-muted: #666666;
+  --text-faint: #8f8f8f;
+  --accent: #0070f3;
+  --rise-text: #0a7f5a;
+  --rise-dot: #16a34a;
+  --fall-text: #dc2626;
+  --fall-dot: #dc2626;
+  --caution-text: #b45309;
+  --caution-dot: #f5a623;
+  --font-sans: "Geist Sans", Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+    Consolas, monospace;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}

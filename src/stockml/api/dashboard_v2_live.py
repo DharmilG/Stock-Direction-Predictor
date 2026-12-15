@@ -135,10 +135,13 @@ def _b_row(row: dict[str, Any]) -> dict[str, Any]:
         "signal_5d_b": row.get("signal_5d_b"),
         "alignment": row.get("alignment_b"),
         "alignment_b": row.get("alignment_b"),
+        "rank_20d": row.get("rank_b"),
+        "signal_20d": row.get("signal_b"),
         "flow_tag": row.get("flow_tag") or "NEUTRAL",
         "catalyst_context": row.get("catalyst_context"),
         "drivers": row.get("drivers") or [],
         "h5_top_drivers": row.get("h5_top_drivers") or [],
+        "top_driver": row.get("top_driver"),
         "last_close": row.get("close"),
     }
 
@@ -168,7 +171,8 @@ def live_latest(limit: int = 200, variant: str = "a") -> dict[str, Any]:
             return _envelope(None, _artifacts(CHALLENGER_JSON),
                              warnings=["no Variant B live run yet: run "
                                        "`python -m stockml.live.daily_runner`"])
-        rows_b = [_b_row(r) for r in (payload_b.get("predictions") or [])]
+        rows_b = _fill_b_enrichment(
+            [_b_row(r) for r in (payload_b.get("predictions") or [])])
         if limit and len(rows_b) > limit:
             rows_b = rows_b[:limit]
         cap_b = (payload_b.get("portfolio") or {}).get("caps") or {}
@@ -230,7 +234,8 @@ def live_portfolio(variant: str = "a") -> dict[str, Any]:
             return _envelope(None, _artifacts(CHALLENGER_JSON),
                              warnings=["no Variant B live run yet"])
         book_b = payload_b.get("portfolio") or {}
-        members_b = [_b_row(r) for r in (payload_b.get("predictions") or [])[:15]]
+        members_b = _fill_b_enrichment(
+            [_b_row(r) for r in (payload_b.get("predictions") or [])[:15]])
         return _envelope({
             "variant": "b",
             "decision_date": payload_b.get("decision_date"),
@@ -273,6 +278,209 @@ def live_portfolio(variant: str = "a") -> dict[str, Any]:
     return _envelope(data, _artifacts(LATEST_JSON, LATEST_PARQUET))
 
 
+def _driver_maps() -> tuple[dict[str, Any], dict[str, Any]]:
+    """Per-symbol driver attribution from the shared staged cross-section.
+
+    Variant B's challenger payload does not store attribution; the Variant A
+    predictions parquet (same staged feature frame, same decision date)
+    does. Rows are enriched read-only so the UI never shows a blank driver
+    where attribution exists on disk.
+    """
+    frame = frame_file(LATEST_PARQUET)
+    drivers: dict[str, Any] = {}
+    h5_drivers: dict[str, Any] = {}
+    if frame is None or not len(frame):
+        return drivers, h5_drivers
+    cols = [c for c in ("drivers", "h5_top_drivers") if c in frame.columns]
+    for rec in frame[["symbol"] + cols].to_dict(orient="records"):
+        sym = str(rec.get("symbol"))
+        if "drivers" in cols:
+            drivers[sym] = rec.get("drivers")
+        if "h5_top_drivers" in cols:
+            h5_drivers[sym] = rec.get("h5_top_drivers")
+    return drivers, h5_drivers
+
+
+def _as_list(value: Any) -> list[Any]:
+    if value is None:
+        return []
+    try:
+        return list(value)
+    except TypeError:
+        return []
+
+
+def _fill_b_enrichment(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Fill last_close + drivers on Variant B rows from the staged parquet."""
+    closes = _close_map()
+    drivers, h5 = _driver_maps()
+    for r in rows:
+        sym = str(r.get("symbol"))
+        if r.get("last_close") is None:
+            r["last_close"] = closes.get(sym)
+        if not _as_list(r.get("drivers")):
+            r["drivers"] = json_safe(_as_list(drivers.get(sym)))
+        if not _as_list(r.get("h5_top_drivers")):
+            r["h5_top_drivers"] = json_safe(_as_list(h5.get(sym)))
+        if r.get("top_driver") is None and _as_list(r.get("h5_top_drivers")):
+            r["top_driver"] = _as_list(r.get("h5_top_drivers"))[0]
+    return rows
+
+
+def _close_map() -> dict[str, float]:
+    """Last closes by symbol from the Variant A predictions parquet.
+
+    Variant B's challenger payload does not carry a close column; the same
+    staged cross-section does, so B rows can display a last close without
+    the ledger schema changing.
+    """
+    frame = frame_file(LATEST_PARQUET)
+    if frame is None or not len(frame) or "close" not in frame.columns:
+        return {}
+    out: dict[str, float] = {}
+    for sym, close in zip(frame["symbol"].astype(str),
+                          pd.to_numeric(frame["close"], errors="coerce")):
+        if close == close:                       # not NaN
+            out[sym] = float(close)
+    return out
+
+
+def _tracker_aggregates(variant: str, paper_curve: list[dict[str, Any]] | None
+                        ) -> dict[str, Any]:
+    """Additive tracker aggregates for /shadow-performance (M9 frontend).
+
+    Backward-compatible: every pre-existing response field is returned
+    unchanged; these keys only ever appear additionally. All values are
+    computed read-only from the variant's own append-only ledger.
+    """
+    v = _normalise_variant(variant)
+    ledger = frame_file(CHALLENGER_LEDGER if v == "b" else LEDGER_PARQUET)
+    out: dict[str, Any] = {"next_resolution_date": None, "graded_log": [],
+                           "quintile_outcome": [], "equity_series": [],
+                           "first_gradeable_h5_date": None}
+    if ledger is None or not len(ledger):
+        return out
+    cols = {
+        "a": {5: ("signal_5d", "score_5d"), 20: ("signal", "champion_score")},
+        "b": {5: ("signal_5d_b", "score_5d_b"), 20: ("signal_b", "score_b")},
+    }[v]
+    led = ledger.copy()
+    led["decision_date"] = pd.to_datetime(led["decision_date"]).dt.normalize()
+
+    # first gradeable h5 date: earliest pending h5 exit whose row actually
+    # stored a 5-day score (pre-M8 Variant B rows did not)
+    _sig5, _score5 = cols[5]
+    if ("resolved_h5" in led.columns and "exit_open_date_h5" in led.columns
+            and _score5 in led.columns):
+        pending_scored = led[~led["resolved_h5"].fillna(False).astype(bool)]
+        pending_scored = pending_scored[pd.to_numeric(
+            pending_scored[_score5], errors="coerce").notna()]
+        dates = pd.to_datetime(pending_scored["exit_open_date_h5"],
+                               errors="coerce").dropna()
+        if len(dates):
+            out["first_gradeable_h5_date"] = str(dates.min().date())
+
+    # nextResolutionDate = earliest exit still pending (5d first, then 20d)
+    for resolved_col, exit_col in (("resolved_h5", "exit_open_date_h5"),
+                                   ("resolved", "exit_open_date")):
+        if resolved_col in led.columns and exit_col in led.columns:
+            pending = led[~led[resolved_col].fillna(False).astype(bool)]
+            dates = pd.to_datetime(pending[exit_col], errors="coerce").dropna()
+            if len(dates):
+                out["next_resolution_date"] = str(dates.min().date())
+                break
+
+    log: list[dict[str, Any]] = []
+    for horizon in (5, 20):
+        resolved_col = f"resolved_h{horizon}"
+        r_col, y_col = f"r_raw_h{horizon}", f"y_excess_h{horizon}"
+        if resolved_col not in led.columns or r_col not in led.columns:
+            continue
+        sig_col, score_col = cols[horizon]
+        done = led[led[resolved_col].fillna(False).astype(bool)]
+        for rec in done.to_dict(orient="records"):
+            signal = rec.get(sig_col)
+            score = rec.get(score_col)
+            y = rec.get(y_col)
+            outcome = None
+            if signal in ("RISE", "UP") and y is not None and y == y:
+                outcome = "Hit" if y > 0 else "Miss"
+            elif signal in ("FALL", "DOWN") and y is not None and y == y:
+                outcome = "Hit" if y < 0 else "Miss"
+            log.append({
+                "decision_date": str(pd.Timestamp(rec["decision_date"]).date()),
+                "horizon": horizon,
+                "symbol": str(rec.get("symbol")),
+                "signal": signal,
+                "score": None if score is None or score != score else float(score),
+                "actual_return_pct": float(rec[r_col] * 100) if rec.get(r_col) == rec.get(r_col) else None,
+                "outcome": outcome,
+            })
+    log.sort(key=lambda r: (r["decision_date"], r["horizon"], r["symbol"]))
+    out["graded_log"] = log[-500:]
+
+    # quintile outcome on resolved 5d rows (score quintile within decision date)
+    if "resolved_h5" in led.columns and "y_excess_h5" in led.columns:
+        sig_col, score_col = cols[5]
+        done = led[led["resolved_h5"].fillna(False).astype(bool)].copy()
+        if score_col in done.columns and len(done):
+            done = done[pd.to_numeric(done[score_col], errors="coerce").notna()]
+            if len(done):
+                done["pct"] = done.groupby("decision_date")[score_col].rank(pct=True)
+                done["quintile"] = (done["pct"] * 5).apply(
+                    lambda x: int(min(5, max(1, x if x == int(x) else int(x) + 1) if x > 0 else 1)))
+                buckets = []
+                for q in range(1, 6):
+                    sub = done[done["quintile"] == q]
+                    buckets.append({
+                        "quintile": q, "rows": int(len(sub)),
+                        "mean_excess_bps": (float(sub["y_excess_h5"].mean() * 1e4)
+                                            if len(sub) else None)})
+                out["quintile_outcome"] = buckets
+
+    # equity series: cumulative paper vs EW200 (and NIFTY50 where windows map)
+    if paper_curve:
+        ew_cum, fifty_cum = 1.0, 1.0
+        windows: dict[str, tuple] = {}
+        if "entry_open_date" in led.columns and "exit_open_date" in led.columns:
+            for d, g in led.groupby("decision_date"):
+                windows[str(pd.Timestamp(d).date())] = (
+                    pd.Timestamp(g["entry_open_date"].iloc[0]),
+                    pd.Timestamp(g["exit_open_date"].iloc[0]))
+        fifty_closes: pd.Series | None = None
+        try:
+            idx = pd.read_parquet(ROOT / "data" / "raw_v2" / "IDX_NSEI_DAILY.parquet")
+            fifty_closes = pd.Series(
+                pd.to_numeric(idx["close"], errors="coerce").to_numpy(dtype=float),
+                index=pd.DatetimeIndex(pd.to_datetime(idx.index)).tz_localize(None))
+        except Exception:                                        # noqa: BLE001
+            fifty_closes = None
+        for row in paper_curve:
+            bench = row.get("bench_ew200")
+            if bench is not None and bench == bench:
+                ew_cum *= 1.0 + float(bench)
+            fifty_ret = None
+            win = windows.get(str(row.get("decision_date"))[:10])
+            if fifty_closes is not None and win:
+                try:
+                    p0 = fifty_closes.loc[:win[0]].iloc[-1]
+                    p1 = fifty_closes.loc[:win[1]].iloc[-1]
+                    if p0 and p1 == p1 and p0 > 0:
+                        fifty_ret = float(p1 / p0 - 1.0)
+                        fifty_cum *= 1.0 + fifty_ret
+                except Exception:                                # noqa: BLE001
+                    fifty_ret = None
+            out["equity_series"].append({
+                "date": str(row.get("decision_date"))[:10],
+                "paper_cum_pct": (float(row["cum_net"] - 1) * 100
+                                  if row.get("cum_net") is not None else None),
+                "ew200_cum_pct": (ew_cum - 1.0) * 100,
+                "nifty50_cum_pct": ((fifty_cum - 1.0) * 100
+                                    if fifty_ret is not None else None),
+            })
+    return out
+
+
 @router.get("/shadow-performance")
 def live_shadow_performance(variant: str = "a") -> dict[str, Any]:
     """The forward shadow ledger: resolved IC, spread, and the paper curve."""
@@ -281,7 +489,8 @@ def live_shadow_performance(variant: str = "a") -> dict[str, Any]:
         if not metrics_b:
             return _envelope(None, _artifacts(SHADOW_METRICS_B),
                              warnings=["no Variant B shadow metrics yet"])
-        return _envelope({
+        curve_b = (metrics_b.get("paper_equity") or {}).get("curve")
+        data_b = {
             "variant": "b",
             "status": metrics_b.get("status"),
             "ledger_rows": metrics_b.get("ledger_rows"),
@@ -292,31 +501,39 @@ def live_shadow_performance(variant: str = "a") -> dict[str, Any]:
             "distinct_decision_dates": metrics_b.get("distinct_decision_dates"),
             "realised": metrics_b.get("realised"),
             "realised_h5": metrics_b.get("realised_h5"),
-            "paper_equity": (metrics_b.get("paper_equity") or {}).get("curve"),
+            "paper_equity": curve_b,
             "paper_cagr": (metrics_b.get("paper_equity") or {}).get("net_cagr"),
             "paper_bench_cagr": (metrics_b.get("paper_equity") or {}).get("bench_ew200_cagr"),
             "per_day": metrics_b.get("per_day"),
             "per_day_h5": metrics_b.get("per_day_h5"),
             "note": metrics_b.get("note"),
-        }, _artifacts(SHADOW_METRICS_B, CHALLENGER_LEDGER))
+        }
+        data_b.update(_tracker_aggregates("b", curve_b))
+        return _envelope(data_b, _artifacts(SHADOW_METRICS_B, CHALLENGER_LEDGER))
     metrics = json_file(SHADOW_METRICS)
     if not metrics:
         return _envelope(None, _artifacts(SHADOW_METRICS),
                          warnings=["no shadow metrics yet: the first 20-session "
                                    "horizon has not elapsed"])
+    curve_a = (metrics.get("paper_equity") or {}).get("curve")
     data = {
         "status": metrics.get("status"),
         "ledger_rows": metrics.get("ledger_rows"),
         "resolved_rows": metrics.get("resolved_rows"),
         "pending_rows": metrics.get("pending_rows"),
+        "resolved_rows_h5": metrics.get("resolved_rows_h5"),
+        "pending_rows_h5": metrics.get("pending_rows_h5"),
         "distinct_decision_dates": metrics.get("distinct_decision_dates"),
         "realised": metrics.get("realised"),
-        "paper_equity": (metrics.get("paper_equity") or {}).get("curve"),
+        "realised_h5": metrics.get("realised_h5"),
+        "paper_equity": curve_a,
         "paper_cagr": metrics.get("paper_equity", {}).get("net_cagr"),
         "paper_bench_cagr": metrics.get("paper_equity", {}).get("bench_ew200_cagr"),
         "per_day": metrics.get("per_day"),
+        "per_day_h5": metrics.get("per_day_h5"),
         "note": metrics.get("note"),
     }
+    data.update(_tracker_aggregates("a", curve_a))
     return _envelope(data, _artifacts(SHADOW_METRICS, LEDGER_PARQUET))
 
 
@@ -400,7 +617,8 @@ def live_summary_5d(variant: str = "a") -> dict[str, Any]:
             return _envelope(None, _artifacts(CHALLENGER_JSON, SHADOW_METRICS_B),
                              warnings=["no Variant B live run yet: run "
                                        "`python -m stockml.live.daily_runner`"])
-        rows_b = [_b_row(r) for r in (payload_b.get("predictions") or [])]
+        rows_b = _fill_b_enrichment(
+            [_b_row(r) for r in (payload_b.get("predictions") or [])])
         risers_b = sorted([r for r in rows_b if r.get("signal_5d") == "RISE"],
                           key=lambda r: r.get("rank_5d") or 10 ** 9)
         fallers_b = sorted([r for r in rows_b if r.get("signal_5d") == "FALL"],
