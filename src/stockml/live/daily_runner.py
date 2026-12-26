@@ -168,7 +168,8 @@ def run(force_stage: bool = False, as_of: str | None = None,
 
     # ---- health ---------------------------------------------------------- #
     live = H.write(decision, payload, features_list(), universe_symbols(), shadow,
-                   feature_frame=scored["feature_frame"])
+                   feature_frame=scored["feature_frame"],
+                   basket_feasibility=scored["portfolio"].get("basket_feasibility"))
 
     out = {
         "schema": "m7-daily-run-v1",

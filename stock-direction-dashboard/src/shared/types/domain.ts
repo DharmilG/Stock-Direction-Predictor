@@ -145,12 +145,58 @@ export interface RealisedBlock {
 
 export interface GradedLogRow {
   decision_date: string;
+  entry_date?: string | null;
+  exit_date?: string | null;
   horizon: number;
   symbol: string;
+  sector?: string | null;
+  side?: string | null;
   signal: string | null;
   score: number | null;
   actual_return_pct: number | null;
   outcome: 'Hit' | 'Miss' | null;
+  verdict?: string | null;
+  flow_tag?: string | null;
+  top_driver?: string | null;
+  reason?: string | null;
+  why?: string | null;
+  post_signal_shock?: {
+    filing_date: string;
+    headline: string;
+    kev_direction: string | null;
+    kev_status?: string;
+  } | null;
+}
+
+export interface PostMortemSummary {
+  total_resolved_active: number;
+  correct_count: number;
+  wrong_count: number;
+  hit_rate_pct: number | null;
+  all_days_hit_rate_pct: number | null;
+  normal_days_hit_rate_pct: number | null;
+  shock_days_rows?: number;
+  rank_ic: number | null;
+  mean_hit_return_bps: number | null;
+  mean_miss_return_bps: number | null;
+  miss_reason_counts: Record<string, number>;
+  verdict_breakdown?: Record<string, { rows: number; correct: number; hit_rate_pct: number | null }>;
+  driver_blame?: Record<string, { hits: number; misses: number }>;
+}
+
+export interface PostMortemRecord extends GradedLogRow {
+  horizon: number;
+  correct: boolean;
+}
+
+export interface PostMortemData {
+  variant: string;
+  generated_at: string;
+  summary: PostMortemSummary;
+  records: PostMortemRecord[];
+  top_hits?: PostMortemRecord[];
+  top_misses?: PostMortemRecord[];
+  note?: string;
 }
 
 export interface QuintileOutcome {
@@ -169,7 +215,8 @@ export interface EquityPoint {
 export interface PerDayPoint {
   date: string;
   n: number;
-  rank_ic: number;
+  /** Null for dates whose 5-day leg was never stored (Variant B pre-M8). */
+  rank_ic: number | null;
 }
 
 export interface ShadowData {

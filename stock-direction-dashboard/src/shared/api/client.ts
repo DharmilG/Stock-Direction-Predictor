@@ -7,6 +7,7 @@ import type {
   HealthData,
   LatestData,
   PortfolioBook,
+  PostMortemData,
   ShadowData,
   StockData,
   Summary5dData,
@@ -75,6 +76,10 @@ export const api = {
       `/dashboard/v2/live/shadow-performance?variant=${variant}`,
     ),
   health: () => getData<HealthData>('/dashboard/v2/live/health'),
+  postMortem: (variant: Variant = 'b') =>
+    getData<PostMortemData>(
+      `/dashboard/v2/live/post-mortem?variant=${variant}`,
+    ),
   stock: (symbol: string) =>
     getData<StockData>(
       `/dashboard/v2/live/stock/${encodeURIComponent(symbol)}`,

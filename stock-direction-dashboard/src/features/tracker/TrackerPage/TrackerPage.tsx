@@ -7,6 +7,7 @@ import { Tabs } from '../../../shared/components/Tabs/Tabs';
 import { useShadowTracker } from '../../../shared/hooks/useShadowTracker';
 import type { Variant } from '../../../shared/types/domain';
 import { formatDate } from '../../../shared/utils/format';
+import { AutopsySummaryCard } from '../AutopsySummaryCard/AutopsySummaryCard';
 import { EquityCurveChart } from '../EquityCurveChart/EquityCurveChart';
 import { GradedLogTable } from '../GradedLogTable/GradedLogTable';
 import { RollingIcChart } from '../RollingIcChart/RollingIcChart';
@@ -22,6 +23,7 @@ export function TrackerPage(_props: TrackerPageProps) {
   const trackerA = useShadowTracker('a');
   const active = variant === 'b' ? trackerB : trackerA;
   const data = active.shadow.data;
+  const postMortem = active.postMortem.data;
 
   // Default to whichever engine has graded rows with real outcomes, once.
   useEffect(() => {
@@ -57,9 +59,15 @@ export function TrackerPage(_props: TrackerPageProps) {
   }
 
   const realised5 = data.realised_h5 ?? null;
-  // Resolved count matches the graded log table exactly (same rows).
-  const resolved = data.graded_log?.length ?? 0;
-  const pending = Math.max(0, (data.ledger_rows ?? 0) - resolved);
+  // Resolved = graded rows with a real outcome (matches the Why table);
+  // pending = ledger rows still awaiting ANY resolution.
+  const gradedRows = postMortem?.records ?? data.graded_log ?? [];
+  const resolved = gradedRows.filter((r) => r.outcome != null).length
+    || (data.graded_log?.length ?? 0);
+  const pending = Math.max(
+    0,
+    (data.ledger_rows ?? 0) - (data.resolved_rows_h5 ?? 0),
+  );
   const bCountdown =
     variant === 'b' && !(data.graded_log ?? []).some((r) => r.outcome != null)
       ? data.first_gradeable_h5_date
@@ -113,7 +121,13 @@ export function TrackerPage(_props: TrackerPageProps) {
         <ScoreOutcomeChart quintiles={data.quintile_outcome ?? []} />
       </div>
 
-      <GradedLogTable rows={data.graded_log ?? []} />
+      {postMortem?.summary && (
+        <AutopsySummaryCard
+          summary={postMortem.summary}
+          variantLabel={variant === 'b' ? 'Variant B' : 'Variant A'}
+        />
+      )}
+      <GradedLogTable rows={postMortem?.records ?? data.graded_log ?? []} />
     </div>
   );
 }

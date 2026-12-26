@@ -40,6 +40,90 @@ MAX_STOCK_WEIGHT = 0.10
 MAX_SECTOR_WEIGHT = 0.25
 
 
+def capacity_error(sectors: list[str], max_stock: float = MAX_STOCK_WEIGHT,
+                   max_sector: float = MAX_SECTOR_WEIGHT) -> float:
+    """Capacity shortfall of a basket: 1.0 - sum(min(n_s*max_stock, max_sector)).
+
+    A basket can hold a fully invested capped book only when its capacity is
+    >= 1.0: each sector can carry at most min(its names x stock cap, sector
+    cap). Sector crowding (e.g. 6 Healthcare + 4 + 4 + 1 names) makes the
+    capacity 0.85 and no weighting of pure Top-K can ever satisfy both caps.
+    """
+    counts: dict[str, int] = {}
+    for s in sectors:
+        counts[s] = counts.get(s, 0) + 1
+    capacity = sum(min(n * max_stock, max_sector) for n in counts.values())
+    return 1.0 - capacity
+
+
+def feasible_basket(ranked: pd.DataFrame, top_k: int,
+                    max_stock: float = MAX_STOCK_WEIGHT,
+                    max_sector: float = MAX_SECTOR_WEIGHT) -> tuple[Any, dict[str, Any]]:
+    """Pure Top-K when feasible; swap-until-feasible when sector crowding bites.
+
+    `ranked` must be sorted best-first with columns symbol/sector (and any
+    other payload columns). On feasible days the returned basket is the exact
+    first `top_k` rows - byte-identical to the historical selection. On
+    infeasible days the lowest-ranked member of a crowded sector
+    (n_s*max_stock > max_sector) is iteratively replaced by the next
+    highest-ranked eligible name from an under-capped sector until the
+    capacity reaches 1.0. Returns (basket_in_rank_order, swap_record).
+    """
+    from collections import Counter
+
+    def capacity(basket: list[Any]) -> float:
+        counts = Counter(s for _i, s in basket)
+        return sum(min(n * max_stock, max_sector) for n in counts.values())
+
+    def is_crowded(sector: str, basket: list[Any]) -> bool:
+        n = sum(1 for _i, s in basket if s == sector)
+        return n * max_stock > max_sector + 1e-12
+
+    rows = [(i, str(r["sector"])) for i, r in ranked.iterrows()]
+    basket = rows[:top_k]
+    swapped_out: list[str] = []
+    swapped_in: list[str] = []
+    if capacity(basket) >= 1.0 - 1e-12:
+        return ranked.loc[[i for i, _s in basket]], {
+            "feasible_without_swaps": True, "swapped_out": [],
+            "swapped_in": [], "capacity": capacity(basket),
+            "capacity_before": capacity(basket)}
+    capacity_before = capacity(basket)
+    excluded: set[Any] = set()           # swapped-out names never return: no cycles
+    guard = 0
+    while capacity(basket) < 1.0 - 1e-12 and guard < 10_000:
+        guard += 1
+        crowded = [s for s in {sec for _i, sec in basket} if is_crowded(s, basket)]
+        if not crowded:
+            break
+        out_idx = next(i for i, s in reversed(basket) if s in crowded)
+        out_row = ranked.loc[out_idx]
+        basket = [(i, s) for i, s in basket if i != out_idx]
+        excluded.add(out_idx)            # before candidate search: no self-swap
+        in_basket = {i for i, _s in basket}
+        candidate = None
+        for i, s in rows:
+            if i in in_basket or i in excluded:
+                continue
+            n_s = sum(1 for _bi, bs in basket if bs == s)
+            if n_s * max_stock < max_sector - 1e-12:
+                candidate = (i, s)
+                break
+        if candidate is None:
+            basket.append((out_idx, str(out_row["sector"])))
+            break
+        basket.append(candidate)
+        swapped_out.append(str(out_row["symbol"]))
+        swapped_in.append(str(ranked.loc[candidate[0], "symbol"]))
+    positions = {idx: pos for pos, (idx, _s) in enumerate(rows)}
+    ordered = sorted(basket, key=lambda t: positions[t[0]])
+    record = {"feasible_without_swaps": False, "swapped_out": swapped_out,
+              "swapped_in": swapped_in, "capacity": capacity(ordered),
+              "capacity_before": capacity_before,
+              "feasible_after_swaps": capacity(ordered) >= 1.0 - 1e-12}
+    return ranked.loc[[i for i, _s in ordered]], record
+
+
 def _groups(sectors: list[str]) -> dict[str, list[int]]:
     out: dict[str, list[int]] = {}
     for i, s in enumerate(sectors):
@@ -86,40 +170,97 @@ def capped_weights(symbols: list[str], sigmas: list[float], sectors: list[str],
             "the single-stock cap cannot hold a fully invested book of this "
             f"shape ({len(w)} name(s) x {max_stock} < 1.0)")
 
-    converged = False
-    for _ in range(MAX_PASSES):
-        for idx in groups.values():                      # 1. sector caps
-            t = float(w[idx].sum())
-            if t > max_sector + TOL:
-                w[idx] *= max_sector / t
-        for _ in range(200):                             # 2. single-stock cap
-            over = np.where(w > max_stock + TOL)[0]
-            if not len(over):
+    # Exact water-filling solver. The legacy alternating projection could
+    # stall on feasible-but-tight baskets (M8.1, 2026-12-24: swapped book
+    # stuck at max stock 0.125). The exact construction: choose sector totals
+    # T_s <= max_sector summing to 1 that stay as close as possible (in
+    # inverse-vol proportion) to the raw sector masses; split each sector's
+    # total across its names in inverse-vol proportion with the stock cap
+    # applied by water-filling inside the sector. Feasibility of the basket
+    # (capacity >= 1.0, checked above via len checks plus the swap selector)
+    # guarantees a solution exists.
+    def masses(vec: np.ndarray) -> dict[str, float]:
+        return {sec: float(vec[np.asarray(idx)].sum()) for sec, idx in groups.items()}
+
+    def sector_totals(lam: float) -> dict[str, float]:
+        raw_m = masses(v)
+        return {sec: min(raw_m[sec], lam) for sec in groups}
+
+    def total_at(lam: float) -> float:
+        return sum(sector_totals(lam).values())
+
+    lo_l, hi_l = 0.0, max_sector
+    for _ in range(200):
+        mid = 0.5 * (lo_l + hi_l)
+        if total_at(mid) < 1.0:
+            lo_l = mid
+        else:
+            hi_l = mid
+    chosen = sector_totals(hi_l)
+    # any residual (float dust) goes to the sector with the most headroom
+    residual = 1.0 - sum(chosen.values())
+    if residual > 1e-12:
+        sec = max(groups, key=lambda s: max_sector - chosen[s])
+        chosen[sec] = min(max_sector, chosen[sec] + residual)
+
+    w = np.zeros(len(v))
+    for sec, idx in groups.items():
+        idx_arr = np.asarray(idx, dtype=int)
+        target = chosen[sec]
+        if target <= 0:
+            continue
+        vv = v[idx_arr]
+        alloc = vv / vv.sum() * target
+        # stock-cap water-filling inside the sector: cap, redistribute the
+        # excess to uncapped peers in proportion (sector total preserved)
+        for _ in range(200):
+            over = alloc > max_stock + 1e-12
+            if not over.any():
                 break
-            for i in over:
-                excess = float(w[i] - max_stock)
-                w[i] = max_stock
-                idx = np.asarray([j for j in groups[sectors[i]] if j != i], dtype=int)
-                room = np.maximum(max_stock - w[idx], 0.0)
-                if room.sum() > 0:
-                    w[idx] += excess * room / room.sum()
-        deficit = 1.0 - float(w.sum())                   # 3. back to fully invested
-        if abs(deficit) > TOL:
-            under = {sec: idx for sec, idx in groups.items()
-                     if float(w[idx].sum()) < max_sector - TOL}
-            base = sum(float(w[idx].sum()) for idx in under.values())
-            if base <= 0:
-                raise RuntimeError("every sector sits at its cap and the book "
-                                   "is not fully invested")
-            for idx in under.values():
-                t = float(w[idx].sum())
-                w[idx] *= (t + deficit * t / base) / t
-        totals = {sec: float(w[idx].sum()) for sec, idx in groups.items()}
-        if (max(totals.values()) <= max_sector + TOL
-                and float(w.max()) <= max_stock + TOL
-                and abs(float(w.sum()) - 1.0) < 1e-9):
-            converged = True
+            excess = float(np.sum(alloc[over] - max_stock))
+            alloc = np.minimum(alloc, max_stock)
+            room_idx = np.where(alloc < max_stock - 1e-12)[0]
+            if not len(room_idx):
+                break                      # sector cannot hold target under cap
+            weights_room = vv[room_idx]
+            alloc[room_idx] += excess * weights_room / weights_room.sum()
+        w[idx_arr] = alloc
+
+    drift = 1.0 - float(w.sum())
+    if drift < -1e-12:
+        w *= (float(w.sum()) + drift) / float(w.sum()) if w.sum() > 0 else 1.0
+        drift = 1.0 - float(w.sum())
+    # final fill: hand the residual to sectors with headroom, in proportion to
+    # their inverse-vol mass, respecting both caps per name (sector room is
+    # consumed once per sector, never per name)
+    for _ in range(200):
+        if drift <= 1e-12:
             break
+        progressed = False
+        for sec, idx in groups.items():
+            if drift <= 1e-12:
+                break
+            idx_arr = np.asarray(idx, dtype=int)
+            sector_room = max_sector - float(w[idx_arr].sum())
+            room = np.maximum(max_stock - w[idx_arr], 0.0)
+            if sector_room <= 1e-12 or room.sum() <= 0:
+                continue
+            give = min(drift, sector_room, float(room.sum()))
+            vv = v[idx_arr] * (room > 1e-12)
+            if vv.sum() <= 0:
+                continue
+            step = give * vv / vv.sum()
+            step = np.minimum(step, room)
+            w[idx_arr] += step
+            drift = 1.0 - float(w.sum())
+            progressed = True
+        if not progressed:
+            break
+
+    totals = {sec: float(w[idx].sum()) for sec, idx in groups.items()}
+    converged = (max(totals.values()) <= max_sector + TOL
+                 and float(w.max()) <= max_stock + TOL
+                 and abs(float(w.sum()) - 1.0) < 1e-9)
 
     totals = {sec: float(w[idx].sum()) for sec, idx in groups.items()}
     wrong = {sec: t for sec, t in totals.items() if t > max_sector + TOL}

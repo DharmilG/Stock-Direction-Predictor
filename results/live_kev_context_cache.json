@@ -194,5 +194,439 @@
     "materiality": 0.698,
     "catalyst_type": "capex_or_expansion",
     "headline": "Press Release"
+  },
+  "nse_ann:106876526": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.379,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106875471": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.362,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106878483": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.394,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106874196": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.379,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106878622": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.375,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106875293": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.338,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106876559": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.278,
+    "catalyst_type": "routine_compliance",
+    "headline": "Trading Window"
+  },
+  "nse_ann:106877049": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.329,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106877714": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.451,
+    "catalyst_type": "routine_compliance",
+    "headline": "ESOP/ESOS/ESPS"
+  },
+  "nse_ann:106875493": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.67,
+    "catalyst_type": "routine_compliance",
+    "headline": "Appointment"
+  },
+  "nse_ann:106876998": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.51,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106876622": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.573,
+    "catalyst_type": "capital_action",
+    "headline": "Updates"
+  },
+  "nse_ann:106878691": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.337,
+    "catalyst_type": "routine_compliance",
+    "headline": "ESOP/ESOS/ESPS"
+  },
+  "nse_ann:106876018": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.316,
+    "catalyst_type": "routine_compliance",
+    "headline": "ESOP/ESOS/ESPS"
+  },
+  "nse_ann:106878431": {
+    "status": "SCORED",
+    "direction": "mildly_positive",
+    "materiality": 0.581,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "Amalgamation/Merger"
+  },
+  "nse_ann:106877863": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.298,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106877090": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.39,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106876776": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.271,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106876000": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.326,
+    "catalyst_type": "routine_compliance",
+    "headline": "Updates"
+  },
+  "nse_ann:106877023": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.367,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106875978": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.407,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106876751": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.223,
+    "catalyst_type": "routine_compliance",
+    "headline": "Updates"
+  },
+  "nse_ann:106874525": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.345,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106878783": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.316,
+    "catalyst_type": "regulatory_or_governance",
+    "headline": "Updates"
+  },
+  "nse_ann:106873999": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.314,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106873515": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.288,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106875887": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.577,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "General Updates"
+  },
+  "nse_ann:106878611": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.66,
+    "catalyst_type": "routine_compliance",
+    "headline": "Change in Director(s)"
+  },
+  "nse_ann:106877726": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.373,
+    "catalyst_type": "routine_compliance",
+    "headline": "Action(s) initiated or orders passed"
+  },
+  "nse_ann:106887379": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.502,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106887337": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.373,
+    "catalyst_type": "routine_compliance",
+    "headline": "Allotment of Securities"
+  },
+  "nse_ann:106886270": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.385,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106883534": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.388,
+    "catalyst_type": "routine_compliance",
+    "headline": "Action(s) taken or orders passed"
+  },
+  "nse_ann:106888517": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.3,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106888644": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.576,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "Acquisition"
+  },
+  "nse_ann:106886429": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.313,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106887901": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.535,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "General Updates"
+  },
+  "nse_ann:106887734": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.496,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106887713": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.419,
+    "catalyst_type": "routine_compliance",
+    "headline": "Credit Rating- Others"
+  },
+  "nse_ann:106888581": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.375,
+    "catalyst_type": "routine_compliance",
+    "headline": "Action(s) initiated or orders passed"
+  },
+  "nse_ann:106885325": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.397,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106888098": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.334,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106886417": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.407,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106884993": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.299,
+    "catalyst_type": "capital_action",
+    "headline": "General Updates"
+  },
+  "nse_ann:106886562": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.375,
+    "catalyst_type": "routine_compliance",
+    "headline": "Trading Plan under PIT"
+  },
+  "nse_ann:106887314": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.428,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106887206": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.437,
+    "catalyst_type": "routine_compliance",
+    "headline": "Credit Rating"
+  },
+  "nse_ann:106889964": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.379,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106890869": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.405,
+    "catalyst_type": "routine_compliance",
+    "headline": "Copy of Newspaper Publication"
+  },
+  "nse_ann:106890686": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.562,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "News Verification"
+  },
+  "nse_ann:106889757": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.392,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106890540": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.339,
+    "catalyst_type": "routine_compliance",
+    "headline": "Analysts/Institutional Investor Meet/Con. Call Updates"
+  },
+  "nse_ann:106889595": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.324,
+    "catalyst_type": "regulatory_or_governance",
+    "headline": "Action(s) taken or orders passed"
+  },
+  "nse_ann:106890101": {
+    "status": "SCORED",
+    "direction": "mildly_positive",
+    "materiality": 0.562,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "Acquisition"
+  },
+  "nse_ann:106889337": {
+    "status": "SCORED",
+    "direction": "mildly_positive",
+    "materiality": 0.765,
+    "catalyst_type": "order_or_contract_win",
+    "headline": "Updates"
+  },
+  "nse_ann:106886057": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.358,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "General Updates"
+  },
+  "nse_ann:106889336": {
+    "status": "SCORED",
+    "direction": "mildly_positive",
+    "materiality": 0.782,
+    "catalyst_type": "order_or_contract_win",
+    "headline": "Press Release"
+  },
+  "nse_ann:106887856": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.319,
+    "catalyst_type": "ma_or_demerger",
+    "headline": "Acquisition"
+  },
+  "nse_ann:106890823": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.153,
+    "catalyst_type": "routine_compliance",
+    "headline": "General Updates"
+  },
+  "nse_ann:106890927": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.271,
+    "catalyst_type": "routine_compliance",
+    "headline": "Trading Window"
+  },
+  "nse_ann:106886410": {
+    "status": "SCORED",
+    "direction": "neutral",
+    "materiality": 0.586,
+    "catalyst_type": "regulatory_or_governance",
+    "headline": "Cessation"
+  },
+  "nse_ann:106885809": {
+    "status": "SCORED",
+    "direction": "mildly_positive",
+    "materiality": 0.444,
+    "catalyst_type": "order_or_contract_win",
+    "headline": "Press Release"
   }
 }

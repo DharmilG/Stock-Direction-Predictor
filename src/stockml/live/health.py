@@ -323,7 +323,15 @@ def evaluate(as_of: pd.Timestamp, payload: pd.DataFrame, features: list[str],
 
 def write(as_of: pd.Timestamp, payload: pd.DataFrame, features: list[str],
           universe: list[str], shadow: dict[str, Any],
-          feature_frame: pd.DataFrame | None = None) -> dict[str, Any]:
+          feature_frame: pd.DataFrame | None = None,
+          basket_feasibility: dict[str, Any] | None = None) -> dict[str, Any]:
     out = evaluate(as_of, payload, features, universe, shadow, feature_frame)
+    if basket_feasibility:
+        out["basket_feasibility"] = basket_feasibility
+        if basket_feasibility.get("swapped_out"):
+            note = (f"sector-crowded basket made feasible by swaps: out "
+                    f"{basket_feasibility['swapped_out']} in "
+                    f"{basket_feasibility['swapped_in']}")
+            out.setdefault("warnings", []).append(note)
     atomic_write_json(HEALTH, out)
     return out

@@ -18,7 +18,7 @@ export function RollingIcChart({ points, note }: RollingIcChartProps) {
       </Card>
     );
   }
-  const maxAbs = Math.max(0.05, ...points.map((p) => Math.abs(p.rank_ic)));
+  const maxAbs = Math.max(0.05, ...points.map((p) => Math.abs(p.rank_ic ?? 0)));
   const slot = (W - PAD * 2) / points.length;
   const barW = Math.max(6, slot * 0.62);
   const y0 = H / 2;
@@ -29,18 +29,20 @@ export function RollingIcChart({ points, note }: RollingIcChartProps) {
         <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Realized 5-day Rank IC by graded decision date" style={{ display: 'block' }}>
           <line x1={PAD} x2={W - PAD} y1={y0} y2={y0} stroke="#171717" strokeWidth="1" />
           {points.map((p, i) => {
-            const h = Math.abs(p.rank_ic) * scale;
+            const ic = p.rank_ic;
+            if (ic == null || !Number.isFinite(ic)) return null;
+            const h = Math.abs(ic) * scale;
             const x = PAD + i * slot + (slot - barW) / 2;
             return (
               <g key={`${p.date}-${i}`}>
                 <rect
                   x={x}
-                  y={p.rank_ic >= 0 ? y0 - h : y0}
+                  y={ic >= 0 ? y0 - h : y0}
                   width={barW}
                   height={Math.max(1, h)}
-                  fill={p.rank_ic >= 0 ? '#067647' : '#b42318'}
+                  fill={ic >= 0 ? '#0a7f5a' : '#dc2626'}
                 >
-                  <title>{`${formatDate(p.date)}: IC ${p.rank_ic.toFixed(4)}`}</title>
+                  <title>{`${formatDate(p.date)}: IC ${ic.toFixed(4)}`}</title>
                 </rect>
               </g>
             );

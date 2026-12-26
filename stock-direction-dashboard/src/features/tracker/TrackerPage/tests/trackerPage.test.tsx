@@ -11,6 +11,7 @@ vi.mock('../../../../shared/hooks/useShadowTracker', () => ({
 describe('TrackerPage', () => {
   it('shows pending KPIs and pending equity card before cohorts grade', () => {
     state.current = {
+      postMortem: { data: null, loading: false, error: null, refresh: vi.fn() },
       shadow: {
         data: {
           status: 'PENDING',
@@ -42,6 +43,6 @@ describe('TrackerPage', () => {
     render(<TrackerPage />);
     expect(screen.getByText('Cumulative 5D Realized Rank IC')).toBeInTheDocument();
     expect(screen.getByText(/Next resolution: Jan 4, 2027/)).toBeInTheDocument();
-    expect(screen.getByText('No graded predictions yet')).toBeInTheDocument();
+    expect(screen.getByText('No graded predictions match')).toBeInTheDocument();
   });
 });

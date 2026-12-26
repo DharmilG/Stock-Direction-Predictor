@@ -240,10 +240,13 @@ def score_challenger(as_of: pd.Timestamp, bundle: dict[str, Any] | None = None
     today["alignment_b"] = [S._alignment(p5, p20) for p5, p20 in
                             zip(today["percentile_5d_b"].to_numpy(dtype=float),
                                 today["percentile_b"].to_numpy(dtype=float))]
-    top = today.sort_values("score_b", ascending=False).head(15)
+    top, swap_record = PL.feasible_basket(
+        today.sort_values("score_b", ascending=False).reset_index(drop=True), 15,
+        PL.MAX_STOCK_WEIGHT, PL.MAX_SECTOR_WEIGHT)
     sigmas = (pd.to_numeric(top["sigma_20"], errors="coerce").fillna(0.005)
               .clip(lower=0.005).tolist())
     book = PL.portfolio(top["symbol"].tolist(), sigmas, top["sector"].tolist())
+    book["basket_feasibility"] = swap_record
     today["target_weight_b"] = today["symbol"].map(book["weights"]).fillna(0.0)
     payload = today[["session", "symbol", "sector", "score_b", "rank_b",
                      "percentile_b", "signal_b", "target_weight_b",

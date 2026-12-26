@@ -319,13 +319,23 @@ def portfolio(scored: pd.DataFrame, top_k: int = TOP_K_DEFAULT) -> dict[str, Any
     The seed is the frozen `inverse_vol_weights`; the caps are enforced by
     `portfolio_live`, because the frozen sizer's sector cap is not applied (see
     that module). Both books are returned so the difference is on disk.
+
+    Basket selection (M8.1): pure Top-K on feasible days (byte-identical);
+    when sector crowding makes the capacity < 1.0 - e.g. 2026-12-24's
+    6 Healthcare + 4 + 4 + 1 book (capacity 0.85) - the lowest-ranked crowded
+    names are swapped for the next eligible under-capped names until feasible,
+    and the swap is recorded in the book (surfaced in live_health.json).
     """
-    top = scored.sort_values("score_champion", ascending=False).head(top_k).copy()
+    ranked = scored.sort_values("score_champion", ascending=False).reset_index(drop=True)
+    top, swap_record = PL.feasible_basket(ranked, top_k,
+                                          MAX_STOCK_WEIGHT, MAX_SECTOR_WEIGHT)
+    top = top.copy()
     sigmas = pd.to_numeric(top["sigma_20"], errors="coerce").fillna(0.005).clip(
         lower=0.005).tolist()
     book = PL.portfolio(top["symbol"].tolist(), sigmas, top["sector"].tolist(),
                         max_stock=MAX_STOCK_WEIGHT, max_sector=MAX_SECTOR_WEIGHT)
     book["members"] = top["symbol"].tolist()
+    book["basket_feasibility"] = swap_record
     return book
 
 

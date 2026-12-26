@@ -819,6 +819,34 @@ def live_challenger() -> dict[str, Any]:
                      as_of=payload.get("generated_at"))
 
 
+POST_MORTEM_FILES = {
+    "a": ROOT / "results" / "live_post_mortem_a.json",
+    "b": ROOT / "results" / "live_post_mortem_b.json",
+}
+
+
+@router.get("/post-mortem")
+def live_post_mortem(variant: str = "b") -> dict[str, Any]:
+    """M8.1 automated error autopsy for one engine (read-only).
+
+    Serves the pre-built post-mortem artefact; builds it lazily (read-only
+    over the ledgers) when absent so a fresh checkout still answers.
+    """
+    v = _normalise_variant(variant)
+    payload = json_file(POST_MORTEM_FILES[v])
+    artifacts = [POST_MORTEM_FILES[v]]
+    if not payload:
+        try:
+            from ..live import post_mortem as PM
+
+            payload = PM.build_variant(
+                PM.LEDGER_B if v == "b" else PM.LEDGER_A, v)
+        except Exception as exc:                             # noqa: BLE001
+            return _envelope(None, artifacts,
+                             warnings=[f"post-mortem unavailable: {exc}"])
+    return _envelope(payload, artifacts)
+
+
 @router.get("/benchmarks")
 def live_benchmarks() -> dict[str, Any]:
     """The OOF and sealed-holdout numbers the live shadow is being judged against."""
